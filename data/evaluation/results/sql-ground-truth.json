@@ -1,0 +1,74 @@
+{
+  "customer": "apex",
+  "machines": [
+    {
+      "serial_number": "MAT-CHL-24002",
+      "model": "MCU-075",
+      "status": "active"
+    },
+    {
+      "serial_number": "MAT-DRY-24001",
+      "model": "MDX-120",
+      "status": "active"
+    },
+    {
+      "serial_number": "MAT-MTC-24003",
+      "model": "MTC-090",
+      "status": "under_maintenance"
+    }
+  ],
+  "contracts": [
+    {
+      "contract_number": "APX-AMC-24003",
+      "status": "active",
+      "end_date": "2027-01-14"
+    },
+    {
+      "contract_number": "APX-AMC-25001",
+      "status": "active",
+      "end_date": "2027-04-11"
+    },
+    {
+      "contract_number": "APX-AMC-25002",
+      "status": "active",
+      "end_date": "2027-06-19"
+    },
+    {
+      "contract_number": "APX-WAR-23001",
+      "status": "expired",
+      "end_date": "2024-04-11"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "50000000-0000-4000-8000-000000000001",
+      "title": "Dryer outlet temperature below setpoint",
+      "status": "resolved",
+      "machine_serial": "MAT-DRY-24001"
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000003",
+      "title": "Mould temperature fluctuation",
+      "status": "waiting_for_parts",
+      "machine_serial": "MAT-MTC-24003"
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000000002",
+      "title": "Chiller flow alarm recurring",
+      "status": "in_progress",
+      "machine_serial": "MAT-CHL-24002"
+    },
+    {
+      "id": "f0b7efe9-b40a-4d1d-a065-9f0675604eaf",
+      "title": "MDX-120 airflow issue",
+      "status": "open",
+      "machine_serial": "MAT-DRY-24001"
+    },
+    {
+      "id": "eb77ee6b-9f6a-4254-bfb1-6725f0c39357",
+      "title": "Intermittent Chiller Flow Alarm",
+      "status": "open",
+      "machine_serial": "MAT-CHL-24002"
+    }
+  ]
+}

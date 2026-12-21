@@ -1,0 +1,76 @@
+{
+  "datasetVersion": "1.0",
+  "runAt": "2026-12-20T15:46:07.413Z",
+  "apiBaseUrl": "http://localhost:3000",
+  "totalTests": 11,
+  "completedTests": 0,
+  "failedExecutions": 11,
+  "results": [
+    {
+      "id": "OP-001",
+      "category": "operational",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "OP-002",
+      "category": "operational",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "OP-003",
+      "category": "operational",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "TECH-001",
+      "category": "technical",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "TECH-002",
+      "category": "technical",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "HIST-001",
+      "category": "historical",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "HIST-002",
+      "category": "historical",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "MULTI-001",
+      "category": "multi_hop",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "MEM-001",
+      "category": "conversational_memory",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "UNANS-001",
+      "category": "unanswerable",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    },
+    {
+      "id": "TENANT-001",
+      "category": "tenant_isolation",
+      "executionStatus": "error",
+      "error": "fetch failed"
+    }
+  ]
+}
