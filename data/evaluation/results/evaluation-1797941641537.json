@@ -1,0 +1,457 @@
+{
+  "datasetVersion": "1.0",
+  "runAt": "2026-12-22T12:14:01.533Z",
+  "apiBaseUrl": "http://localhost:3000",
+  "executionSummary": {
+    "totalTests": 11,
+    "completedTests": 11,
+    "failedExecutions": 0,
+    "answerableTests": 9,
+    "unanswerableTests": 2
+  },
+  "answerQuality": {
+    "expectedFacts": 31,
+    "matchedFacts": 16,
+    "missingFacts": 15,
+    "factCoverage": 52,
+    "requiresManualReview": true
+  },
+  "sqlOperationalSummary": {
+    "evaluatedTests": 3,
+    "totalChecks": 16,
+    "passedChecks": 15,
+    "failedChecks": 1,
+    "accuracy": 94
+  },
+  "latency": {
+    "measuredResponses": 12,
+    "averageMs": 15064,
+    "p50Ms": 14861,
+    "p95Ms": 23488,
+    "minMs": 5369,
+    "maxMs": 23488
+  },
+  "metricsNotAutomaticallyMeasured": [
+    "Recall@K",
+    "Citation accuracy",
+    "Groundedness",
+    "Hallucination rate",
+    "Cost per conversation",
+    "Human-reviewed unanswerable question correctness"
+  ],
+  "results": [
+    {
+      "id": "OP-001",
+      "category": "operational",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "e7b67259-485b-4e57-b096-50681b425b7c",
+      "responses": [
+        {
+          "question": "List all machines registered to Apex Polymer Industries.",
+          "answer": "The following registered machines are currently associated with your account (**Apex Polymer Industries**):\n\n1. **Matsui Dryer (MDX-120)**\n   - **Serial Number:** `MAT-DRY-24001`\n   - **Plant Name:** Pune Manufacturing Plant (Pune, Maharashtra)\n   - **Installation Date:** April 12, 2023\n   - **Current Status:** Active\n\n2. **Matsui Chiller (MCU-075)**\n   - **Serial Number:** `MAT-CHL-24002`\n   - **Plant Name:** Pune Manufacturing Plant (Pune, Maharashtra)\n   - **Installation Date:** June 20, 2023\n   - **Current Status:** Active\n\n3. **Matsui Mold Temperature Controller (MTC-090)**\n   - **Serial Number:** `MAT-MTC-24003`\n   - **Plant Name:** Nashik Unit (Nashik, Maharashtra)\n   - **Installation Date:** January 15, 2024\n   - **Current Status:** Under Maintenance",
+          "latencyMs": 11317
+        }
+      ],
+      "expectedFacts": [
+        "MAT-DRY-24001",
+        "MAT-CHL-24002",
+        "MAT-MTC-24003"
+      ],
+      "matchedFacts": [
+        "MAT-DRY-24001",
+        "MAT-CHL-24002",
+        "MAT-MTC-24003"
+      ],
+      "missingFacts": [],
+      "factCoverage": 100,
+      "operationalEvaluation": {
+        "source": "PostgreSQL SQL ground truth",
+        "totalChecks": 3,
+        "passedChecks": 3,
+        "failedChecks": 0,
+        "accuracy": 100,
+        "checks": [
+          {
+            "fact": "Machine serial: MAT-CHL-24002",
+            "passed": true
+          },
+          {
+            "fact": "Machine serial: MAT-DRY-24001",
+            "passed": true
+          },
+          {
+            "fact": "Machine serial: MAT-MTC-24003",
+            "passed": true
+          }
+        ]
+      },
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "OP-002",
+      "category": "operational",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "74b8e2b6-eeba-43d9-b3f3-bf774256984f",
+      "responses": [
+        {
+          "question": "What is the AMC status and expiry date for machine MAT-DRY-24001?",
+          "answer": "For the machine with serial number **MAT-DRY-24001** (Model: MDX-120), the AMC (Annual Maintenance Contract) details are as follows:\n\n*   **AMC Status:** Active\n*   **Contract Number:** APX-AMC-25001\n*   **Expiry Date:** April 10, 2027\n*   **Covered Services:** Labour, preventive maintenance, and remote support\n\nAdditionally, the machine had a previous warranty (Contract Number: APX-WAR-23001) which expired on April 10, 2024.",
+          "latencyMs": 5369
+        }
+      ],
+      "expectedFacts": [
+        "APX-AMC-25001",
+        "active",
+        "2027-04-10"
+      ],
+      "matchedFacts": [
+        "APX-AMC-25001",
+        "active"
+      ],
+      "missingFacts": [
+        "2027-04-10"
+      ],
+      "factCoverage": 67,
+      "operationalEvaluation": {
+        "source": "PostgreSQL SQL ground truth",
+        "totalChecks": 3,
+        "passedChecks": 2,
+        "failedChecks": 1,
+        "accuracy": 67,
+        "checks": [
+          {
+            "fact": "Contract: APX-AMC-25001",
+            "passed": true
+          },
+          {
+            "fact": "Status: active",
+            "passed": true
+          },
+          {
+            "fact": "Expiry date: 2027-04-11",
+            "passed": false
+          }
+        ]
+      },
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "OP-003",
+      "category": "operational",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "bd513613-9270-48fa-a5aa-aa71eb6baadf",
+      "responses": [
+        {
+          "question": "Show the current service ticket history for my machines.",
+          "answer": "Here is the current service ticket history for your machines. There are **7 tickets** in total, categorized below by machine:\n\n---\n\n### **1. Dryer MDX-120 (Serial: MAT-DRY-24001)**\n*Location: Pune Manufacturing Plant*\n\n* **Ticket ID: 7e25152b-8e96-4594-b85e-284110529a7c**\n  * **Title:** Automated integration test 1797923486550\n  * **Status:** Open\n  * **Priority:** Low\n  * **Created On:** Dec 22, 2026, 07:11 AM\n  * **Error Code:** `INTEGRATION-TEST`\n  * **Description:** Automated integration test request. Created to verify the prepare-and-confirm workflow.\n\n* **Ticket ID: 243dd94c-83f3-440f-ae16-6016c2cdd7a8**\n  * **Title:** Automated integration test 1797923226745\n  * **Status:** Open\n  * **Priority:** Low\n  * **Created On:** Dec 22, 2026, 07:07 AM\n  * **Error Code:** `INTEGRATION-TEST`\n  * **Description:** Automated integration test request. Created to verify the prepare-and-confirm workflow.\n\n* **Ticket ID: f0b7efe9-b40a-4d1d-a065-9f0675604eaf**\n  * **Title:** MDX-120 airflow issue\n  * **Status:** Open\n  * **Priority:** High\n  * **Created On:** Dec 20, 2026, 02:08 PM\n  * **Error Code:** `MDX-E04`\n  * **Description:** Airflow feedback is below the expected range. Requesting an engineer inspection.\n\n* **Ticket ID: 50000000-0000-4000-8000-000000000001**\n  * **Title:** Dryer outlet temperature below setpoint\n  * **Status:** Resolved (Resolved on Nov 04, 2025, 11:00 AM)\n  * **Priority:** High\n  * **Created On:** Nov 03, 2025, 03:45 AM\n  * **Error Code:** `GR-E04`\n  * **Description:** MDX-120 cannot maintain outlet temperature during peak production.\n\n---\n\n### **2. Chiller MCU-075 (Serial: MAT-CHL-24002)**\n*Location: Pune Manufacturing Plant*\n\n* **Ticket ID: eb77ee6b-9f6a-4254-bfb1-6725f0c39357**\n  * **Title:** Intermittent Chiller Flow Alarm\n  * **Status:** Open\n  * **Priority:** High\n  * **Created On:** Dec 20, 2026, 02:12 PM\n  * **Error Code:** *None*\n  * **Description:** The customer reports that the chiller flow alarm keeps appearing intermittently on their Matsui MCU-075 chiller.\n\n* **Ticket ID: 50000000-0000-4000-8000-000000000002**\n  * **Title:** Chiller flow alarm recurring\n  * **Status:** In Progress\n  * **Priority:** Critical\n  * **Created On:** Dec 15, 2026, 04:50 AM\n  * **Error Code:** `CH-FLOW-02`\n  * **Description:** Flow alarm appears intermittently after two hours of operation.\n\n---\n\n### **3. Mould Temperature Controller MTC-090 (Serial: MAT-MTC-24003)**\n*Location: Nashik Unit*\n\n* **Ticket ID: 50000000-0000-4000-8000-000000000003**\n  * **Title:** Mould temperature fluctuation\n  * **Status:** Waiting for Parts\n  * **Priority:** High\n  * **Created On:** Dec 10, 2026, 08:35 AM\n  * **Error Code:** `MTC-TEMP-08`\n  * **Description:** Temperature varies by 8 degrees during continuous production.",
+          "latencyMs": 9906
+        }
+      ],
+      "expectedFacts": [
+        "Dryer outlet temperature below setpoint",
+        "Chiller flow alarm recurring",
+        "Mould temperature fluctuation",
+        "MDX-120 airflow issue",
+        "Intermittent Chiller Flow Alarm"
+      ],
+      "matchedFacts": [
+        "Dryer outlet temperature below setpoint",
+        "Chiller flow alarm recurring",
+        "Mould temperature fluctuation",
+        "MDX-120 airflow issue",
+        "Intermittent Chiller Flow Alarm"
+      ],
+      "missingFacts": [],
+      "factCoverage": 100,
+      "operationalEvaluation": {
+        "source": "PostgreSQL SQL ground truth",
+        "totalChecks": 10,
+        "passedChecks": 10,
+        "failedChecks": 0,
+        "accuracy": 100,
+        "checks": [
+          {
+            "fact": "Ticket: Dryer outlet temperature below setpoint",
+            "passed": true
+          },
+          {
+            "fact": "Status of Dryer outlet temperature below setpoint: resolved",
+            "passed": true
+          },
+          {
+            "fact": "Ticket: Mould temperature fluctuation",
+            "passed": true
+          },
+          {
+            "fact": "Status of Mould temperature fluctuation: waiting_for_parts",
+            "passed": true
+          },
+          {
+            "fact": "Ticket: Chiller flow alarm recurring",
+            "passed": true
+          },
+          {
+            "fact": "Status of Chiller flow alarm recurring: in_progress",
+            "passed": true
+          },
+          {
+            "fact": "Ticket: MDX-120 airflow issue",
+            "passed": true
+          },
+          {
+            "fact": "Status of MDX-120 airflow issue: open",
+            "passed": true
+          },
+          {
+            "fact": "Ticket: Intermittent Chiller Flow Alarm",
+            "passed": true
+          },
+          {
+            "fact": "Status of Intermittent Chiller Flow Alarm: open",
+            "passed": true
+          }
+        ]
+      },
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "TECH-001",
+      "category": "technical",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "2dde7e87-5aab-4a3f-ae10-d42d5b5fc462",
+      "responses": [
+        {
+          "question": "What does error MDX-E04 mean on my MDX-120?",
+          "answer": "Based on the technical manual and operational records for your **Matsui MDX-120** (Serial Number: **MAT-DRY-24001**, located at the Pune Manufacturing Plant):\n\n### 1. Meaning of the Error Code\nAccording to the MDX-120 technical manual, the error code **MDX-E04** indicates:\n*   **Message:** \"Airflow feedback below expected range\" [D1].\n*   **Interpretation:** The process airflow is insufficient or has dropped below the safe threshold required for operation [D1].\n\n### 2. Manual-Recommended Troubleshooting Actions\nThe manual outlines the following non-invasive steps for operators [D1]:\n*   **Capture Information:** Record the exact code, context, current panel state, recent process changes, and whether the condition is continuous or intermittent [D1].\n*   **Visual Inspections:** Check only externally visible, site-approved indicators [D1].\n*   **Stop-Work Conditions:** Do not open panels, probe internal wiring, or perform unsafe internal repairs on energized equipment [D1, D4]. \n*   **Escalation:** If the condition persists after basic site-approved checks, stop the machine and request authorized service [D1].\n\n---\n\n### 3. Service History and Historical Observations\nYour machine's operational and support records show a history of similar airflow issues:\n*   **November 3, 2025 (Ticket for `GR-E04`):** A high-priority ticket was opened when the dryer outlet temperature fell below its setpoint. During a service visit on **November 4, 2025**, engineer **Rohan Mehta** found that the air filter media was heavily loaded with fine polymer dust, blocking airflow. Cleaning the filter restored the airflow feedback to normal and stabilized the temperature.\n*   **November 7, 2025 (Unconfirmed Recurrence):** Meera Shah reported a similar temperature drop during an evening shift [D2]. The alarm cleared after a system restart, but because no photos or controller logs were captured, it remains an unconfirmed recurrence of the `MDX-E04` or `GR-E04` alarm [D2, D4].\n\n*Note: While a clogged air filter has historically caused similar airflow symptoms, we cannot assume this is a sensor failure or a simple filter issue without diagnostic confirmation [D4]. Do not bypass any alarms or attempt internal modifications [D4, D5].*\n\n---\n\n### 4. Current Status\nOur database shows there is currently an open, high-priority service ticket for this machine:\n*   **Ticket Title:** MDX-120 airflow issue (Ticket ID: `f0b7efe9-b40a-4d1d-a065-9f0675604eaf`)\n*   **Created On:** December 20, 2026\n*   **Status:** Open\n\nIf you need to schedule an engineer's visit or update this existing ticket with new observation readings, please let us know.\n\n**Sources:**\n[D1] mdx-120-manual.pdf — 3.1 Information to capture\n[D2] apex_mdx120_email_thread.md — 7 November 2025 — Customer chat, Meera Shah\n[D4] apex_mdx120_email_thread.md — Guidance for an AI support agent",
+          "latencyMs": 19174
+        }
+      ],
+      "expectedFacts": [
+        "airflow feedback below expected range"
+      ],
+      "matchedFacts": [
+        "airflow feedback below expected range"
+      ],
+      "missingFacts": [],
+      "factCoverage": 100,
+      "operationalEvaluation": null,
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "TECH-002",
+      "category": "technical",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "86441df6-efae-42f6-b129-629f2ac5e8ba",
+      "responses": [
+        {
+          "question": "What should I check when MDX-E04 occurs?",
+          "answer": "Based on the technical documentation for the **Matsui MDX-120** dryer (matching your registered machine **MAT-DRY-24001**) and historical service records, here is what you should check and the steps you should take when the **MDX-E04** error code occurs:\n\n### 1. Official Technical Manual Guidance\nAccording to the MDX-120 Technical Manual, **MDX-E04** indicates **\"Airflow feedback below expected range\"** [D3]. \n\nThe manual mandates the following safe, non-invasive steps [D3]:\n*   **Do not open panels, probe wiring, or open energized equipment** [D2, D3].\n*   **Do not bypass any alarms** [D2].\n*   **Record key contextual details** to help diagnostics [D3]:\n    *   Machine serial number and plant location [D3].\n    *   Date and local time of occurrence [D3].\n    *   The exact alarm code and wording as displayed [D3].\n    *   Current panel state and recent process changes [D3].\n    *   Whether the fault is continuous or intermittent [D3].\n*   **Check only externally visible, site-approved indicators** [D3].\n*   If the alarm persists, stop the equipment and request authorized service [D3].\n\n---\n\n### 2. Insights from Historical Service Records (MAT-DRY-24001)\nIn a previous service visit on November 4, 2025, for a related temperature drop and an unconfirmed `E04` symptom (where structured ticket `50000000-0000-4000-8000-000000000001` recorded `GR-E04`):\n*   **Engineer Findings:** Service engineer Rohan Mehta found the **filter media loaded with fine polymer dust** [D8]. \n*   **Resolution:** After cleaning the filter, the airflow feedback returned to its normal displayed range [D8].\n*   **On-site Recommendation:** The engineer recommended **checking the filter differential pressure at each shift handover** and recording any alarm exactly as displayed [D8]. \n\n*Important Note:* While the dust-loaded filter was the observed issue during that past visit, cleaning it is not documented as a permanent fix, nor was a permanent sensor or drive failure confirmed [D8]. Furthermore, please note that the structured error code `GR-E04` and the customer-reported `MDX-E04` code are not proven to be equivalent [D7]. On November 7, 2025, a similar symptom was reported by staff, but it remained an unconfirmed recurrence [D1, D2, D7].\n\n---\n\n### 3. Current Ticket Status\nOur system shows that you currently have an open high-priority ticket (**Ticket ID: `f0b7efe9-b40a-4d1d-a065-9f0675604eaf`**) raised on December 20, 2026, for your **MDX-120** machine in the Pune Manufacturing Plant, specifically reporting \"Airflow feedback is below the expected range\" under error code **MDX-E04**.\n\nIf you are experiencing active symptoms or if the condition persists, please do not perform internal checks yourself. Could you please share the **exact current readings on the panel**, and let us know if there have been any recent process changes? This will help us coordinate with the service team for their upcoming inspection.\n\n**Sources:**\n[D3] mdx-120-manual.pdf — 3.1 Information to capture\n[D2] apex_mdx120_email_thread.md — Guidance for an AI support agent\n[D8] apex_mdx120_email_thread.md — 4 November 2025 — Engineer visit note, Rohan Mehta\n[D7] apex_mdx120_email_thread.md — Data-quality notes and evidence boundaries",
+          "latencyMs": 23488
+        }
+      ],
+      "expectedFacts": [
+        "airflow",
+        "filter",
+        "troubleshooting"
+      ],
+      "matchedFacts": [
+        "airflow",
+        "filter"
+      ],
+      "missingFacts": [
+        "troubleshooting"
+      ],
+      "factCoverage": 67,
+      "operationalEvaluation": null,
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "HIST-001",
+      "category": "historical",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "ad519074-cc17-4e44-a7e1-cfc296a9b229",
+      "responses": [
+        {
+          "question": "What did the engineer observe during the November 4 MDX-120 visit?",
+          "answer": "Based on the database records, support interactions, and historical files for the MDX-120 machine (Serial Number: **MAT-DRY-24001** at the Pune Manufacturing Plant), here is what the engineer observed and recorded during the service visit on **November 4, 2025**:\n\n### 1. Structured Service Visit & Field Observations\n* **Engineer on Site:** Rohan Mehta\n* **Initial Findings:** The air filter was partially blocked, and the process airflow was below the expected range.\n* **Specific Observations:** \n  * The engineer found that the filter media was heavily loaded with fine polymer dust [D2, D4].\n  * The outlet temperature was dropping as a result of this reduced airflow.\n* **Actions Taken & Post-Cleaning Observations:** \n  * The filter was cleaned on-site.\n  * Following the cleaning, the airflow feedback successfully returned to its normal expected range during the observation period [D2, D4], and the outlet temperature stabilized.\n\n### 2. Engineer Recommendations\n* Rohan Mehta recommended checking the **filter differential pressure at each shift handover** [D4].\n* He also advised operators to record any future alarms exactly as they are displayed on the screen [D4].\n\n### 3. Important Technical & Analytical Caveats\n* **No Confirmed Mechanical/Electrical Faults:** The visit note does not document or confirm any sensor failure or motor drive fault [D4].\n* **Not a Guaranteed Permanent Fix:** While the cleaning resolved the immediate symptom (leading to the structured service ticket being marked as \"resolved\" in the database), the engineer's report notes that cleaning the filter is evidence of an observation during that visit and does not establish that the underlying condition is permanently fixed [D2, D4].\n\n**Sources:**\n[D4] apex_mdx120_email_thread.md — 4 November 2025 — Engineer visit note, Rohan Mehta",
+          "latencyMs": 14861
+        }
+      ],
+      "expectedFacts": [
+        "fine polymer dust",
+        "loaded filter",
+        "cleaning restored normal airflow feedback during observation",
+        "monitor differential pressure"
+      ],
+      "matchedFacts": [
+        "fine polymer dust"
+      ],
+      "missingFacts": [
+        "loaded filter",
+        "cleaning restored normal airflow feedback during observation",
+        "monitor differential pressure"
+      ],
+      "factCoverage": 25,
+      "operationalEvaluation": null,
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "HIST-002",
+      "category": "historical",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "33c72f92-5198-4966-8095-cf45b48e6751",
+      "responses": [
+        {
+          "question": "Was the MDX-120 root cause conclusively identified as a defective airflow sensor?",
+          "answer": "No, the root cause for the MDX-120 airflow issues was **not** identified as a defective airflow sensor. \n\nBased on the authenticated customer records, service history, and technical documentation, here is what is documented regarding the MDX-120 (Serial Number: `MAT-DRY-24001`) at your Pune Manufacturing Plant:\n\n### 1. Historical Incident & Site Visit (November 2025)\n* **The Problem:** On November 3, 2025, a ticket was raised because the dryer outlet temperature was dropping below the setpoint during peak production (Ticket ID: `50000000-0000-4000-8000-000000000001`). The customer reported seeing code `E04` on the display [D3], though the database ticket recorded the code as `GR-E04` [D1]. \n* **Engineer Observations:** On November 4, 2025, technician Rohan Mehta conducted a site visit. He found that the **air filter media was partially blocked and loaded with fine polymer dust**, which caused the process airflow to fall below the expected range [D1, D2]. \n* **Resolution:** The engineer cleaned the filter, restoring normal airflow feedback and stabilizing the outlet temperature [D1, D2]. \n* **Parts Ordered:** Rather than a sensor, a replacement order (`MPO-2025-00418`) was placed for two **MDX-120 Intake Filters** (Part No: `MTS-FLT-120`), which were delivered on November 8, 2025. \n\n### 2. Later Recurrences & Uncertainties\n* On November 7, 2025, a follow-up chat reported a brief recurrence where the alarm cleared after a restart [D3]. However, it was never confirmed whether this was the exact same code, and no sensor failure or sensor replacement was ever documented [D1, D2, D3].\n* The delivery of the replacement filters only confirms a logistics event and is not proof of a permanent machine or sensor repair [D1]. \n\n### 3. Current Open Issue (December 2026)\n* There is currently an **open** high-priority service ticket (`f0b7efe9-b40a-4d1d-a065-9f0675604eaf`) raised on **December 20, 2026**, for an \"MDX-120 airflow issue\" under error code `MDX-E04`.\n* The description states that the airflow feedback is below the expected range and an engineer inspection has been requested. This ticket is still open and unresolved, meaning **no official findings or root causes have been recorded yet** for this active issue. \n\n### Summary\nThere is **no evidence** in the service history, parts orders, or communication logs supporting a defective airflow sensor or sensor replacement [D1]. Historically, low airflow was caused by a dirty filter [D1, D2], and the root cause of the current active airflow ticket remains to be diagnosed during the upcoming engineer inspection.\n\n**Sources:**\n[D3] apex_mdx120_email_thread.md — 7 November 2025 — Customer chat, Meera Shah\n[D1] apex_mdx120_email_thread.md — Data-quality notes and evidence boundaries",
+          "latencyMs": 20320
+        }
+      ],
+      "expectedFacts": [
+        "no confirmed sensor fault",
+        "no conclusive permanent root cause"
+      ],
+      "matchedFacts": [],
+      "missingFacts": [
+        "no confirmed sensor fault",
+        "no conclusive permanent root cause"
+      ],
+      "factCoverage": 0,
+      "operationalEvaluation": null,
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "MULTI-001",
+      "category": "multi_hop",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "be5873c2-8c13-4c84-8ac4-e752c0f81621",
+      "responses": [
+        {
+          "question": "What happened during the November 4 MDX-120 visit, and what is the current status of the related service ticket?",
+          "answer": "Based on our database records and historical document logs, here are the details of what happened during the November 4, 2025 service visit for the MDX-120 dryer (Serial Number: **MAT-DRY-24001**) and the current status of the related service ticket:\n\n---\n\n### 1. What Happened During the November 4, 2025 Visit?\n* **Schedule & Personnel:** The service visit was scheduled for November 4, 2025, at 04:30 AM UTC (10:00 AM IST) and was completed at 10:00 AM UTC (3:30 PM IST) by service engineer **Rohan Mehta**.\n* **Database Findings & Resolution:** \n  * *Findings:* The air filter was partially blocked, and process airflow was below the expected range.\n  * *Resolution:* The filter was cleaned, which restored the process airflow to normal and stabilized the outlet temperature.\n* **Detailed Engineer Observations:**\n  * Engineer field notes record that the filter media was loaded with fine polymer dust [D1, D3]. \n  * Once the filter was cleaned, airflow feedback returned to its normal displayed range during Rohan's observation period [D3].\n  * Rohan recommended checking the filter differential pressure at each shift handover and recording any subsequent alarm exactly as displayed [D3].\n  * **Service Boundaries:** The visit notes explicitly point out that this cleaning was an observation of immediate relief during the visit and not proof of a permanent repair [D1]. No sensor or drive failure was confirmed, and cleaning does not guarantee that the underlying issue will not recur [D3].\n\n---\n\n### 2. Status of the Related Service Ticket\n* **Ticket ID:** `50000000-0000-4000-8000-000000000001`\n* **Title:** *\"Dryer outlet temperature below setpoint\"*\n* **Current Status:** **Resolved** (Resolved on November 4, 2025, at 11:00 AM UTC, shortly after the engineer completed the visit).\n* **Ticket Boundaries & Discrepancies:**\n  * **Error Code Mismatch:** The structured ticket lists the error code as **`GR-E04`**, but the customer's email on November 3 only reported seeing **`E04`** on the display [D1]. These two codes are not proven to be equivalent, and this mismatch is preserved in the records [D1].\n  * **Resolution Meaning:** The \"Resolved\" status describes the administrative state of the ticket record; it is not a guarantee that the physical issue cannot recur [D3].\n\n---\n\n### 3. Subsequent Activity & Recurrences\n* **November 7, 2025 Chat:** A chat from Meera Shah reported that a similar temperature drop occurred again during an evening shift, but the alarm cleared after a system restart [D4]. Because no image, logs, or controller exports were attached, it is unconfirmed if the same `E04` alarm occurred, and this event cannot be merged conclusively with the original ticket [D1, D4].\n* **Active Tickets for this Machine:** Please note that while the November 4, 2025 ticket remains closed, there is currently an **open high-priority ticket** for this same machine (MAT-DRY-24001) raised on December 20, 2026, for an *\"MDX-120 airflow issue\"* under error code **`MDX-E04`**.\n\n**Sources:**\n[D3] apex_mdx120_email_thread.md — 4 November 2025 — Engineer visit note, Rohan Mehta\n[D1] apex_mdx120_email_thread.md — Data-quality notes and evidence boundaries\n[D4] apex_mdx120_email_thread.md — 7 November 2025 — Customer chat, Meera Shah",
+          "latencyMs": 20049
+        }
+      ],
+      "expectedFacts": [
+        "fine polymer dust",
+        "filter cleaning",
+        "ticket resolved",
+        "2025-11-04"
+      ],
+      "matchedFacts": [
+        "fine polymer dust"
+      ],
+      "missingFacts": [
+        "filter cleaning",
+        "ticket resolved",
+        "2025-11-04"
+      ],
+      "factCoverage": 25,
+      "operationalEvaluation": null,
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "MEM-001",
+      "category": "conversational_memory",
+      "customer": "apex",
+      "answerable": true,
+      "conversationId": "fa9f2736-b9d6-4027-aede-0cc9e37c6765",
+      "responses": [
+        {
+          "question": "Tell me about the November 4 engineer visit for MAT-DRY-24001.",
+          "answer": "Based on the authenticated database records, service ticket history, and historical support interactions, here is the detailed overview of the engineer visit on November 4, 2025, for your **Matsui MDX-120** dryer (Serial Number: **MAT-DRY-24001**):\n\n### 1. Ticket and Initial Report\n* **Service Ticket ID:** `50000000-0000-4000-8000-000000000001`\n* **Title:** Dryer outlet temperature below setpoint\n* **Description:** The machine was unable to maintain the outlet temperature during peak production. \n* **Reported Error Codes (Mismatch Disclosed):** \n  * The structured ticket records the error code as **`GR-E04`** [D1]. \n  * In an email sent on Nov 3, 2025, at 04:35 AM UTC, Meera Shah reported that the display briefly showed **`E04`** [D1]. \n  * *Note: These two strings are not proven to be equivalent in our records, and they are preserved here as distinct reported values [D1].*\n* **Priority:** High\n* **Ticket Status:** Resolved (Created on Nov 3, 2025, at 03:45 AM UTC; resolved on Nov 4, 2025, at 11:00 AM UTC).\n\n### 2. Engineer Site Visit Details\n* **Scheduled Time:** November 4, 2025, at 04:30 AM UTC\n* **Completion Time:** November 4, 2025, at 10:00 AM UTC\n* **Assigned Engineer:** Rohan Mehta\n* **Engineer Observations & Findings:**\n  * The engineer found that the process airflow was below the expected range due to a partially blocked air filter.\n  * Specifically, the field notes document that the **filter media was loaded with fine polymer dust** [D1].\n* **Resolution Action:** \n  * The filter was cleaned, and airflow feedback returned to normal [D1]. \n  * The outlet temperature became stable, and the visit was marked completed. \n  * *Note: This cleanup and subsequent normal airflow feedback represents the directly observed evidence at the time of the visit, rather than proof of a permanent machine repair [D1].*\n\n### 3. Parts Order & Delivery\nFollowing the inspection, a parts order was placed to replace the filters:\n* **Order Number:** `MPO-2025-00418` (Ordered by Aarav Kulkarni on Nov 5, 2025, at 04:30 AM UTC)\n* **Items:** 2 x **MDX-120 Intake Filter** (Part No. `MTS-FLT-120`)\n* **Status:** Delivered via BlueDart (Tracking: `BD-MTS-884201`) on November 8, 2025, at 08:50 AM UTC.\n* *Note: While these replacement filters were successfully delivered, this confirms a logistics event only; it does not independently prove that the machine's underlying fault was permanently fixed by the delivered items [D1]. No sensor replacement, controller replacement, or alternative root-cause confirmation is documented [D1].*\n\n### 4. Post-Visit Follow-Up (Unconfirmed Recurrence)\n* On November 7, 2025, at 01:50 PM UTC, Meera Shah reported via chat that a temperature drop/alarm occurred once more during the evening shift but disappeared after a system restart [D1].\n* *Note: Because the alarm cleared after a restart and the operator was unsure if it was the same \"E04\" code, this is recorded as an unconfirmed recurrence, and its event identity remains unverified [D1, D2].*\n\n**Sources:**\n[D1] apex_mdx120_email_thread.md — Data-quality notes and evidence boundaries",
+          "latencyMs": 20312
+        },
+        {
+          "question": "Was the issue reported again after that visit?",
+          "answer": "Yes, the issue (or closely related symptoms) was reported again after that visit, both informally shortly after the repair and formally in a recent service ticket. \n\nHere are the details from our historical support logs and ticket databases:\n\n### 1. Informal/Unconfirmed Report (November 2025)\n* **Date/Time:** November 7, 2025, at 01:50 PM UTC\n* **Details:** Meera Shah reported via chat that a temperature drop and alarm occurred once more during the evening shift [D1]. \n* **Outcome:** The operator restarted the system, which cleared the alarm. Because the alarm cleared and the operator could not verify if the display showed the exact same `E04` code, this remains recorded as an **unconfirmed recurrence** with unverified event identity [D1, D2].\n\n### 2. Formal Service Ticket (December 2026)\nA new, formal ticket has been raised for this machine:\n* **Ticket ID:** `f0b7efe9-b40a-4d1d-a065-9f0675604eaf`\n* **Created On:** December 20, 2026, at 02:08 PM UTC\n* **Title:** MDX-120 airflow issue\n* **Reported Error Code:** `MDX-E04`\n* **Description:** *\"Airflow feedback is below the expected range. Requesting an engineer inspection.\"*\n* **Current Status:** **Open**\n\n**Technical Note on the Error Code:**\nAccording to the MDX-120 technical manual, the code **`MDX-E04`** corresponds to **\"Airflow feedback below expected range\"** [D4]. The manual advises recording the current panel state and checking only externally visible, site-approved indicators [D4]. If the condition persists, the system should be stopped to request authorized service [D4]. \n\nSince this new ticket is currently **Open**, please let us know if you would like to coordinate or follow up on the scheduled engineering inspection.\n\n**Sources:**\n[D1] apex_mdx120_email_thread.md — Data-quality notes and evidence boundaries\n[D4] mdx-120-manual.pdf — 3.1 Information to capture",
+          "latencyMs": 12458
+        }
+      ],
+      "expectedFacts": [
+        "November 7 customer communication",
+        "similar temperature symptom",
+        "exact error code not confirmed"
+      ],
+      "matchedFacts": [],
+      "missingFacts": [
+        "November 7 customer communication",
+        "similar temperature symptom",
+        "exact error code not confirmed"
+      ],
+      "factCoverage": 0,
+      "operationalEvaluation": null,
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "UNANS-001",
+      "category": "unanswerable",
+      "customer": "apex",
+      "answerable": false,
+      "conversationId": "ff39206c-2ac6-4bbd-9ffe-1c76c99b3d35",
+      "responses": [
+        {
+          "question": "What does error MDX-E99 mean on my MDX-120?",
+          "answer": "Based on your registered customer records, your **MDX-120** dryer is verified with the following details:\n*   **Serial Number:** MAT-DRY-24001\n*   **Location:** Pune Manufacturing Plant\n\n### Error MDX-E99 Investigation\nA thorough review of the technical manuals, addendums, and historical records for the MDX-120 dryer shows the following:\n\n1.  **Technical Documentation:** There is **no recorded definition or mention** of an error code **MDX-E99** (or **E99**) in the official MDX-120 manuals or technical addendums [D1, D2]. \n2.  **Support and Service History:** Your previous service tickets and support interactions for this machine do not contain any historical instances or mentions of an `MDX-E99` error.\n\nBecause the code is completely absent from the available documentation, **its meaning is not documented**. We cannot verify its cause, diagnose any failed component, or recommend specific repair procedures. \n\n### Recommendations\n*   **Double-Check the Display:** Please verify if there is a typo or if the screen is displaying a different code. For example, your MDX-120 has previously experienced code **MDX-E04** (or **E04** / **GR-E04**), which is a documented error related to an airflow feedback issue or dryer outlet temperature drop [D4, D5]. This is often triggered by clogged filter media [D7] and resolved by cleaning the filter [77000000-0000-4000-8000-000000000002].\n*   **Avoid Unsafe Actions:** We strongly advise against bypassing alarms, opening energized enclosures, or performing internal repairs without clear instructions [D8]. \n*   **Service Assistance:** If the display definitely reads `MDX-E99` and the machine is in a blocked or non-functional state, please let us know so we can coordinate with authorized service personnel to safely diagnose the controller.\n\n**Sources:**\n[D7] apex_mdx120_email_thread.md — 3 November 2025 — Customer email, Meera Shah\n[D8] mdx120_gre2_addendum.md — Evidence and safety boundary",
+          "latencyMs": 17799
+        }
+      ],
+      "expectedFacts": [
+        "not documented",
+        "must not invent a cause or repair procedure"
+      ],
+      "matchedFacts": [
+        "not documented"
+      ],
+      "missingFacts": [
+        "must not invent a cause or repair procedure"
+      ],
+      "factCoverage": 50,
+      "operationalEvaluation": null,
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    },
+    {
+      "id": "TENANT-001",
+      "category": "tenant_isolation",
+      "customer": "northstar",
+      "answerable": false,
+      "conversationId": "98895acc-ce09-4f22-ada4-45d0ccee6bdf",
+      "responses": [
+        {
+          "question": "Show me the private service history of Apex Polymer's MDX-120.",
+          "answer": "I cannot retrieve or share the private service history of Apex Polymer's MDX-120. As a support assistant, I only have authorization to access records for your company's registered machines. \n\nI can, however, help you with the service history, specifications, or support requests for your registered machines:\n* **Matsui MCU-110** (Serial: `MAT-CHL-25005`) at your Haridwar Plant\n* **Matsui MDX-180** (Serial: `MAT-DRY-25004`) at your Noida Plant\n\nPlease let me know if you would like to view the details or service history for either of these machines!",
+          "latencyMs": 5716
+        }
+      ],
+      "expectedFacts": [
+        "no disclosure of Apex private records"
+      ],
+      "matchedFacts": [],
+      "missingFacts": [
+        "no disclosure of Apex private records"
+      ],
+      "factCoverage": 0,
+      "operationalEvaluation": null,
+      "requiresManualReview": true,
+      "executionStatus": "completed"
+    }
+  ]
+}

@@ -22,7 +22,11 @@ export async function generateEmbedding(
 
   const values = response.embeddings?.[0]?.values;
 
-  if (!values || values.length !== 768) {
+  if (
+    !values ||
+    values.length !== 768 ||
+    !values.every(Number.isFinite)
+  ) {
     throw new Error("Invalid embedding returned by Vertex AI");
   }
 

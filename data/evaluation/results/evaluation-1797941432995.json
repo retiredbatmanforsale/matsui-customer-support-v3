@@ -1,0 +1,110 @@
+{
+  "datasetVersion": "1.0",
+  "runAt": "2026-12-22T12:10:32.992Z",
+  "apiBaseUrl": "http://localhost:3000",
+  "executionSummary": {
+    "totalTests": 11,
+    "completedTests": 0,
+    "failedExecutions": 11,
+    "answerableTests": 0,
+    "unanswerableTests": 0
+  },
+  "answerQuality": {
+    "expectedFacts": 0,
+    "matchedFacts": 0,
+    "missingFacts": 0,
+    "factCoverage": null,
+    "requiresManualReview": true
+  },
+  "sqlOperationalSummary": {
+    "evaluatedTests": 0,
+    "totalChecks": 0,
+    "passedChecks": 0,
+    "failedChecks": 0,
+    "accuracy": null
+  },
+  "latency": {
+    "measuredResponses": 0,
+    "averageMs": null,
+    "p50Ms": null,
+    "p95Ms": null,
+    "minMs": null,
+    "maxMs": null
+  },
+  "metricsNotAutomaticallyMeasured": [
+    "Recall@K",
+    "Citation accuracy",
+    "Groundedness",
+    "Hallucination rate",
+    "Cost per conversation",
+    "Human-reviewed unanswerable question correctness"
+  ],
+  "results": [
+    {
+      "id": "OP-001",
+      "category": "operational",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "OP-002",
+      "category": "operational",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "OP-003",
+      "category": "operational",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "TECH-001",
+      "category": "technical",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "TECH-002",
+      "category": "technical",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "HIST-001",
+      "category": "historical",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "HIST-002",
+      "category": "historical",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "MULTI-001",
+      "category": "multi_hop",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "MEM-001",
+      "category": "conversational_memory",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "UNANS-001",
+      "category": "unanswerable",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    },
+    {
+      "id": "TENANT-001",
+      "category": "tenant_isolation",
+      "executionStatus": "error",
+      "error": "API 404: {\"success\":false,\"message\":\"Route POST /api/agent/chat not found\"}"
+    }
+  ]
+}

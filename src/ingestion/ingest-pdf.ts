@@ -11,6 +11,7 @@ import {
   type DocumentChunk,
 } from "./chunker.js";
 import { generateEmbedding } from "./embeddings.js";
+import { persistDocumentChunks } from "./persist-document.js";
 
 const require = createRequire(import.meta.url);
 
@@ -36,7 +37,6 @@ function normalizePdfText(text: string): string {
     .trim();
 }
 
-// Decide whether the document has enough recognizable structure.
 function needsAiStructuring(
   text: string,
   chunks: DocumentChunk[]
@@ -56,7 +56,6 @@ function needsAiStructuring(
     (line) => line.length > 500
   ).length;
 
-  // Use AI only for sufficiently long documents with poor structure.
   return (
     text.length > 1500 &&
     (
@@ -70,7 +69,6 @@ function normalizeForValidation(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
-// Gemini must return exact source excerpts, not rewritten content.
 async function structureWithGemini(
   text: string
 ): Promise<DocumentChunk[]> {
@@ -161,7 +159,6 @@ ${normalizedSource}
     cursor = position + content.length;
   }
 
-  // Reject AI output if it omitted too much of the source.
   const coveredCharacters = validated.reduce(
     (total, chunk) => total + chunk.content.length,
     0
@@ -191,12 +188,9 @@ export async function ingestPdf(
   const documentName = path.basename(filePath);
   const normalizedText = normalizePdfText(parsed.text);
 
-  // First attempt: deterministic structure-aware chunking.
   let chunks = chunkBySections(normalizedText);
-
   let usedGemini = false;
 
-  // Only use Gemini when deterministic parsing is insufficient.
   if (needsAiStructuring(normalizedText, chunks)) {
     console.log(
       `Document structure is unclear. Trying Gemini: ${documentName}`
@@ -231,59 +225,38 @@ export async function ingestPdf(
     `Prepared ${chunks.length} chunks from ${documentName}`
   );
 
-  // Make ingestion repeatable without creating duplicate chunks.
-  await pool.query(
-    "DELETE FROM document_chunks WHERE document_name = $1",
-    [documentName]
-  );
-
-  let inserted = 0;
+  // Generate every embedding before modifying existing database records.
+  const embeddings: number[][] = [];
 
   for (let i = 0; i < chunks.length; i++) {
-    const chunk = chunks[i];
-
     const embedding = await generateEmbedding(
-      chunk.content,
+      chunks[i].content,
       "RETRIEVAL_DOCUMENT"
     );
 
-    await pool.query(
-      `INSERT INTO document_chunks (
-        customer_id,
-        document_name,
-        document_type,
-        machine_model,
-        section_title,
-        content,
-        embedding,
-        metadata
-      )
-      VALUES ($1, $2, $3, $4, $5, $6, $7::vector, $8::jsonb)`,
-      [
-        customerId,
-        documentName,
-        "technical_manual",
-        machineModel,
-        chunk.sectionTitle,
-        chunk.content,
-        `[${embedding.join(",")}]`,
-        JSON.stringify({
-          chunkIndex: i,
-          totalChunks: chunks.length,
-          source: documentName,
-          chunkingMethod: usedGemini
-            ? "gemini_assisted"
-            : "rule_based",
-        }),
-      ]
-    );
-
-    inserted++;
+    embeddings.push(embedding);
 
     console.log(
-      `Inserted chunk ${inserted}/${chunks.length}`
+      `Prepared embedding ${i + 1}/${chunks.length}`
     );
   }
+
+  // Replace existing document chunks atomically.
+  const inserted = await persistDocumentChunks({
+    documentName,
+    customerId,
+    documentType: "technical_manual",
+    machineModel,
+    chunks,
+    embeddings,
+    chunkingMethod: usedGemini
+      ? "gemini_assisted"
+      : "rule_based",
+  });
+
+  console.log(
+    `Successfully replaced ${documentName}: ${inserted} chunks`
+  );
 
   return {
     documentName,
@@ -323,5 +296,10 @@ async function main() {
 }
 
 main()
-  .catch(console.error)
-  .finally(() => pool.end());
+  .catch((error) => {
+    console.error("PDF ingestion failed:", error);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await pool.end();
+  });

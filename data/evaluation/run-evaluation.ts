@@ -1,8 +1,8 @@
 
+import "dotenv/config";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
-import process from "node:process";
 
 interface EvaluationTest {
   id: string;
@@ -22,7 +22,6 @@ interface EvaluationDataset {
 interface ChatResponse {
   conversationId: string;
   answer: string;
-  error?: string;
 }
 
 interface Machine {
@@ -51,6 +50,49 @@ interface SqlGroundTruth {
   tickets: Ticket[];
 }
 
+interface OperationalCheck {
+  fact: string;
+  passed: boolean;
+}
+
+interface OperationalEvaluation {
+  source: string;
+  totalChecks: number;
+  passedChecks: number;
+  failedChecks: number;
+  accuracy: number | null;
+  checks: OperationalCheck[];
+}
+
+interface CompletedResult {
+  id: string;
+  category: string;
+  customer: string;
+  answerable: boolean;
+  conversationId: string;
+  responses: {
+    question: string;
+    answer: string;
+    latencyMs: number;
+  }[];
+  expectedFacts: string[];
+  matchedFacts: string[];
+  missingFacts: string[];
+  factCoverage: number;
+  operationalEvaluation: OperationalEvaluation | null;
+  requiresManualReview: boolean;
+  executionStatus: "completed";
+}
+
+interface FailedResult {
+  id: string;
+  category: string;
+  executionStatus: "error";
+  error: string;
+}
+
+type EvaluationResult = CompletedResult | FailedResult;
+
 const API_BASE_URL =
   process.env.API_BASE_URL || "http://localhost:3000";
 
@@ -59,7 +101,7 @@ const CUSTOMERS = {
   northstar: "10000000-0000-4000-8000-000000000002",
 };
 
-function normalize(value: string) {
+function normalize(value: string): string {
   return value
     .toLowerCase()
     .replace(/[^a-z0-9]/g, " ")
@@ -67,15 +109,12 @@ function normalize(value: string) {
     .trim();
 }
 
-function containsFact(answer: string, fact: string) {
+function containsFact(answer: string, fact: string): boolean {
   return normalize(answer).includes(normalize(fact));
 }
 
-function containsDate(answer: string, date: string) {
+function containsDate(answer: string, date: string): boolean {
   const [year, month, day] = date.slice(0, 10).split("-");
-
-  const numericDate = `${year} ${month} ${day}`;
-  const numericDateSlash = `${day} ${month} ${year}`;
 
   const monthNames = [
     "January", "February", "March", "April",
@@ -85,16 +124,14 @@ function containsDate(answer: string, date: string) {
 
   const monthName = monthNames[Number(month) - 1];
 
-  const dateFormats = [
+  const formats = [
     `${monthName} ${Number(day)}, ${year}`,
     `${Number(day)} ${monthName} ${year}`,
-    numericDate,
-    numericDateSlash,
+    `${year} ${month} ${day}`,
+    `${day} ${month} ${year}`,
   ];
 
-  return dateFormats.some((format) =>
-    containsFact(answer, format)
-  );
+  return formats.some((format) => containsFact(answer, format));
 }
 
 async function askAgent(
@@ -117,12 +154,17 @@ async function askAgent(
   });
 
   const latencyMs = Math.round(performance.now() - start);
-  const data = (await response.json()) as ChatResponse;
+
+  const data = await response.json() as ChatResponse;
 
   if (!response.ok) {
     throw new Error(
       `API ${response.status}: ${JSON.stringify(data)}`
     );
+  }
+
+  if (!data.conversationId || typeof data.answer !== "string") {
+    throw new Error("Invalid agent response structure.");
   }
 
   return {
@@ -136,11 +178,8 @@ function evaluateOperationalAnswer(
   testId: string,
   answer: string,
   groundTruth: SqlGroundTruth
-) {
-  const checks: {
-    fact: string;
-    passed: boolean;
-  }[] = [];
+): OperationalEvaluation {
+  const checks: OperationalCheck[] = [];
 
   if (testId === "OP-001") {
     for (const machine of groundTruth.machines) {
@@ -162,47 +201,47 @@ function evaluateOperationalAnswer(
       );
     }
 
-    checks.push({
-      fact: `Contract: ${contract.contract_number}`,
-      passed: containsFact(answer, contract.contract_number),
-    });
-
-    checks.push({
-      fact: `Status: ${contract.status}`,
-      passed: containsFact(answer, contract.status),
-    });
-
-    checks.push({
-      fact: `Expiry date: ${contract.end_date}`,
-      passed: containsDate(answer, contract.end_date),
-    });
+    checks.push(
+      {
+        fact: `Contract: ${contract.contract_number}`,
+        passed: containsFact(answer, contract.contract_number),
+      },
+      {
+        fact: `Status: ${contract.status}`,
+        passed: containsFact(answer, contract.status),
+      },
+      {
+        fact: `Expiry date: ${contract.end_date}`,
+        passed: containsDate(answer, contract.end_date),
+      }
+    );
   }
 
   if (testId === "OP-003") {
     for (const ticket of groundTruth.tickets) {
-      checks.push({
-        fact: `Ticket: ${ticket.title}`,
-        passed: containsFact(answer, ticket.title),
-      });
-
-      checks.push({
-        fact: `Status of ${ticket.title}: ${ticket.status}`,
-        passed: containsFact(answer, ticket.status),
-      });
+      checks.push(
+        {
+          fact: `Ticket: ${ticket.title}`,
+          passed: containsFact(answer, ticket.title),
+        },
+        {
+          fact: `Status of ${ticket.title}: ${ticket.status}`,
+          passed: containsFact(answer, ticket.status),
+        }
+      );
     }
   }
 
-  const passed = checks.filter((check) => check.passed).length;
+  const passedChecks = checks.filter((check) => check.passed).length;
 
   return {
     source: "PostgreSQL SQL ground truth",
     totalChecks: checks.length,
-    passedChecks: passed,
-    failedChecks: checks.length - passed,
-    accuracy:
-      checks.length === 0
-        ? null
-        : Math.round((passed / checks.length) * 100),
+    passedChecks,
+    failedChecks: checks.length - passedChecks,
+    accuracy: checks.length
+      ? Math.round((passedChecks / checks.length) * 100)
+      : null,
     checks,
   };
 }
@@ -210,19 +249,19 @@ function evaluateOperationalAnswer(
 async function runTest(
   test: EvaluationTest,
   groundTruth: SqlGroundTruth
-) {
+): Promise<CompletedResult> {
   const customerId = CUSTOMERS[test.customer];
   const questions = test.turns ?? [test.question!];
 
   let conversationId: string | undefined;
 
-  const responses: {
-    question: string;
-    answer: string;
-    latencyMs: number;
-  }[] = [];
+  const responses: CompletedResult["responses"] = [];
 
   for (const question of questions) {
+    if (!question) {
+      throw new Error(`Test ${test.id} contains an empty question.`);
+    }
+
     const result = await askAgent(
       customerId,
       question,
@@ -242,22 +281,19 @@ async function runTest(
     .map((response) => response.answer)
     .join(" ");
 
-  const normalizedAnswer = normalize(combinedAnswer);
-
   const matchedFacts = test.expected_facts.filter((fact) =>
-    normalizedAnswer.includes(normalize(fact))
+    containsFact(combinedAnswer, fact)
   );
 
   const missingFacts = test.expected_facts.filter(
     (fact) => !matchedFacts.includes(fact)
   );
 
-  const factCoverage =
-    test.expected_facts.length === 0
-      ? 0
-      : Math.round(
-          (matchedFacts.length / test.expected_facts.length) * 100
-        );
+  const factCoverage = test.expected_facts.length
+    ? Math.round(
+        (matchedFacts.length / test.expected_facts.length) * 100
+      )
+    : 0;
 
   const operationalEvaluation =
     test.customer === "apex" &&
@@ -274,7 +310,7 @@ async function runTest(
     category: test.category,
     customer: test.customer,
     answerable: test.answerable,
-    conversationId,
+    conversationId: conversationId!,
     responses,
     expectedFacts: test.expected_facts,
     matchedFacts,
@@ -282,7 +318,17 @@ async function runTest(
     factCoverage,
     operationalEvaluation,
     requiresManualReview: true,
+    executionStatus: "completed",
   };
+}
+
+function percentile(values: number[], percentileValue: number): number | null {
+  if (!values.length) return null;
+
+  const sorted = [...values].sort((a, b) => a - b);
+  const index = Math.ceil(percentileValue * sorted.length) - 1;
+
+  return sorted[Math.max(0, index)];
 }
 
 async function main() {
@@ -306,7 +352,7 @@ async function main() {
     throw new Error("Expected Apex SQL ground truth.");
   }
 
-  const results = [];
+  const results: EvaluationResult[] = [];
 
   console.log(`Running ${dataset.tests.length} evaluation tests...\n`);
 
@@ -316,18 +362,13 @@ async function main() {
     try {
       const result = await runTest(test, groundTruth);
 
-      results.push({
-        ...result,
-        executionStatus: "completed",
-      });
+      results.push(result);
 
-      console.log(
-        `  Keyword coverage: ${result.factCoverage}%`
-      );
+      console.log(`  Fact coverage: ${result.factCoverage}%`);
 
       if (result.operationalEvaluation) {
         console.log(
-          `  SQL factual accuracy: ${result.operationalEvaluation.accuracy}%`
+          `  SQL factual accuracy: ${result.operationalEvaluation.accuracy ?? "N/A"}%`
         );
 
         console.log(
@@ -355,26 +396,53 @@ async function main() {
     console.log("");
   }
 
-  const completed = results.filter(
-    (result) => result.executionStatus === "completed"
-  ).length;
-
-  const operationalResults = results.filter(
-    (result) =>
-      result.executionStatus === "completed" &&
-      "operationalEvaluation" in result &&
-      result.operationalEvaluation !== null
+  const completedResults = results.filter(
+    (result): result is CompletedResult =>
+      result.executionStatus === "completed"
   );
 
-  const totalSqlChecks = operationalResults.reduce(
-    (sum, result) =>
-      sum + (result.operationalEvaluation?.totalChecks ?? 0),
+  const allLatencies = completedResults.flatMap((result) =>
+    result.responses.map((response) => response.latencyMs)
+  );
+
+  const allAnswers = completedResults.flatMap((result) =>
+    result.responses.map((response) => response.answer)
+  );
+
+  const operationalResults = completedResults.filter(
+    (result) => result.operationalEvaluation !== null
+  );
+
+  let totalSqlChecks = 0;
+  let passedSqlChecks = 0;
+
+  for (const result of operationalResults) {
+    const evaluation = result.operationalEvaluation!;
+
+    totalSqlChecks += evaluation.totalChecks;
+    passedSqlChecks += evaluation.passedChecks;
+  }
+
+  const answerableTests = completedResults.filter(
+    (result) => result.answerable
+  ).length;
+
+  const unanswerableTests = completedResults.filter(
+    (result) => !result.answerable
+  ).length;
+
+  const totalExpectedFacts = completedResults.reduce(
+    (sum, result) => sum + result.expectedFacts.length,
     0
   );
 
-  const passedSqlChecks = operationalResults.reduce(
-    (sum, result) =>
-      sum + (result.operationalEvaluation?.passedChecks ?? 0),
+  const totalMatchedFacts = completedResults.reduce(
+    (sum, result) => sum + result.matchedFacts.length,
+    0
+  );
+
+  const totalLatency = allLatencies.reduce(
+    (sum, latency) => sum + latency,
     0
   );
 
@@ -382,21 +450,61 @@ async function main() {
     datasetVersion: dataset.version,
     runAt: new Date().toISOString(),
     apiBaseUrl: API_BASE_URL,
-    totalTests: dataset.tests.length,
-    completedTests: completed,
-    failedExecutions: dataset.tests.length - completed,
+
+    executionSummary: {
+      totalTests: dataset.tests.length,
+      completedTests: completedResults.length,
+      failedExecutions: results.length - completedResults.length,
+      answerableTests,
+      unanswerableTests,
+    },
+
+    answerQuality: {
+      expectedFacts: totalExpectedFacts,
+      matchedFacts: totalMatchedFacts,
+      missingFacts: totalExpectedFacts - totalMatchedFacts,
+      factCoverage: totalExpectedFacts
+        ? Math.round(
+            (totalMatchedFacts / totalExpectedFacts) * 100
+          )
+        : null,
+      requiresManualReview: true,
+    },
+
     sqlOperationalSummary: {
       evaluatedTests: operationalResults.length,
       totalChecks: totalSqlChecks,
       passedChecks: passedSqlChecks,
       failedChecks: totalSqlChecks - passedSqlChecks,
-      accuracy:
-        totalSqlChecks === 0
-          ? null
-          : Math.round(
-              (passedSqlChecks / totalSqlChecks) * 100
-            ),
+      accuracy: totalSqlChecks
+        ? Math.round((passedSqlChecks / totalSqlChecks) * 100)
+        : null,
     },
+
+    latency: {
+      measuredResponses: allLatencies.length,
+      averageMs: allLatencies.length
+        ? Math.round(totalLatency / allLatencies.length)
+        : null,
+      p50Ms: percentile(allLatencies, 0.50),
+      p95Ms: percentile(allLatencies, 0.95),
+      minMs: allLatencies.length
+        ? Math.min(...allLatencies)
+        : null,
+      maxMs: allLatencies.length
+        ? Math.max(...allLatencies)
+        : null,
+    },
+
+    metricsNotAutomaticallyMeasured: [
+      "Recall@K",
+      "Citation accuracy",
+      "Groundedness",
+      "Hallucination rate",
+      "Cost per conversation",
+      "Human-reviewed unanswerable question correctness",
+    ],
+
     results,
   };
 
@@ -419,9 +527,23 @@ async function main() {
 
   console.log("--------------------------------");
   console.log("Evaluation execution complete");
-  console.log(`Completed: ${completed}/${dataset.tests.length}`);
+  console.log(
+    `Completed: ${completedResults.length}/${dataset.tests.length}`
+  );
+  console.log(
+    `Fact coverage: ${output.answerQuality.factCoverage ?? "N/A"}%`
+  );
   console.log(
     `SQL factual accuracy: ${output.sqlOperationalSummary.accuracy ?? "N/A"}%`
+  );
+  console.log(
+    `Average latency: ${output.latency.averageMs ?? "N/A"} ms`
+  );
+  console.log(
+    `p50 latency: ${output.latency.p50Ms ?? "N/A"} ms`
+  );
+  console.log(
+    `p95 latency: ${output.latency.p95Ms ?? "N/A"} ms`
   );
   console.log(`Results saved: ${outputPath}`);
   console.log("--------------------------------");

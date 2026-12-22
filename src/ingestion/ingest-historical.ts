@@ -5,8 +5,13 @@ import path from "node:path";
 import { pool } from "../database/db.js";
 import { generateEmbedding } from "./embeddings.js";
 import { chunkBySections } from "./chunker.js";
+import { persistDocumentChunks } from "./persist-document.js";
 
-const HISTORICAL_DIR = path.join(process.cwd(), "data", "historical");
+const HISTORICAL_DIR = path.join(
+  process.cwd(),
+  "data",
+  "historical"
+);
 
 const DOCUMENTS = [
   {
@@ -48,9 +53,6 @@ const DOCUMENTS = [
 ];
 
 function prepareDocumentChunks(content: string) {
-  // All historical documents use the same heading-aware chunker.
-  // This preserves Markdown headings and dated event boundaries,
-  // including in historical email threads.
   return chunkBySections(content, 1000, 200);
 }
 
@@ -58,18 +60,24 @@ async function ingestHistoricalDocuments() {
   const selectedFiles = process.argv.slice(2);
 
   const documentsToIngest = selectedFiles.length
-    ? DOCUMENTS.filter((doc) => selectedFiles.includes(doc.file))
+    ? DOCUMENTS.filter((doc) =>
+        selectedFiles.includes(doc.file)
+      )
     : DOCUMENTS;
 
   if (documentsToIngest.length === 0) {
-    throw new Error("No matching documents selected for ingestion.");
+    throw new Error(
+      "No matching documents selected for ingestion."
+    );
   }
 
   for (const doc of documentsToIngest) {
     const filePath = path.join(HISTORICAL_DIR, doc.file);
 
     if (!fs.existsSync(filePath)) {
-      throw new Error(`Missing historical document: ${filePath}`);
+      throw new Error(
+        `Missing historical document: ${filePath}`
+      );
     }
 
     const content = fs.readFileSync(filePath, "utf-8");
@@ -81,50 +89,40 @@ async function ingestHistoricalDocuments() {
       continue;
     }
 
-    // Replace existing chunks for this document.
-    await pool.query(
-      `DELETE FROM document_chunks WHERE document_name = $1`,
-      [doc.file]
-    );
-
     console.log(
       `Ingesting ${doc.file}: ${chunks.length} chunks`
     );
 
-    for (let i = 0; i < chunks.length; i++) {
-      const chunk = chunks[i];
+    // Generate all embeddings before changing the database.
+    const embeddings: number[][] = [];
 
+    for (let i = 0; i < chunks.length; i++) {
       const embedding = await generateEmbedding(
-        chunk.content,
+        chunks[i].content,
         "RETRIEVAL_DOCUMENT"
       );
 
-      await pool.query(
-        `INSERT INTO document_chunks
-          (customer_id, document_name, document_type, machine_model,
-           section_title, content, embedding, metadata)
-         VALUES ($1, $2, $3, $4, $5, $6, $7::vector, $8)`,
-        [
-          doc.customerId,
-          doc.file,
-          doc.documentType,
-          doc.machineModel,
-          chunk.sectionTitle,
-          chunk.content,
-          `[${embedding.join(",")}]`,
-          JSON.stringify({
-            chunkIndex: i,
-            totalChunks: chunks.length,
-            source: doc.file,
-            chunkingMethod: "rule_based",
-          }),
-        ]
-      );
+      embeddings.push(embedding);
 
       console.log(
-        `  Inserted ${i + 1}/${chunks.length}: ${chunk.sectionTitle}`
+        `Prepared embedding ${i + 1}/${chunks.length}`
       );
     }
+
+    // Atomically replace only this document's matching scope.
+    const inserted = await persistDocumentChunks({
+      documentName: doc.file,
+      customerId: doc.customerId,
+      documentType: doc.documentType,
+      machineModel: doc.machineModel,
+      chunks,
+      embeddings,
+      chunkingMethod: "rule_based",
+    });
+
+    console.log(
+      `Successfully replaced ${doc.file}: ${inserted} chunks`
+    );
   }
 
   console.log("Historical ingestion completed.");

@@ -5,6 +5,12 @@ import {
   getMachineContracts,
   getCustomerTickets,
   prepareServiceTicketRequest,
+  getCustomerServiceVisits,
+  getCustomerContacts,
+  getMachineCompatibleParts,
+  getPartsInventory,
+  getCustomerPartsOrders,
+  getCustomerSupportInteractions,
 } from "../database/customer.repository.js";
 
 import { searchTechnicalDocsHybrid } from "../retrieval/retrieval.js";
@@ -28,6 +34,39 @@ export async function executeTool(
 
     case "get_customer_tickets":
       return getCustomerTickets(customerId);
+
+    case "get_customer_service_visits":
+      return getCustomerServiceVisits(
+        customerId,
+        args.machineSerialNumber || undefined
+      );
+
+    case "get_customer_contacts":
+      return getCustomerContacts(customerId);
+
+    case "get_machine_compatible_parts":
+      return getMachineCompatibleParts(
+        customerId,
+        args.machineSerialNumber
+      );
+
+    case "get_parts_inventory":
+      return getPartsInventory(
+        customerId,
+        args.machineSerialNumber
+      );
+
+    case "get_customer_parts_orders":
+      return getCustomerPartsOrders(
+        customerId,
+        args.machineSerialNumber || undefined
+      );
+
+    case "get_customer_support_interactions":
+      return getCustomerSupportInteractions(
+        customerId,
+        args.machineSerialNumber || undefined
+      );
 
     case "search_technical_docs": {
       const {
