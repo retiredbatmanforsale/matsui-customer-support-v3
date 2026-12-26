@@ -118,7 +118,7 @@ async function run() {
         console.log(`\nRank: ${index + 1}`);
         console.log(`Document: ${result.documentName}`);
         console.log(`Section: ${result.sectionTitle}`);
-        console.log(`Score: ${result.similarity.toFixed(4)}`);
+        console.log(`Score: ${result.retrievalScore.toFixed(4)}`);
       });
 
       if (missingFiles.length) {

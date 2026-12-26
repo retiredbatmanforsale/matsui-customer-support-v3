@@ -1,0 +1,15 @@
+From: contact@apx.example.test
+To: matsui.support@example.test
+Subject: greenfield parts order followup.md
+Date: 2026-11-23 14:10:00 +0530
+Message-ID: <hist-apx-order-001@example.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+# Greenfield Parts Order Followup
+Source document ID: HIST-GFC-ORDER-001
+Synthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.
+
+## Order follow-up — November 2026
+
+The customer asked whether GFC-PO-26041 had shipped. The order record remains in processing with an expected delivery date of 30 December 2026. No dispatch timestamp, carrier or tracking number is recorded. Support must not describe the order as dispatched.

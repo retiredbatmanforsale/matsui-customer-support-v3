@@ -1,0 +1,19 @@
+{
+  "duplicate_candidates": [
+    {
+      "source_id": "HIST-HFP-DHD-DUP-001",
+      "duplicate_of_source_id": "horizon_dhd170_email_thread.md",
+      "reason": "This is a forwarded copy of the 8 October message in horizon_dhd170_email_thread.md, not a separate incident or a new machine event.",
+      "status": "duplicate_candidate_pending_review",
+      "creates_new_incident": false
+    }
+  ],
+  "duplicate_candidate_count": 1,
+  "known_duplicate_source": "HIST-HFP-DHD-DUP-001",
+  "expected_duplicate_of": "HIST-HFP-DHD-EMAIL-001",
+  "duplicate_creates_new_incident": false,
+  "automatic_merge_performed": false,
+  "human_review_required": true,
+  "near_duplicate_detection": "Not implemented; only explicit forwarded-copy evidence is detected.",
+  "contradiction_detection": "Candidate conflict fields are extracted, but cross-document contradiction adjudication is not implemented."
+}

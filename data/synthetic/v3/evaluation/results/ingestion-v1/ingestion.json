@@ -1,0 +1,98 @@
+{
+  "source_count": 11,
+  "unique_source_ids": 11,
+  "raw_emails": 8,
+  "raw_service_reports": 3,
+  "source_results": [
+    {
+      "source_id": "HIST-GFC-DRY-EMAIL-001",
+      "source_path": "data/raw/emails/greenfield_dry220_email_thread.eml",
+      "source_sha256": "45dbe956c8d48252826289552503f815e82aac3ddfdff957d43c5d5c73012cba",
+      "source_characters": 1240,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-GFC-DRY-SERVICE-001",
+      "source_path": "data/raw/service_reports/greenfield_dry220_service_report.txt",
+      "source_sha256": "aff16854e16ec293f8409da7de4f5e293473ca48d3e0d25484bf7682c4c07812",
+      "source_characters": 705,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-GFC-CHL-EMAIL-001",
+      "source_path": "data/raw/emails/greenfield_chl095_email_thread.eml",
+      "source_sha256": "47f4002570c4d8f11581cf07347d6295a0781175b71e08349f1aa630b2d7d2f8",
+      "source_characters": 1015,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-HFP-DHD-EMAIL-001",
+      "source_path": "data/raw/emails/horizon_dhd170_email_thread.eml",
+      "source_sha256": "a7abace52a3369898aa5934b00fa0414e47434c39e9a4d0fe11ecc6210dd6ce8",
+      "source_characters": 1018,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-HFP-DHD-DUP-001",
+      "source_path": "data/raw/emails/horizon_dhd170_duplicate_message.eml",
+      "source_sha256": "54e3b074990e9890e339b72ae2884334c057c2177ed40fe35e27c82e95f20c2f",
+      "source_characters": 777,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-HFP-GR-SERVICE-001",
+      "source_path": "data/raw/service_reports/horizon_gr420_service_report.txt",
+      "source_sha256": "24178214818f11888e685055e14365f3aaf3dc5e2322b68195449ba2d4104728",
+      "source_characters": 524,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-MTP-GR-ORDER-001",
+      "source_path": "data/raw/emails/meridian_gr420_parts_email_thread.eml",
+      "source_sha256": "8eeabe0ce5d766cf401733f7e5ef2cdc2f12fc6ee733462845cb189e1ac48e0f",
+      "source_characters": 1047,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-MTP-CHL-SERVICE-001",
+      "source_path": "data/raw/service_reports/meridian_chl095_service_report.txt",
+      "source_sha256": "8e67209989f753c1d4ed0db3db9bcbf674457e56bd585404a9bb5351f3da66af",
+      "source_characters": 523,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-MTP-MTC-EMAIL-001",
+      "source_path": "data/raw/emails/meridian_mtc110_email_thread.eml",
+      "source_sha256": "994f9ddc3426c92c84dc04e583b7c328170832f4f451325ff77119c67ba3a2b8",
+      "source_characters": 856,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-GFC-ORDER-001",
+      "source_path": "data/raw/emails/greenfield_parts_order_followup.eml",
+      "source_sha256": "acc7be1a0e0d1614f699bb885a2739c1bb32f23e12ba8ecb4ff808ab6a392c0c",
+      "source_characters": 756,
+      "candidate_valid": true,
+      "validation_errors": []
+    },
+    {
+      "source_id": "HIST-HFP-DRY-EMAIL-001",
+      "source_path": "data/raw/emails/horizon_dry220_email_thread.eml",
+      "source_sha256": "d54ae44c508ad523f30a34c745c24a0762281094e9980fa403e707d1bea9ded1",
+      "source_characters": 743,
+      "candidate_valid": true,
+      "validation_errors": []
+    }
+  ],
+  "normalized_duplicates_added": 0,
+  "original_sources_modified": false
+}

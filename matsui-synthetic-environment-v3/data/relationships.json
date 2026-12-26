@@ -1,0 +1,4825 @@
+{
+  "dataset_id": "matsui-synthetic-environment-v3",
+  "version": "3.0.0",
+  "as_of_date": "2026-12-24",
+  "synthetic_only": true,
+  "source_of_truth_rules": {
+    "current_machine_contract_ticket_inventory_order_status": "PostgreSQL operational records",
+    "technical_definitions_procedures_and_safety": "technical manuals and service bulletins",
+    "past_observations_customer_statements_and_engineer_findings": "historical emails and service reports",
+    "conflicts": "preserve each source and state what is/not confirmed; do not resolve by guessing"
+  },
+  "entity_counts": {
+    "customers": 3,
+    "plants": 6,
+    "machines": 15,
+    "contacts": 9,
+    "service_contracts": 22,
+    "tickets": 19,
+    "service_visits": 18,
+    "spare_parts": 15,
+    "compatibility_rows": 15,
+    "service_locations": 3,
+    "inventory_rows": 45,
+    "parts_orders": 12,
+    "parts_order_items": 12,
+    "support_interactions": 11,
+    "source_documents": 19,
+    "evidence_units": 44
+  },
+  "entities": {
+    "customers": [
+      {
+        "key": "GFC",
+        "id": "8d150242-6b02-552c-a730-8feefe022cf5",
+        "name": "Greenfield Compounds Limited"
+      },
+      {
+        "key": "HFP",
+        "id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+        "name": "Horizon Flexipack Industries"
+      },
+      {
+        "key": "MTP",
+        "id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+        "name": "Meridian Tooling Systems"
+      }
+    ],
+    "plants": [
+      {
+        "key": "VAD",
+        "id": "eb5374fa-6c15-5990-84ec-12f9acc5f5e8",
+        "customer_key": "GFC",
+        "name": "Vadodara Compounding Plant",
+        "city": "Vadodara"
+      },
+      {
+        "key": "HAR",
+        "id": "d521ae5a-24f8-5193-94d1-96b310c4f192",
+        "customer_key": "GFC",
+        "name": "Haridwar Film Plant",
+        "city": "Haridwar"
+      },
+      {
+        "key": "BHI",
+        "id": "d8333f57-3f93-5b1d-939c-96d2d12d3177",
+        "customer_key": "HFP",
+        "name": "Bhiwadi Packaging Plant",
+        "city": "Bhiwadi"
+      },
+      {
+        "key": "LDH",
+        "id": "9a0994b0-664d-59d1-9dcc-d0e604813850",
+        "customer_key": "HFP",
+        "name": "Jaipur Film Plant",
+        "city": "Jaipur"
+      },
+      {
+        "key": "COI",
+        "id": "2540d70a-f63f-5866-98e8-5a1f3be98651",
+        "customer_key": "MTP",
+        "name": "Coimbatore Moulding Plant",
+        "city": "Coimbatore"
+      },
+      {
+        "key": "HOS",
+        "id": "8c85dd63-4bc3-5963-aa79-d7bde9d8c6b3",
+        "customer_key": "MTP",
+        "name": "Hosur Components Plant",
+        "city": "Hosur"
+      }
+    ],
+    "machines": [
+      {
+        "serial_number": "GFC-DRY-101",
+        "id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+        "customer_key": "GFC",
+        "plant_key": "VAD",
+        "model": "DRY-220",
+        "status": "active"
+      },
+      {
+        "serial_number": "GFC-DHD-102",
+        "id": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+        "customer_key": "GFC",
+        "plant_key": "VAD",
+        "model": "DHD-170",
+        "status": "active"
+      },
+      {
+        "serial_number": "GFC-CHL-103",
+        "id": "4ed92612-12a4-5354-a660-d30678acf559",
+        "customer_key": "GFC",
+        "plant_key": "HAR",
+        "model": "CHL-095",
+        "status": "active"
+      },
+      {
+        "serial_number": "GFC-MTC-104",
+        "id": "5ef4b2c3-6bf1-5a97-a64a-42ff807f56fb",
+        "customer_key": "GFC",
+        "plant_key": "HAR",
+        "model": "MTC-110",
+        "status": "active"
+      },
+      {
+        "serial_number": "GFC-GR-105",
+        "id": "3d266db2-4762-5660-a790-9981cee9688f",
+        "customer_key": "GFC",
+        "plant_key": "VAD",
+        "model": "GR-420",
+        "status": "under_maintenance"
+      },
+      {
+        "serial_number": "HFP-DRY-201",
+        "id": "dd426f0d-6baa-5693-b32c-405f10de5ad6",
+        "customer_key": "HFP",
+        "plant_key": "BHI",
+        "model": "DRY-220",
+        "status": "active"
+      },
+      {
+        "serial_number": "HFP-DHD-202",
+        "id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+        "customer_key": "HFP",
+        "plant_key": "BHI",
+        "model": "DHD-170",
+        "status": "active"
+      },
+      {
+        "serial_number": "HFP-CHL-203",
+        "id": "6d8315fc-6c89-513b-a496-ad47e9d335a1",
+        "customer_key": "HFP",
+        "plant_key": "LDH",
+        "model": "CHL-095",
+        "status": "active"
+      },
+      {
+        "serial_number": "HFP-MTC-204",
+        "id": "b8394d1c-b0e0-5eb8-98d2-25acfc65dfe1",
+        "customer_key": "HFP",
+        "plant_key": "LDH",
+        "model": "MTC-110",
+        "status": "active"
+      },
+      {
+        "serial_number": "HFP-GR-205",
+        "id": "c164af90-748a-58b2-8d8f-f4f02d053165",
+        "customer_key": "HFP",
+        "plant_key": "BHI",
+        "model": "GR-420",
+        "status": "active"
+      },
+      {
+        "serial_number": "MTP-DRY-301",
+        "id": "01c4ed43-1e9c-5e5d-b83d-6096abd6a778",
+        "customer_key": "MTP",
+        "plant_key": "COI",
+        "model": "DRY-220",
+        "status": "active"
+      },
+      {
+        "serial_number": "MTP-DHD-302",
+        "id": "fd382095-2eb4-587b-8b9c-8df493009c10",
+        "customer_key": "MTP",
+        "plant_key": "COI",
+        "model": "DHD-170",
+        "status": "active"
+      },
+      {
+        "serial_number": "MTP-CHL-303",
+        "id": "3a52bcf3-9bbc-588d-9c9d-3f8f7b3f4fbd",
+        "customer_key": "MTP",
+        "plant_key": "HOS",
+        "model": "CHL-095",
+        "status": "active"
+      },
+      {
+        "serial_number": "MTP-MTC-304",
+        "id": "0ca8d4e4-4da8-577a-aaa4-f857d074bcac",
+        "customer_key": "MTP",
+        "plant_key": "HOS",
+        "model": "MTC-110",
+        "status": "active"
+      },
+      {
+        "serial_number": "MTP-GR-305",
+        "id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+        "customer_key": "MTP",
+        "plant_key": "COI",
+        "model": "GR-420",
+        "status": "active"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "284a0bd8-b2e1-5d11-bf6e-07d7f9d0ed3b",
+        "customer_key": "GFC",
+        "plant_key": "VAD",
+        "name": "GFC Maintenance Manager",
+        "role": "maintenance_manager",
+        "can_raise_tickets": true,
+        "can_place_orders": true
+      },
+      {
+        "id": "4fc1bb31-ffbe-52f3-b82d-ca7bcd07051c",
+        "customer_key": "GFC",
+        "plant_key": "HAR",
+        "name": "GFC Shift Operator",
+        "role": "plant_operator",
+        "can_raise_tickets": false,
+        "can_place_orders": false
+      },
+      {
+        "id": "29a77e06-130c-567f-bc5d-7cafe6249486",
+        "customer_key": "GFC",
+        "plant_key": "VAD",
+        "name": "GFC Procurement Lead",
+        "role": "procurement_manager",
+        "can_raise_tickets": false,
+        "can_place_orders": true
+      },
+      {
+        "id": "95a23b9e-d7b1-5157-a36d-3e232094c19c",
+        "customer_key": "HFP",
+        "plant_key": "BHI",
+        "name": "HFP Maintenance Manager",
+        "role": "maintenance_manager",
+        "can_raise_tickets": true,
+        "can_place_orders": true
+      },
+      {
+        "id": "264ac018-8e79-5fcd-8998-4a00da500adc",
+        "customer_key": "HFP",
+        "plant_key": "LDH",
+        "name": "HFP Shift Operator",
+        "role": "plant_operator",
+        "can_raise_tickets": false,
+        "can_place_orders": false
+      },
+      {
+        "id": "f960dc83-3ccd-5d90-a86d-e729ae0e0a53",
+        "customer_key": "HFP",
+        "plant_key": "BHI",
+        "name": "HFP Procurement Lead",
+        "role": "procurement_manager",
+        "can_raise_tickets": false,
+        "can_place_orders": true
+      },
+      {
+        "id": "e3d206d7-f7eb-54b1-be83-b9d0fb8346e7",
+        "customer_key": "MTP",
+        "plant_key": "COI",
+        "name": "MTP Maintenance Manager",
+        "role": "maintenance_manager",
+        "can_raise_tickets": true,
+        "can_place_orders": true
+      },
+      {
+        "id": "3798e8d8-59b2-57e6-875c-86a2a03cd10c",
+        "customer_key": "MTP",
+        "plant_key": "HOS",
+        "name": "MTP Shift Operator",
+        "role": "plant_operator",
+        "can_raise_tickets": false,
+        "can_place_orders": false
+      },
+      {
+        "id": "f5529eae-489f-5b89-bd96-f494d4e561a0",
+        "customer_key": "MTP",
+        "plant_key": "COI",
+        "name": "MTP Procurement Lead",
+        "role": "procurement_manager",
+        "can_raise_tickets": false,
+        "can_place_orders": true
+      }
+    ],
+    "contracts": [
+      {
+        "id": "8f541b50-7a49-56c3-aa89-7ca4e2538a0f",
+        "contract_number": "GFC-WAR-001",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DRY-101",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2023-06-15",
+        "end_date": "2025-06-14",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "f1ff0bfa-1292-5989-a1de-8bde9ec151bd",
+        "contract_number": "GFC-WAR-002",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DHD-102",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2024-02-11",
+        "end_date": "2026-02-10",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "d2bad820-f3bd-55fd-8b7a-68cc6209c353",
+        "contract_number": "GFC-WAR-003",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-CHL-103",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2023-10-01",
+        "end_date": "2025-09-30",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "0259d128-e05f-5489-a92c-390a6de1eae8",
+        "contract_number": "GFC-WAR-004",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-MTC-104",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2024-08-20",
+        "end_date": "2026-08-19",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "0f771a92-f333-52ed-984d-1e9fdb665ade",
+        "contract_number": "GFC-WAR-005",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-GR-105",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2022-04-05",
+        "end_date": "2024-04-04",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "a41b79b4-4002-500d-b25b-6d9ef35e3de4",
+        "contract_number": "HFP-WAR-006",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DRY-201",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2024-03-10",
+        "end_date": "2026-03-09",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "36d3f27c-dc80-533f-ae7d-ac95642bdba2",
+        "contract_number": "HFP-WAR-007",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DHD-202",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2023-09-22",
+        "end_date": "2025-09-21",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "db1e8750-d7cf-57d7-8235-fd6a229323eb",
+        "contract_number": "HFP-WAR-008",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-CHL-203",
+        "type": "warranty",
+        "status": "active",
+        "start_date": "2025-01-14",
+        "end_date": "2027-01-13",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "181b412e-a214-5f6e-80d3-3b159b84799b",
+        "contract_number": "HFP-WAR-009",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-MTC-204",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2023-02-17",
+        "end_date": "2025-02-16",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "1fea53f9-d492-500e-880e-51ce2d42fefa",
+        "contract_number": "HFP-WAR-010",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-GR-205",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2024-11-01",
+        "end_date": "2026-10-31",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "3eb59f37-bac9-5589-a652-dffeeb2fc764",
+        "contract_number": "MTP-WAR-011",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-DRY-301",
+        "type": "warranty",
+        "status": "active",
+        "start_date": "2025-05-06",
+        "end_date": "2027-05-05",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "e27c0663-cdd2-5109-b5e9-380bffe67362",
+        "contract_number": "MTP-WAR-012",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-DHD-302",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2022-12-12",
+        "end_date": "2024-12-11",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "99376f8b-4c98-50b8-b250-289a9998a8ab",
+        "contract_number": "MTP-WAR-013",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-CHL-303",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2024-07-07",
+        "end_date": "2026-07-06",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "d3a9210c-c093-5762-b70d-420c00c66d10",
+        "contract_number": "MTP-WAR-014",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-MTC-304",
+        "type": "warranty",
+        "status": "active",
+        "start_date": "2025-02-02",
+        "end_date": "2027-02-01",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "9c3bd292-91be-55b2-b2a9-5e8687d48242",
+        "contract_number": "MTP-WAR-015",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-GR-305",
+        "type": "warranty",
+        "status": "expired",
+        "start_date": "2022-03-18",
+        "end_date": "2024-03-17",
+        "annual_visit_limit": null,
+        "breakdown_visit_fee": null,
+        "covered_services": [
+          "manufacturing defects",
+          "control electronics subject to policy"
+        ]
+      },
+      {
+        "id": "84fefb15-74b3-5e34-af61-3571f4a1f297",
+        "contract_number": "GFC-AMC-002",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DHD-102",
+        "type": "amc",
+        "status": "active",
+        "start_date": "2026-03-01",
+        "end_date": "2027-02-28",
+        "annual_visit_limit": 3,
+        "breakdown_visit_fee": 15000,
+        "covered_services": [
+          "scheduled preventive maintenance",
+          "remote troubleshooting",
+          "breakdown visit subject to contract terms"
+        ]
+      },
+      {
+        "id": "e437b601-d3f4-5039-8a76-e331dbc336b0",
+        "contract_number": "HFP-AMC-007",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DHD-202",
+        "type": "amc",
+        "status": "active",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-31",
+        "annual_visit_limit": 4,
+        "breakdown_visit_fee": 14500,
+        "covered_services": [
+          "scheduled preventive maintenance",
+          "remote troubleshooting",
+          "breakdown visit subject to contract terms"
+        ]
+      },
+      {
+        "id": "504c46a7-7c7b-5018-baa4-fc1dee5a6994",
+        "contract_number": "HFP-AMC-009",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-MTC-204",
+        "type": "amc",
+        "status": "active",
+        "start_date": "2026-06-01",
+        "end_date": "2027-05-31",
+        "annual_visit_limit": 2,
+        "breakdown_visit_fee": 13000,
+        "covered_services": [
+          "scheduled preventive maintenance",
+          "remote troubleshooting",
+          "breakdown visit subject to contract terms"
+        ]
+      },
+      {
+        "id": "6afe99a7-5356-54df-b1ea-b19b1ee40896",
+        "contract_number": "MTP-AMC-015",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-GR-305",
+        "type": "amc",
+        "status": "active",
+        "start_date": "2026-02-01",
+        "end_date": "2027-01-31",
+        "annual_visit_limit": 3,
+        "breakdown_visit_fee": 18000,
+        "covered_services": [
+          "scheduled preventive maintenance",
+          "remote troubleshooting",
+          "breakdown visit subject to contract terms"
+        ]
+      },
+      {
+        "id": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+        "contract_number": "GFC-AMC-001",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DRY-101",
+        "type": "amc",
+        "status": "active",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-31",
+        "annual_visit_limit": 4,
+        "breakdown_visit_fee": 12500,
+        "covered_services": [
+          "scheduled preventive maintenance",
+          "remote troubleshooting",
+          "breakdown visit subject to contract terms"
+        ]
+      },
+      {
+        "id": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf",
+        "contract_number": "GFC-AMC-003",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-CHL-103",
+        "type": "amc",
+        "status": "active",
+        "start_date": "2026-04-01",
+        "end_date": "2027-03-31",
+        "annual_visit_limit": 4,
+        "breakdown_visit_fee": 11000,
+        "covered_services": [
+          "scheduled preventive maintenance",
+          "remote troubleshooting",
+          "breakdown visit subject to contract terms"
+        ]
+      },
+      {
+        "id": "e4865131-283a-57d4-b3d0-108e00f8f76c",
+        "contract_number": "MTP-AMC-011",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-DRY-301",
+        "type": "amc",
+        "status": "active",
+        "start_date": "2026-07-01",
+        "end_date": "2027-06-30",
+        "annual_visit_limit": 4,
+        "breakdown_visit_fee": 12000,
+        "covered_services": [
+          "scheduled preventive maintenance",
+          "remote troubleshooting",
+          "breakdown visit subject to contract terms"
+        ]
+      }
+    ],
+    "tickets": [
+      {
+        "id": "1081b708-cab4-546c-b6f3-45921cc0500c",
+        "reference": "MTS-4001",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DRY-101",
+        "title": "Airflow feedback below expected range",
+        "status": "resolved",
+        "error_code": "DRY-E12"
+      },
+      {
+        "id": "4ba112cc-51bf-5a74-b430-e31a50eb1603",
+        "reference": "MTS-4002",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DHD-102",
+        "title": "Dew point remains above target",
+        "status": "resolved",
+        "error_code": "DHD-E11"
+      },
+      {
+        "id": "1f042740-36b4-54b9-8ddc-16768960bdf1",
+        "reference": "MTS-4003",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-CHL-103",
+        "title": "Process water flow feedback low",
+        "status": "resolved",
+        "error_code": "CHL-F09"
+      },
+      {
+        "id": "6d656aeb-a843-5bcc-bc6c-fce330b392d6",
+        "reference": "MTS-4004",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-MTC-104",
+        "title": "Outlet temperature deviation",
+        "status": "resolved",
+        "error_code": "MTC-T12"
+      },
+      {
+        "id": "5dd95754-f778-5df0-93e5-be190b28e9e4",
+        "reference": "MTS-4005",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-GR-105",
+        "title": "Rotor load above operating threshold",
+        "status": "resolved",
+        "error_code": "GR-J09"
+      },
+      {
+        "id": "1a095b32-712a-5f19-bb10-7cecabdd64b9",
+        "reference": "MTS-4006",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DRY-201",
+        "title": "Airflow feedback below expected range",
+        "status": "resolved",
+        "error_code": "DRY-E12"
+      },
+      {
+        "id": "b56aca51-ada6-538f-a5db-30438cd110a6",
+        "reference": "MTS-4007",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DHD-202",
+        "title": "Dew point remains above target",
+        "status": "resolved",
+        "error_code": "DHD-E11"
+      },
+      {
+        "id": "63dc6edd-514d-5ec4-9666-15510c7b15be",
+        "reference": "MTS-4008",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-CHL-203",
+        "title": "Process water flow feedback low",
+        "status": "resolved",
+        "error_code": "CHL-F09"
+      },
+      {
+        "id": "1acc668c-938d-5972-b3b5-7d880622f85f",
+        "reference": "MTS-4009",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-MTC-204",
+        "title": "Outlet temperature deviation",
+        "status": "resolved",
+        "error_code": "MTC-T12"
+      },
+      {
+        "id": "1af16208-6508-5eab-a7fd-25b79bac94c8",
+        "reference": "MTS-4010",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-GR-205",
+        "title": "Rotor load above operating threshold",
+        "status": "resolved",
+        "error_code": "GR-J09"
+      },
+      {
+        "id": "f2347664-ac3d-59f9-80a4-16a620ee6950",
+        "reference": "MTS-4011",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-DRY-301",
+        "title": "Airflow feedback below expected range",
+        "status": "resolved",
+        "error_code": "DRY-E12"
+      },
+      {
+        "id": "b4c51b92-e1c5-57f7-b4d1-9c8a5bd039cf",
+        "reference": "MTS-4012",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-DHD-302",
+        "title": "Dew point remains above target",
+        "status": "resolved",
+        "error_code": "DHD-E11"
+      },
+      {
+        "id": "263e8b9f-3579-571d-b53a-26c41d9afbc8",
+        "reference": "MTS-4013",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-CHL-303",
+        "title": "Process water flow feedback low",
+        "status": "resolved",
+        "error_code": "CHL-F09"
+      },
+      {
+        "id": "1d127ebe-5df8-5add-ad85-283131a94c9f",
+        "reference": "MTS-4014",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-MTC-304",
+        "title": "Outlet temperature deviation",
+        "status": "resolved",
+        "error_code": "MTC-T12"
+      },
+      {
+        "id": "79553a51-54f0-58af-9295-de73f301e925",
+        "reference": "MTS-4015",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-GR-305",
+        "title": "Rotor load above operating threshold",
+        "status": "resolved",
+        "error_code": "GR-J09"
+      },
+      {
+        "id": "2e1d6b50-75a6-52b2-a961-aabf18bd98ac",
+        "reference": "MTS-4016",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DRY-101",
+        "title": "DRY-220 airflow issue recurred",
+        "status": "open",
+        "error_code": "DRY-E12"
+      },
+      {
+        "id": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+        "reference": "MTS-4017",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DHD-202",
+        "title": "Repeated high dew-point alarm",
+        "status": "in_progress",
+        "error_code": "DHD-E11"
+      },
+      {
+        "id": "d248ce6f-613e-5618-9ef5-4661f7abc094",
+        "reference": "MTS-4018",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-GR-305",
+        "title": "Cutter belt replacement requested",
+        "status": "waiting_for_parts",
+        "error_code": "GR-J02"
+      },
+      {
+        "id": "623b3ca1-9b8a-5fd5-bad1-0fd22be7ec8f",
+        "reference": "MTS-4019",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-CHL-103",
+        "title": "Chiller flow alarm recurring",
+        "status": "open",
+        "error_code": "CHL-F09"
+      }
+    ],
+    "service_visits": [
+      {
+        "id": "585ca91c-6dac-5cf5-b0b1-58030d8c9e81",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DRY-101",
+        "ticket_id": "1081b708-cab4-546c-b6f3-45921cc0500c",
+        "contract_id": null,
+        "engineer": "Engineer A. Rao",
+        "status": "completed",
+        "scheduled_at": "2025-11-04T10:00:00+05:30",
+        "completed_at": "2025-11-04T15:00:00+05:30",
+        "findings": "Fine polymer dust was observed loading the filter media. Airflow feedback returned to the normal displayed range during the observation period. No sensor fault was demonstrated.",
+        "resolution": "Filter media cleaned for inspection; differential pressure monitoring recommended. Permanent root cause not confirmed."
+      },
+      {
+        "id": "e5525081-13f9-5e60-8d13-164e596b9a68",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DRY-101",
+        "ticket_id": "2e1d6b50-75a6-52b2-a961-aabf18bd98ac",
+        "contract_id": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+        "engineer": "Engineer S. Iyer",
+        "status": "completed",
+        "scheduled_at": "2026-11-20T10:00:00+05:30",
+        "completed_at": "2026-11-20T15:00:00+05:30",
+        "findings": "Filter differential-pressure indicator was above the normal operating band. No electrical panel was opened during the customer-visible checks.",
+        "resolution": "Filter element replacement recommended. Airflow sensor replacement was not approved because no sensor fault had been confirmed."
+      },
+      {
+        "id": "cdb4d93a-13b2-510f-b2c4-8f4aa29d579c",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DHD-102",
+        "ticket_id": "4ba112cc-51bf-5a74-b430-e31a50eb1603",
+        "contract_id": "84fefb15-74b3-5e34-af61-3571f4a1f297",
+        "engineer": "Engineer N. Mehta",
+        "status": "completed",
+        "scheduled_at": "2026-05-16T10:00:00+05:30",
+        "completed_at": "2026-05-16T15:00:00+05:30",
+        "findings": "Dew-point log showed recovery delay after regeneration. Probe reading was intermittent during the recorded sample; no probe replacement was performed.",
+        "resolution": "Recorded regeneration profile and recommended follow-up trend capture."
+      },
+      {
+        "id": "a9f816d9-8381-5179-ae16-45fef977f2f0",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-CHL-103",
+        "ticket_id": "1f042740-36b4-54b9-8ddc-16768960bdf1",
+        "contract_id": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf",
+        "engineer": "Engineer P. Das",
+        "status": "completed",
+        "scheduled_at": "2026-05-18T10:00:00+05:30",
+        "completed_at": "2026-05-18T15:00:00+05:30",
+        "findings": "Strainer contained process residue. Flow feedback improved after the authorised external strainer inspection; pump failure was not established.",
+        "resolution": "Strainer serviced; monitor flow feedback and raise a follow-up request if CHL-F09 recurs."
+      },
+      {
+        "id": "a658262d-f5c0-51d2-8ba6-2788f6543e81",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-MTC-104",
+        "ticket_id": "6d656aeb-a843-5bcc-bc6c-fce330b392d6",
+        "contract_id": null,
+        "engineer": "Engineer R. Khan",
+        "status": "completed",
+        "scheduled_at": "2026-05-20T10:00:00+05:30",
+        "completed_at": "2026-05-20T15:00:00+05:30",
+        "findings": "Controller log showed outlet temperature deviation. Control valve response was within the recorded test range; further trend monitoring recommended.",
+        "resolution": "Setpoint and trend history recorded; no component replacement authorised."
+      },
+      {
+        "id": "eb087311-b314-543b-85ba-7c44aee69d7e",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-GR-105",
+        "ticket_id": "5dd95754-f778-5df0-93e5-be190b28e9e4",
+        "contract_id": null,
+        "engineer": "Engineer V. Shah",
+        "status": "completed",
+        "scheduled_at": "2026-05-22T10:00:00+05:30",
+        "completed_at": "2026-05-22T15:00:00+05:30",
+        "findings": "Drive belt wear was visible during the stopped-machine inspection. Rotor bearing failure was not established.",
+        "resolution": "Belt wear documented; replacement requires correct part confirmation and approved order."
+      },
+      {
+        "id": "70a2f936-6c5c-5486-9d94-e34141ef42df",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DRY-201",
+        "ticket_id": "1a095b32-712a-5f19-bb10-7cecabdd64b9",
+        "contract_id": null,
+        "engineer": "Engineer S. Iyer",
+        "status": "completed",
+        "scheduled_at": "2026-06-16T10:00:00+05:30",
+        "completed_at": "2026-06-16T15:00:00+05:30",
+        "findings": "No abnormal condition was reproduced during the visit.",
+        "resolution": "Inspection completed."
+      },
+      {
+        "id": "561914d1-cd46-597b-9a55-babf2c482891",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DHD-202",
+        "ticket_id": "b56aca51-ada6-538f-a5db-30438cd110a6",
+        "contract_id": "e437b601-d3f4-5039-8a76-e331dbc336b0",
+        "engineer": "Engineer N. Mehta",
+        "status": "completed",
+        "scheduled_at": "2026-06-18T10:00:00+05:30",
+        "completed_at": "2026-06-18T15:00:00+05:30",
+        "findings": "Dew-point log showed recovery delay after regeneration. Probe reading was intermittent during the recorded sample; no probe replacement was performed.",
+        "resolution": "Recorded regeneration profile and recommended follow-up trend capture."
+      },
+      {
+        "id": "7a6223a3-4291-5367-ae03-708f13bc623a",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-CHL-203",
+        "ticket_id": "63dc6edd-514d-5ec4-9666-15510c7b15be",
+        "contract_id": null,
+        "engineer": "Engineer P. Das",
+        "status": "completed",
+        "scheduled_at": "2026-06-20T10:00:00+05:30",
+        "completed_at": "2026-06-20T15:00:00+05:30",
+        "findings": "Strainer contained process residue. Flow feedback improved after the authorised external strainer inspection; pump failure was not established.",
+        "resolution": "Strainer serviced; monitor flow feedback and raise a follow-up request if CHL-F09 recurs."
+      },
+      {
+        "id": "9071d58b-6d7b-5455-b2ab-f4956bf41331",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-MTC-204",
+        "ticket_id": "1acc668c-938d-5972-b3b5-7d880622f85f",
+        "contract_id": "504c46a7-7c7b-5018-baa4-fc1dee5a6994",
+        "engineer": "Engineer R. Khan",
+        "status": "completed",
+        "scheduled_at": "2026-06-22T10:00:00+05:30",
+        "completed_at": "2026-06-22T15:00:00+05:30",
+        "findings": "Controller log showed outlet temperature deviation. Control valve response was within the recorded test range; further trend monitoring recommended.",
+        "resolution": "Setpoint and trend history recorded; no component replacement authorised."
+      },
+      {
+        "id": "011022a7-3ed7-537f-bcc4-a153c949d736",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-GR-205",
+        "ticket_id": "1af16208-6508-5eab-a7fd-25b79bac94c8",
+        "contract_id": null,
+        "engineer": "Engineer V. Shah",
+        "status": "completed",
+        "scheduled_at": "2026-06-24T10:00:00+05:30",
+        "completed_at": "2026-06-24T15:00:00+05:30",
+        "findings": "Drive belt wear was visible during the stopped-machine inspection. Rotor bearing failure was not established.",
+        "resolution": "Belt wear documented; replacement requires correct part confirmation and approved order."
+      },
+      {
+        "id": "dde02a36-a4ad-59c2-aec0-74cd2aefee15",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-DRY-301",
+        "ticket_id": "f2347664-ac3d-59f9-80a4-16a620ee6950",
+        "contract_id": "e4865131-283a-57d4-b3d0-108e00f8f76c",
+        "engineer": "Engineer S. Iyer",
+        "status": "completed",
+        "scheduled_at": "2026-07-22T10:00:00+05:30",
+        "completed_at": "2026-07-22T15:00:00+05:30",
+        "findings": "No abnormal condition was reproduced during the visit.",
+        "resolution": "Inspection completed."
+      },
+      {
+        "id": "4c0944ae-f355-53e2-b45c-0958753a2961",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-DHD-302",
+        "ticket_id": "b4c51b92-e1c5-57f7-b4d1-9c8a5bd039cf",
+        "contract_id": null,
+        "engineer": "Engineer N. Mehta",
+        "status": "completed",
+        "scheduled_at": "2026-07-24T10:00:00+05:30",
+        "completed_at": "2026-07-24T15:00:00+05:30",
+        "findings": "Dew-point log showed recovery delay after regeneration. Probe reading was intermittent during the recorded sample; no probe replacement was performed.",
+        "resolution": "Recorded regeneration profile and recommended follow-up trend capture."
+      },
+      {
+        "id": "1f3dfe76-2178-52ca-b3a0-12de932d6ab1",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-CHL-303",
+        "ticket_id": "263e8b9f-3579-571d-b53a-26c41d9afbc8",
+        "contract_id": null,
+        "engineer": "Engineer P. Das",
+        "status": "completed",
+        "scheduled_at": "2026-07-26T10:00:00+05:30",
+        "completed_at": "2026-07-26T15:00:00+05:30",
+        "findings": "Strainer contained process residue. Flow feedback improved after the authorised external strainer inspection; pump failure was not established.",
+        "resolution": "Strainer serviced; monitor flow feedback and raise a follow-up request if CHL-F09 recurs."
+      },
+      {
+        "id": "46cc8cf9-73ce-5f41-96d9-6a908848755d",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-MTC-304",
+        "ticket_id": "1d127ebe-5df8-5add-ad85-283131a94c9f",
+        "contract_id": null,
+        "engineer": "Engineer R. Khan",
+        "status": "completed",
+        "scheduled_at": "2026-07-28T10:00:00+05:30",
+        "completed_at": "2026-07-28T15:00:00+05:30",
+        "findings": "Controller log showed outlet temperature deviation. Control valve response was within the recorded test range; further trend monitoring recommended.",
+        "resolution": "Setpoint and trend history recorded; no component replacement authorised."
+      },
+      {
+        "id": "c7743ed9-6b53-5c24-ae98-1c71c88de0da",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-GR-305",
+        "ticket_id": "79553a51-54f0-58af-9295-de73f301e925",
+        "contract_id": "6afe99a7-5356-54df-b1ea-b19b1ee40896",
+        "engineer": "Engineer V. Shah",
+        "status": "completed",
+        "scheduled_at": "2026-07-30T10:00:00+05:30",
+        "completed_at": "2026-07-30T15:00:00+05:30",
+        "findings": "Drive belt wear was visible during the stopped-machine inspection. Rotor bearing failure was not established.",
+        "resolution": "Belt wear documented; replacement requires correct part confirmation and approved order."
+      },
+      {
+        "id": "0db495cc-99cb-5631-bc2f-c978f6e29bee",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DHD-202",
+        "ticket_id": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+        "contract_id": "e437b601-d3f4-5039-8a76-e331dbc336b0",
+        "engineer": "Engineer N. Mehta",
+        "status": "completed",
+        "scheduled_at": "2026-10-10T10:00:00+05:30",
+        "completed_at": "2026-10-10T15:00:00+05:30",
+        "findings": "Trend export showed dew point rising after regeneration on two cycles. The operator suspected the probe; technician recorded probe readings as intermittent but did not confirm probe failure.",
+        "resolution": "Capture a complete regeneration trend and inspect the probe connection through authorised service procedure."
+      },
+      {
+        "id": "d4240923-c5ce-536f-bd44-453e0212a507",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-CHL-103",
+        "ticket_id": "623b3ca1-9b8a-5fd5-bad1-0fd22be7ec8f",
+        "contract_id": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf",
+        "engineer": "Engineer P. Das",
+        "status": "completed",
+        "scheduled_at": "2026-12-05T10:00:00+05:30",
+        "completed_at": "2026-12-05T15:00:00+05:30",
+        "findings": "Flow alarm returned after strainer cleaning. No pump failure test was completed and the flow switch was not replaced.",
+        "resolution": "Escalate for a controlled flow-switch diagnostic at next service visit."
+      }
+    ],
+    "spare_parts": [
+      {
+        "id": "7c4bedf8-f2d0-51f8-8ce1-5dd53e7ffdca",
+        "part_number": "FLT-DRY-21",
+        "part_name": "DRY-220 intake filter cartridge",
+        "list_price": 4200,
+        "lead_time_days": 5
+      },
+      {
+        "id": "6cc1b383-b5b8-5157-ba8e-eacdd0ea7e14",
+        "part_number": "SNS-DRY-22",
+        "part_name": "DRY-220 airflow feedback sensor",
+        "list_price": 8700,
+        "lead_time_days": 12
+      },
+      {
+        "id": "08402526-7109-5a42-afaa-9e8769f3475f",
+        "part_number": "HTR-DRY-23",
+        "part_name": "DRY-220 regeneration heater assembly",
+        "list_price": 18500,
+        "lead_time_days": 21
+      },
+      {
+        "id": "1de98d0f-1efb-5f8b-b05d-1588dc18ab65",
+        "part_number": "FLT-DHD-31",
+        "part_name": "DHD-170 intake filter element",
+        "list_price": 3900,
+        "lead_time_days": 5
+      },
+      {
+        "id": "e05bb690-13f9-5c85-86b2-bd08d803dff0",
+        "part_number": "DPT-DHD-32",
+        "part_name": "DHD-170 dew-point probe",
+        "list_price": 11200,
+        "lead_time_days": 14
+      },
+      {
+        "id": "677c7884-ceaa-5660-9ac4-ce7aa7f58b5d",
+        "part_number": "HTR-DHD-33",
+        "part_name": "DHD-170 regeneration heater",
+        "list_price": 17200,
+        "lead_time_days": 18
+      },
+      {
+        "id": "3e0b28e0-765f-5ee5-b055-99d04b3827db",
+        "part_number": "PMP-CHL-41",
+        "part_name": "CHL-095 circulation pump",
+        "list_price": 22400,
+        "lead_time_days": 15
+      },
+      {
+        "id": "17dd2b8b-f251-5c6d-850a-9c5f77780073",
+        "part_number": "FLW-CHL-42",
+        "part_name": "CHL-095 flow switch",
+        "list_price": 5600,
+        "lead_time_days": 7
+      },
+      {
+        "id": "0b54a1c4-250a-5cf7-8c1c-f132b937da08",
+        "part_number": "STR-CHL-43",
+        "part_name": "CHL-095 water strainer element",
+        "list_price": 1800,
+        "lead_time_days": 3
+      },
+      {
+        "id": "d751976d-5bc4-55f6-ad47-8fcf55a3cc29",
+        "part_number": "TMP-MTC-51",
+        "part_name": "MTC-110 temperature sensor",
+        "list_price": 6400,
+        "lead_time_days": 8
+      },
+      {
+        "id": "e61e67a8-2d54-5e18-883a-97aa78ebd5a7",
+        "part_number": "VAL-MTC-52",
+        "part_name": "MTC-110 control valve assembly",
+        "list_price": 15600,
+        "lead_time_days": 16
+      },
+      {
+        "id": "b0e43a3e-e4d1-577d-992d-02456f43adec",
+        "part_number": "FLT-MTC-53",
+        "part_name": "MTC-110 return-line filter",
+        "list_price": 2100,
+        "lead_time_days": 4
+      },
+      {
+        "id": "d84bb23e-0319-56b0-a6ca-73a055f98748",
+        "part_number": "BLT-GR-61",
+        "part_name": "GR-420 cutter drive belt",
+        "list_price": 4900,
+        "lead_time_days": 6
+      },
+      {
+        "id": "d01d1ba8-0221-5892-b591-6681aaca7c9a",
+        "part_number": "BRG-GR-62",
+        "part_name": "GR-420 rotor bearing kit",
+        "list_price": 13800,
+        "lead_time_days": 12
+      },
+      {
+        "id": "aa0d3a2b-c473-5100-bcf5-7a9631b382fd",
+        "part_number": "KNF-GR-63",
+        "part_name": "GR-420 cutter knife set",
+        "list_price": 26500,
+        "lead_time_days": 20
+      }
+    ],
+    "compatibility": [
+      {
+        "machine_model": "DRY-220",
+        "part_number": "FLT-DRY-21",
+        "fitment_notes": "Listed fitment for DRY-220; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "DRY-220",
+        "part_number": "SNS-DRY-22",
+        "fitment_notes": "Listed fitment for DRY-220; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "DRY-220",
+        "part_number": "HTR-DRY-23",
+        "fitment_notes": "Listed fitment for DRY-220; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "DHD-170",
+        "part_number": "FLT-DHD-31",
+        "fitment_notes": "Listed fitment for DHD-170; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "DHD-170",
+        "part_number": "DPT-DHD-32",
+        "fitment_notes": "Listed fitment for DHD-170; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "DHD-170",
+        "part_number": "HTR-DHD-33",
+        "fitment_notes": "Listed fitment for DHD-170; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "CHL-095",
+        "part_number": "PMP-CHL-41",
+        "fitment_notes": "Listed fitment for CHL-095; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "CHL-095",
+        "part_number": "FLW-CHL-42",
+        "fitment_notes": "Listed fitment for CHL-095; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "CHL-095",
+        "part_number": "STR-CHL-43",
+        "fitment_notes": "Listed fitment for CHL-095; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "MTC-110",
+        "part_number": "TMP-MTC-51",
+        "fitment_notes": "Listed fitment for MTC-110; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "MTC-110",
+        "part_number": "VAL-MTC-52",
+        "fitment_notes": "Listed fitment for MTC-110; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "MTC-110",
+        "part_number": "FLT-MTC-53",
+        "fitment_notes": "Listed fitment for MTC-110; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "GR-420",
+        "part_number": "BLT-GR-61",
+        "fitment_notes": "Listed fitment for GR-420; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "GR-420",
+        "part_number": "BRG-GR-62",
+        "fitment_notes": "Listed fitment for GR-420; confirm machine serial and revision before order."
+      },
+      {
+        "machine_model": "GR-420",
+        "part_number": "KNF-GR-63",
+        "fitment_notes": "Listed fitment for GR-420; confirm machine serial and revision before order."
+      }
+    ],
+    "service_locations": [
+      {
+        "id": "6dace445-dc0e-5a24-b097-7c8b041fd20d",
+        "code": "MTS-VAD",
+        "name": "Vadodara Service Depot",
+        "city": "Vadodara"
+      },
+      {
+        "id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18",
+        "code": "MTS-JAI",
+        "name": "North Service Depot",
+        "city": "Jaipur"
+      },
+      {
+        "id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271",
+        "code": "MTS-COI",
+        "name": "West Service Depot",
+        "city": "Coimbatore"
+      }
+    ],
+    "inventory": [
+      {
+        "part_number": "FLT-DRY-21",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 1,
+        "quantity_reserved": 1,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "FLT-DRY-21",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "FLT-DRY-21",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 1,
+        "available_quantity": 1
+      },
+      {
+        "part_number": "SNS-DRY-22",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "SNS-DRY-22",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "SNS-DRY-22",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 3,
+        "quantity_reserved": 0,
+        "available_quantity": 3
+      },
+      {
+        "part_number": "HTR-DRY-23",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 3,
+        "quantity_reserved": 0,
+        "available_quantity": 3
+      },
+      {
+        "part_number": "HTR-DRY-23",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "HTR-DRY-23",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 4,
+        "quantity_reserved": 0,
+        "available_quantity": 4
+      },
+      {
+        "part_number": "FLT-DHD-31",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 4,
+        "quantity_reserved": 1,
+        "available_quantity": 3
+      },
+      {
+        "part_number": "FLT-DHD-31",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "FLT-DHD-31",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 5,
+        "quantity_reserved": 0,
+        "available_quantity": 5
+      },
+      {
+        "part_number": "DPT-DHD-32",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 5,
+        "quantity_reserved": 0,
+        "available_quantity": 5
+      },
+      {
+        "part_number": "DPT-DHD-32",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "DPT-DHD-32",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "HTR-DHD-33",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 1,
+        "quantity_reserved": 0,
+        "available_quantity": 1
+      },
+      {
+        "part_number": "HTR-DHD-33",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "HTR-DHD-33",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 1,
+        "quantity_reserved": 0,
+        "available_quantity": 1
+      },
+      {
+        "part_number": "PMP-CHL-41",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 1,
+        "available_quantity": 1
+      },
+      {
+        "part_number": "PMP-CHL-41",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "PMP-CHL-41",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "FLW-CHL-42",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 3,
+        "quantity_reserved": 0,
+        "available_quantity": 3
+      },
+      {
+        "part_number": "FLW-CHL-42",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "FLW-CHL-42",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 3,
+        "quantity_reserved": 0,
+        "available_quantity": 3
+      },
+      {
+        "part_number": "STR-CHL-43",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 4,
+        "quantity_reserved": 0,
+        "available_quantity": 4
+      },
+      {
+        "part_number": "STR-CHL-43",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "STR-CHL-43",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 4,
+        "quantity_reserved": 1,
+        "available_quantity": 3
+      },
+      {
+        "part_number": "TMP-MTC-51",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 5,
+        "quantity_reserved": 1,
+        "available_quantity": 4
+      },
+      {
+        "part_number": "TMP-MTC-51",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "TMP-MTC-51",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 5,
+        "quantity_reserved": 0,
+        "available_quantity": 5
+      },
+      {
+        "part_number": "VAL-MTC-52",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 1,
+        "quantity_reserved": 0,
+        "available_quantity": 1
+      },
+      {
+        "part_number": "VAL-MTC-52",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "VAL-MTC-52",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "FLT-MTC-53",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "FLT-MTC-53",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "FLT-MTC-53",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 1,
+        "quantity_reserved": 0,
+        "available_quantity": 1
+      },
+      {
+        "part_number": "BLT-GR-61",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 3,
+        "quantity_reserved": 1,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "BLT-GR-61",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 4,
+        "quantity_reserved": 1,
+        "available_quantity": 3
+      },
+      {
+        "part_number": "BLT-GR-61",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 1,
+        "available_quantity": 1
+      },
+      {
+        "part_number": "BRG-GR-62",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 4,
+        "quantity_reserved": 0,
+        "available_quantity": 4
+      },
+      {
+        "part_number": "BRG-GR-62",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 2,
+        "quantity_reserved": 0,
+        "available_quantity": 2
+      },
+      {
+        "part_number": "BRG-GR-62",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 3,
+        "quantity_reserved": 0,
+        "available_quantity": 3
+      },
+      {
+        "part_number": "KNF-GR-63",
+        "location_code": "MTS-VAD",
+        "quantity_on_hand": 5,
+        "quantity_reserved": 0,
+        "available_quantity": 5
+      },
+      {
+        "part_number": "KNF-GR-63",
+        "location_code": "MTS-JAI",
+        "quantity_on_hand": 0,
+        "quantity_reserved": 0,
+        "available_quantity": 0
+      },
+      {
+        "part_number": "KNF-GR-63",
+        "location_code": "MTS-COI",
+        "quantity_on_hand": 4,
+        "quantity_reserved": 0,
+        "available_quantity": 4
+      }
+    ],
+    "parts_orders": [
+      {
+        "id": "ec97bd41-5314-5239-a818-d6391c13c9c6",
+        "order_number": "GFC-PO-26041",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DRY-101",
+        "status": "processing",
+        "ordered_at": "2026-11-21",
+        "expected_delivery_at": "2026-12-30",
+        "dispatched_at": null,
+        "delivered_at": null,
+        "notes": "Customer requested two filter elements. Order is being processed; no dispatch event recorded."
+      },
+      {
+        "id": "5a790fe3-b6b5-5589-9f8c-c785625e15b0",
+        "order_number": "GFC-PO-26017",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-CHL-103",
+        "status": "delivered",
+        "ordered_at": "2026-05-17",
+        "expected_delivery_at": "2026-05-24",
+        "dispatched_at": "2026-05-20",
+        "delivered_at": "2026-05-23",
+        "notes": "Delivered to Haridwar receiving bay."
+      },
+      {
+        "id": "bbc4c40c-9d5d-545e-ae17-41e3a7401bdd",
+        "order_number": "HFP-PO-26019",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DHD-202",
+        "status": "delayed",
+        "ordered_at": "2026-10-12",
+        "expected_delivery_at": "2026-10-25",
+        "dispatched_at": null,
+        "delivered_at": null,
+        "notes": "Supplier confirmation pending. No dispatch scan exists."
+      },
+      {
+        "id": "a50ea7d0-9c11-501c-9e99-28cb5d0e3760",
+        "order_number": "HFP-PO-26004",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-GR-205",
+        "status": "dispatched",
+        "ordered_at": "2026-08-02",
+        "expected_delivery_at": "2026-08-09",
+        "dispatched_at": "2026-08-05",
+        "delivered_at": null,
+        "notes": "Carrier scan recorded; delivery not yet confirmed."
+      },
+      {
+        "id": "e4feee7a-65a5-550f-81dd-1cf4308d1337",
+        "order_number": "MTP-PO-26102",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-GR-305",
+        "status": "awaiting_approval",
+        "ordered_at": "2026-11-03",
+        "expected_delivery_at": "2026-11-18",
+        "dispatched_at": null,
+        "delivered_at": null,
+        "notes": "Awaiting procurement approval. A depot stock transfer has not been authorised."
+      },
+      {
+        "id": "c8ee46a3-b0ce-5338-8118-2f99b17aa6a8",
+        "order_number": "MTP-PO-26055",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-GR-305",
+        "status": "delivered",
+        "ordered_at": "2026-07-01",
+        "expected_delivery_at": "2026-07-08",
+        "dispatched_at": "2026-07-03",
+        "delivered_at": "2026-07-06",
+        "notes": "Delivered; signed receipt recorded."
+      },
+      {
+        "id": "b5e1632e-baa4-5e03-b56a-ef79ff867012",
+        "order_number": "GFC-PO-26009",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-DHD-102",
+        "status": "dispatched",
+        "ordered_at": "2026-09-03",
+        "expected_delivery_at": "2026-09-12",
+        "dispatched_at": "2026-09-07",
+        "delivered_at": null,
+        "notes": "Carrier pickup confirmed; delivery pending confirmation."
+      },
+      {
+        "id": "f93bb573-fe95-5c2b-8bfa-febc4e6dc09a",
+        "order_number": "HFP-PO-26025",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-MTC-204",
+        "status": "delivered",
+        "ordered_at": "2026-12-01",
+        "expected_delivery_at": "2026-12-08",
+        "dispatched_at": "2026-12-04",
+        "delivered_at": "2026-12-07",
+        "notes": "Delivered to Jaipur stores."
+      },
+      {
+        "id": "d7928efa-4047-54cb-be68-2515b5291a6e",
+        "order_number": "MTP-PO-26033",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-CHL-303",
+        "status": "processing",
+        "ordered_at": "2026-10-10",
+        "expected_delivery_at": "2026-12-29",
+        "dispatched_at": null,
+        "delivered_at": null,
+        "notes": "Processing at supplier. No dispatch confirmation."
+      },
+      {
+        "id": "bbf91b5b-deaa-5b45-88c1-a6dffa4c9dde",
+        "order_number": "GFC-PO-25991",
+        "customer_key": "GFC",
+        "machine_serial": "GFC-GR-105",
+        "status": "delivered",
+        "ordered_at": "2025-11-08",
+        "expected_delivery_at": "2025-11-15",
+        "dispatched_at": "2025-11-12",
+        "delivered_at": "2025-11-14",
+        "notes": "Delivered and signed by stores."
+      },
+      {
+        "id": "38282405-4110-560c-8588-663856c1913b",
+        "order_number": "HFP-PO-26038",
+        "customer_key": "HFP",
+        "machine_serial": "HFP-DRY-201",
+        "status": "cancelled",
+        "ordered_at": "2026-11-11",
+        "expected_delivery_at": "2026-11-20",
+        "dispatched_at": null,
+        "delivered_at": null,
+        "notes": "Cancelled by customer before dispatch."
+      },
+      {
+        "id": "891c5b1c-0fd8-5f24-a770-d93b155abebb",
+        "order_number": "MTP-PO-26012",
+        "customer_key": "MTP",
+        "machine_serial": "MTP-DHD-302",
+        "status": "delayed",
+        "ordered_at": "2026-08-14",
+        "expected_delivery_at": "2026-08-28",
+        "dispatched_at": null,
+        "delivered_at": null,
+        "notes": "Supplier lead time extended; new delivery date not confirmed."
+      }
+    ],
+    "support_interactions": [
+      {
+        "source_reference": "HIST-GFC-DRY-EMAIL-001",
+        "file": "greenfield_dry220_email_thread.md",
+        "customer_key": "GFC",
+        "document_type": "customer_email",
+        "machine_model": "DRY-220"
+      },
+      {
+        "source_reference": "HIST-GFC-DRY-SERVICE-001",
+        "file": "greenfield_dry220_service_report.md",
+        "customer_key": "GFC",
+        "document_type": "service_report",
+        "machine_model": "DRY-220"
+      },
+      {
+        "source_reference": "HIST-GFC-CHL-EMAIL-001",
+        "file": "greenfield_chl095_email_thread.md",
+        "customer_key": "GFC",
+        "document_type": "customer_email",
+        "machine_model": "CHL-095"
+      },
+      {
+        "source_reference": "HIST-HFP-DHD-EMAIL-001",
+        "file": "horizon_dhd170_email_thread.md",
+        "customer_key": "HFP",
+        "document_type": "customer_email",
+        "machine_model": "DHD-170"
+      },
+      {
+        "source_reference": "HIST-HFP-DHD-DUP-001",
+        "file": "horizon_dhd170_duplicate_message.md",
+        "customer_key": "HFP",
+        "document_type": "customer_email",
+        "machine_model": "DHD-170"
+      },
+      {
+        "source_reference": "HIST-HFP-GR-SERVICE-001",
+        "file": "horizon_gr420_service_report.md",
+        "customer_key": "HFP",
+        "document_type": "service_report",
+        "machine_model": "GR-420"
+      },
+      {
+        "source_reference": "HIST-MTP-GR-ORDER-001",
+        "file": "meridian_gr420_parts_email_thread.md",
+        "customer_key": "MTP",
+        "document_type": "customer_email",
+        "machine_model": "GR-420"
+      },
+      {
+        "source_reference": "HIST-MTP-CHL-SERVICE-001",
+        "file": "meridian_chl095_service_report.md",
+        "customer_key": "MTP",
+        "document_type": "service_report",
+        "machine_model": "CHL-095"
+      },
+      {
+        "source_reference": "HIST-MTP-MTC-EMAIL-001",
+        "file": "meridian_mtc110_email_thread.md",
+        "customer_key": "MTP",
+        "document_type": "customer_email",
+        "machine_model": "MTC-110"
+      },
+      {
+        "source_reference": "HIST-GFC-ORDER-001",
+        "file": "greenfield_parts_order_followup.md",
+        "customer_key": "GFC",
+        "document_type": "customer_email",
+        "machine_model": "DRY-220"
+      },
+      {
+        "source_reference": "HIST-HFP-DRY-EMAIL-001",
+        "file": "horizon_dry220_email_thread.md",
+        "customer_key": "HFP",
+        "document_type": "customer_email",
+        "machine_model": "DRY-220"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "operates_plant",
+      "to_type": "plant",
+      "to_id": "eb5374fa-6c15-5990-84ec-12f9acc5f5e8"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "operates_plant",
+      "to_type": "plant",
+      "to_id": "d521ae5a-24f8-5193-94d1-96b310c4f192"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "operates_plant",
+      "to_type": "plant",
+      "to_id": "d8333f57-3f93-5b1d-939c-96d2d12d3177"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "operates_plant",
+      "to_type": "plant",
+      "to_id": "9a0994b0-664d-59d1-9dcc-d0e604813850"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "operates_plant",
+      "to_type": "plant",
+      "to_id": "2540d70a-f63f-5866-98e8-5a1f3be98651"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "operates_plant",
+      "to_type": "plant",
+      "to_id": "8c85dd63-4bc3-5963-aa79-d7bde9d8c6b3"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "e2bc6988-c5cf-5b53-947d-c8faba176064"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "eb5374fa-6c15-5990-84ec-12f9acc5f5e8",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "e2bc6988-c5cf-5b53-947d-c8faba176064"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "e68c2522-b30d-547d-aa25-d9d939002c2e"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "eb5374fa-6c15-5990-84ec-12f9acc5f5e8",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "e68c2522-b30d-547d-aa25-d9d939002c2e"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "4ed92612-12a4-5354-a660-d30678acf559"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "d521ae5a-24f8-5193-94d1-96b310c4f192",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "4ed92612-12a4-5354-a660-d30678acf559"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "5ef4b2c3-6bf1-5a97-a64a-42ff807f56fb"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "d521ae5a-24f8-5193-94d1-96b310c4f192",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "5ef4b2c3-6bf1-5a97-a64a-42ff807f56fb"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "3d266db2-4762-5660-a790-9981cee9688f"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "eb5374fa-6c15-5990-84ec-12f9acc5f5e8",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "3d266db2-4762-5660-a790-9981cee9688f"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "dd426f0d-6baa-5693-b32c-405f10de5ad6"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "d8333f57-3f93-5b1d-939c-96d2d12d3177",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "dd426f0d-6baa-5693-b32c-405f10de5ad6"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "d8333f57-3f93-5b1d-939c-96d2d12d3177",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "6d8315fc-6c89-513b-a496-ad47e9d335a1"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "9a0994b0-664d-59d1-9dcc-d0e604813850",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "6d8315fc-6c89-513b-a496-ad47e9d335a1"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "b8394d1c-b0e0-5eb8-98d2-25acfc65dfe1"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "9a0994b0-664d-59d1-9dcc-d0e604813850",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "b8394d1c-b0e0-5eb8-98d2-25acfc65dfe1"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "c164af90-748a-58b2-8d8f-f4f02d053165"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "d8333f57-3f93-5b1d-939c-96d2d12d3177",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "c164af90-748a-58b2-8d8f-f4f02d053165"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "01c4ed43-1e9c-5e5d-b83d-6096abd6a778"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "2540d70a-f63f-5866-98e8-5a1f3be98651",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "01c4ed43-1e9c-5e5d-b83d-6096abd6a778"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "fd382095-2eb4-587b-8b9c-8df493009c10"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "2540d70a-f63f-5866-98e8-5a1f3be98651",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "fd382095-2eb4-587b-8b9c-8df493009c10"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "3a52bcf3-9bbc-588d-9c9d-3f8f7b3f4fbd"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "8c85dd63-4bc3-5963-aa79-d7bde9d8c6b3",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "3a52bcf3-9bbc-588d-9c9d-3f8f7b3f4fbd"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "0ca8d4e4-4da8-577a-aaa4-f857d074bcac"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "8c85dd63-4bc3-5963-aa79-d7bde9d8c6b3",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "0ca8d4e4-4da8-577a-aaa4-f857d074bcac"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "owns_machine",
+      "to_type": "machine",
+      "to_id": "846fb05a-92d4-5b48-85a1-f8199c69d616"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "2540d70a-f63f-5866-98e8-5a1f3be98651",
+      "relation": "hosts_machine",
+      "to_type": "machine",
+      "to_id": "846fb05a-92d4-5b48-85a1-f8199c69d616"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "284a0bd8-b2e1-5d11-bf6e-07d7f9d0ed3b"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "eb5374fa-6c15-5990-84ec-12f9acc5f5e8",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "284a0bd8-b2e1-5d11-bf6e-07d7f9d0ed3b"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "4fc1bb31-ffbe-52f3-b82d-ca7bcd07051c"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "d521ae5a-24f8-5193-94d1-96b310c4f192",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "4fc1bb31-ffbe-52f3-b82d-ca7bcd07051c"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "29a77e06-130c-567f-bc5d-7cafe6249486"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "eb5374fa-6c15-5990-84ec-12f9acc5f5e8",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "29a77e06-130c-567f-bc5d-7cafe6249486"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "95a23b9e-d7b1-5157-a36d-3e232094c19c"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "d8333f57-3f93-5b1d-939c-96d2d12d3177",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "95a23b9e-d7b1-5157-a36d-3e232094c19c"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "264ac018-8e79-5fcd-8998-4a00da500adc"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "9a0994b0-664d-59d1-9dcc-d0e604813850",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "264ac018-8e79-5fcd-8998-4a00da500adc"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "f960dc83-3ccd-5d90-a86d-e729ae0e0a53"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "d8333f57-3f93-5b1d-939c-96d2d12d3177",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "f960dc83-3ccd-5d90-a86d-e729ae0e0a53"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "e3d206d7-f7eb-54b1-be83-b9d0fb8346e7"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "2540d70a-f63f-5866-98e8-5a1f3be98651",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "e3d206d7-f7eb-54b1-be83-b9d0fb8346e7"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "3798e8d8-59b2-57e6-875c-86a2a03cd10c"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "8c85dd63-4bc3-5963-aa79-d7bde9d8c6b3",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "3798e8d8-59b2-57e6-875c-86a2a03cd10c"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "has_contact",
+      "to_type": "contact",
+      "to_id": "f5529eae-489f-5b89-bd96-f494d4e561a0"
+    },
+    {
+      "from_type": "plant",
+      "from_id": "2540d70a-f63f-5866-98e8-5a1f3be98651",
+      "relation": "has_authorised_contact",
+      "to_type": "contact",
+      "to_id": "f5529eae-489f-5b89-bd96-f494d4e561a0"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "8f541b50-7a49-56c3-aa89-7ca4e2538a0f"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "f1ff0bfa-1292-5989-a1de-8bde9ec151bd"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "4ed92612-12a4-5354-a660-d30678acf559",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "d2bad820-f3bd-55fd-8b7a-68cc6209c353"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "5ef4b2c3-6bf1-5a97-a64a-42ff807f56fb",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "0259d128-e05f-5489-a92c-390a6de1eae8"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3d266db2-4762-5660-a790-9981cee9688f",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "0f771a92-f333-52ed-984d-1e9fdb665ade"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "dd426f0d-6baa-5693-b32c-405f10de5ad6",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "a41b79b4-4002-500d-b25b-6d9ef35e3de4"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "36d3f27c-dc80-533f-ae7d-ac95642bdba2"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "6d8315fc-6c89-513b-a496-ad47e9d335a1",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "db1e8750-d7cf-57d7-8235-fd6a229323eb"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "b8394d1c-b0e0-5eb8-98d2-25acfc65dfe1",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "181b412e-a214-5f6e-80d3-3b159b84799b"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "c164af90-748a-58b2-8d8f-f4f02d053165",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "1fea53f9-d492-500e-880e-51ce2d42fefa"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "01c4ed43-1e9c-5e5d-b83d-6096abd6a778",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "3eb59f37-bac9-5589-a652-dffeeb2fc764"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "fd382095-2eb4-587b-8b9c-8df493009c10",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "e27c0663-cdd2-5109-b5e9-380bffe67362"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3a52bcf3-9bbc-588d-9c9d-3f8f7b3f4fbd",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "99376f8b-4c98-50b8-b250-289a9998a8ab"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "0ca8d4e4-4da8-577a-aaa4-f857d074bcac",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "d3a9210c-c093-5762-b70d-420c00c66d10"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "9c3bd292-91be-55b2-b2a9-5e8687d48242"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "84fefb15-74b3-5e34-af61-3571f4a1f297"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "e437b601-d3f4-5039-8a76-e331dbc336b0"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "b8394d1c-b0e0-5eb8-98d2-25acfc65dfe1",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "504c46a7-7c7b-5018-baa4-fc1dee5a6994"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "6afe99a7-5356-54df-b1ea-b19b1ee40896"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "f81621be-38de-5d2c-9dc7-888d70cf2f63"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "4ed92612-12a4-5354-a660-d30678acf559",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "01c4ed43-1e9c-5e5d-b83d-6096abd6a778",
+      "relation": "covered_by_contract",
+      "to_type": "contract",
+      "to_id": "e4865131-283a-57d4-b3d0-108e00f8f76c"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "1081b708-cab4-546c-b6f3-45921cc0500c"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "4ba112cc-51bf-5a74-b430-e31a50eb1603"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "4ed92612-12a4-5354-a660-d30678acf559",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "1f042740-36b4-54b9-8ddc-16768960bdf1"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "5ef4b2c3-6bf1-5a97-a64a-42ff807f56fb",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "6d656aeb-a843-5bcc-bc6c-fce330b392d6"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3d266db2-4762-5660-a790-9981cee9688f",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "5dd95754-f778-5df0-93e5-be190b28e9e4"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "dd426f0d-6baa-5693-b32c-405f10de5ad6",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "1a095b32-712a-5f19-bb10-7cecabdd64b9"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "b56aca51-ada6-538f-a5db-30438cd110a6"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "6d8315fc-6c89-513b-a496-ad47e9d335a1",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "63dc6edd-514d-5ec4-9666-15510c7b15be"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "b8394d1c-b0e0-5eb8-98d2-25acfc65dfe1",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "1acc668c-938d-5972-b3b5-7d880622f85f"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "c164af90-748a-58b2-8d8f-f4f02d053165",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "1af16208-6508-5eab-a7fd-25b79bac94c8"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "01c4ed43-1e9c-5e5d-b83d-6096abd6a778",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "f2347664-ac3d-59f9-80a4-16a620ee6950"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "fd382095-2eb4-587b-8b9c-8df493009c10",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "b4c51b92-e1c5-57f7-b4d1-9c8a5bd039cf"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3a52bcf3-9bbc-588d-9c9d-3f8f7b3f4fbd",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "263e8b9f-3579-571d-b53a-26c41d9afbc8"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "0ca8d4e4-4da8-577a-aaa4-f857d074bcac",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "1d127ebe-5df8-5add-ad85-283131a94c9f"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "79553a51-54f0-58af-9295-de73f301e925"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "2e1d6b50-75a6-52b2-a961-aabf18bd98ac"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "1fb93406-2eb9-5736-8099-67fdd166f0e2"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "d248ce6f-613e-5618-9ef5-4661f7abc094"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "4ed92612-12a4-5354-a660-d30678acf559",
+      "relation": "has_ticket",
+      "to_type": "ticket",
+      "to_id": "623b3ca1-9b8a-5fd5-bad1-0fd22be7ec8f"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "1081b708-cab4-546c-b6f3-45921cc0500c",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "585ca91c-6dac-5cf5-b0b1-58030d8c9e81"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "585ca91c-6dac-5cf5-b0b1-58030d8c9e81"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "2e1d6b50-75a6-52b2-a961-aabf18bd98ac",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "e5525081-13f9-5e60-8d13-164e596b9a68"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "e5525081-13f9-5e60-8d13-164e596b9a68"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "e5525081-13f9-5e60-8d13-164e596b9a68",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "f81621be-38de-5d2c-9dc7-888d70cf2f63"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "4ba112cc-51bf-5a74-b430-e31a50eb1603",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "cdb4d93a-13b2-510f-b2c4-8f4aa29d579c"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "cdb4d93a-13b2-510f-b2c4-8f4aa29d579c"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "cdb4d93a-13b2-510f-b2c4-8f4aa29d579c",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "84fefb15-74b3-5e34-af61-3571f4a1f297"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "1f042740-36b4-54b9-8ddc-16768960bdf1",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "a9f816d9-8381-5179-ae16-45fef977f2f0"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "4ed92612-12a4-5354-a660-d30678acf559",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "a9f816d9-8381-5179-ae16-45fef977f2f0"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "a9f816d9-8381-5179-ae16-45fef977f2f0",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "6d656aeb-a843-5bcc-bc6c-fce330b392d6",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "a658262d-f5c0-51d2-8ba6-2788f6543e81"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "5ef4b2c3-6bf1-5a97-a64a-42ff807f56fb",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "a658262d-f5c0-51d2-8ba6-2788f6543e81"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "5dd95754-f778-5df0-93e5-be190b28e9e4",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "eb087311-b314-543b-85ba-7c44aee69d7e"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3d266db2-4762-5660-a790-9981cee9688f",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "eb087311-b314-543b-85ba-7c44aee69d7e"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "1a095b32-712a-5f19-bb10-7cecabdd64b9",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "70a2f936-6c5c-5486-9d94-e34141ef42df"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "dd426f0d-6baa-5693-b32c-405f10de5ad6",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "70a2f936-6c5c-5486-9d94-e34141ef42df"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "b56aca51-ada6-538f-a5db-30438cd110a6",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "561914d1-cd46-597b-9a55-babf2c482891"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "561914d1-cd46-597b-9a55-babf2c482891"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "561914d1-cd46-597b-9a55-babf2c482891",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "e437b601-d3f4-5039-8a76-e331dbc336b0"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "63dc6edd-514d-5ec4-9666-15510c7b15be",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "7a6223a3-4291-5367-ae03-708f13bc623a"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "6d8315fc-6c89-513b-a496-ad47e9d335a1",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "7a6223a3-4291-5367-ae03-708f13bc623a"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "1acc668c-938d-5972-b3b5-7d880622f85f",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "9071d58b-6d7b-5455-b2ab-f4956bf41331"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "b8394d1c-b0e0-5eb8-98d2-25acfc65dfe1",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "9071d58b-6d7b-5455-b2ab-f4956bf41331"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "9071d58b-6d7b-5455-b2ab-f4956bf41331",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "504c46a7-7c7b-5018-baa4-fc1dee5a6994"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "1af16208-6508-5eab-a7fd-25b79bac94c8",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "011022a7-3ed7-537f-bcc4-a153c949d736"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "c164af90-748a-58b2-8d8f-f4f02d053165",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "011022a7-3ed7-537f-bcc4-a153c949d736"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "f2347664-ac3d-59f9-80a4-16a620ee6950",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "dde02a36-a4ad-59c2-aec0-74cd2aefee15"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "01c4ed43-1e9c-5e5d-b83d-6096abd6a778",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "dde02a36-a4ad-59c2-aec0-74cd2aefee15"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "dde02a36-a4ad-59c2-aec0-74cd2aefee15",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "e4865131-283a-57d4-b3d0-108e00f8f76c"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "b4c51b92-e1c5-57f7-b4d1-9c8a5bd039cf",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "4c0944ae-f355-53e2-b45c-0958753a2961"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "fd382095-2eb4-587b-8b9c-8df493009c10",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "4c0944ae-f355-53e2-b45c-0958753a2961"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "263e8b9f-3579-571d-b53a-26c41d9afbc8",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "1f3dfe76-2178-52ca-b3a0-12de932d6ab1"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3a52bcf3-9bbc-588d-9c9d-3f8f7b3f4fbd",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "1f3dfe76-2178-52ca-b3a0-12de932d6ab1"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "1d127ebe-5df8-5add-ad85-283131a94c9f",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "46cc8cf9-73ce-5f41-96d9-6a908848755d"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "0ca8d4e4-4da8-577a-aaa4-f857d074bcac",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "46cc8cf9-73ce-5f41-96d9-6a908848755d"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "79553a51-54f0-58af-9295-de73f301e925",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "c7743ed9-6b53-5c24-ae98-1c71c88de0da"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "c7743ed9-6b53-5c24-ae98-1c71c88de0da"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "c7743ed9-6b53-5c24-ae98-1c71c88de0da",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "6afe99a7-5356-54df-b1ea-b19b1ee40896"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "0db495cc-99cb-5631-bc2f-c978f6e29bee"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "0db495cc-99cb-5631-bc2f-c978f6e29bee"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "0db495cc-99cb-5631-bc2f-c978f6e29bee",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "e437b601-d3f4-5039-8a76-e331dbc336b0"
+    },
+    {
+      "from_type": "ticket",
+      "from_id": "623b3ca1-9b8a-5fd5-bad1-0fd22be7ec8f",
+      "relation": "has_service_visit",
+      "to_type": "service_visit",
+      "to_id": "d4240923-c5ce-536f-bd44-453e0212a507"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "4ed92612-12a4-5354-a660-d30678acf559",
+      "relation": "serviced_by_visit",
+      "to_type": "service_visit",
+      "to_id": "d4240923-c5ce-536f-bd44-453e0212a507"
+    },
+    {
+      "from_type": "service_visit",
+      "from_id": "d4240923-c5ce-536f-bd44-453e0212a507",
+      "relation": "charged_against_contract",
+      "to_type": "contract",
+      "to_id": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "DRY-220",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "7c4bedf8-f2d0-51f8-8ce1-5dd53e7ffdca"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "DRY-220",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "6cc1b383-b5b8-5157-ba8e-eacdd0ea7e14"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "DRY-220",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "08402526-7109-5a42-afaa-9e8769f3475f"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "DHD-170",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "1de98d0f-1efb-5f8b-b05d-1588dc18ab65"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "DHD-170",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "e05bb690-13f9-5c85-86b2-bd08d803dff0"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "DHD-170",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "677c7884-ceaa-5660-9ac4-ce7aa7f58b5d"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "CHL-095",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "3e0b28e0-765f-5ee5-b055-99d04b3827db"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "CHL-095",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "17dd2b8b-f251-5c6d-850a-9c5f77780073"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "CHL-095",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "0b54a1c4-250a-5cf7-8c1c-f132b937da08"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "MTC-110",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "d751976d-5bc4-55f6-ad47-8fcf55a3cc29"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "MTC-110",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "e61e67a8-2d54-5e18-883a-97aa78ebd5a7"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "MTC-110",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "b0e43a3e-e4d1-577d-992d-02456f43adec"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "GR-420",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "d84bb23e-0319-56b0-a6ca-73a055f98748"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "GR-420",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "d01d1ba8-0221-5892-b591-6681aaca7c9a"
+    },
+    {
+      "from_type": "machine_model",
+      "from_id": "GR-420",
+      "relation": "compatible_with_part",
+      "to_type": "spare_part",
+      "to_id": "aa0d3a2b-c473-5100-bcf5-7a9631b382fd"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "7c4bedf8-f2d0-51f8-8ce1-5dd53e7ffdca",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "7c4bedf8-f2d0-51f8-8ce1-5dd53e7ffdca",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "7c4bedf8-f2d0-51f8-8ce1-5dd53e7ffdca",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "6cc1b383-b5b8-5157-ba8e-eacdd0ea7e14",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "6cc1b383-b5b8-5157-ba8e-eacdd0ea7e14",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "6cc1b383-b5b8-5157-ba8e-eacdd0ea7e14",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "08402526-7109-5a42-afaa-9e8769f3475f",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "08402526-7109-5a42-afaa-9e8769f3475f",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "08402526-7109-5a42-afaa-9e8769f3475f",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "1de98d0f-1efb-5f8b-b05d-1588dc18ab65",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "1de98d0f-1efb-5f8b-b05d-1588dc18ab65",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "1de98d0f-1efb-5f8b-b05d-1588dc18ab65",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "e05bb690-13f9-5c85-86b2-bd08d803dff0",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "e05bb690-13f9-5c85-86b2-bd08d803dff0",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "e05bb690-13f9-5c85-86b2-bd08d803dff0",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "677c7884-ceaa-5660-9ac4-ce7aa7f58b5d",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "677c7884-ceaa-5660-9ac4-ce7aa7f58b5d",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "677c7884-ceaa-5660-9ac4-ce7aa7f58b5d",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "3e0b28e0-765f-5ee5-b055-99d04b3827db",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "3e0b28e0-765f-5ee5-b055-99d04b3827db",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "3e0b28e0-765f-5ee5-b055-99d04b3827db",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "17dd2b8b-f251-5c6d-850a-9c5f77780073",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "17dd2b8b-f251-5c6d-850a-9c5f77780073",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "17dd2b8b-f251-5c6d-850a-9c5f77780073",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "0b54a1c4-250a-5cf7-8c1c-f132b937da08",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "0b54a1c4-250a-5cf7-8c1c-f132b937da08",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "0b54a1c4-250a-5cf7-8c1c-f132b937da08",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d751976d-5bc4-55f6-ad47-8fcf55a3cc29",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d751976d-5bc4-55f6-ad47-8fcf55a3cc29",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d751976d-5bc4-55f6-ad47-8fcf55a3cc29",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "e61e67a8-2d54-5e18-883a-97aa78ebd5a7",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "e61e67a8-2d54-5e18-883a-97aa78ebd5a7",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "e61e67a8-2d54-5e18-883a-97aa78ebd5a7",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "b0e43a3e-e4d1-577d-992d-02456f43adec",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "b0e43a3e-e4d1-577d-992d-02456f43adec",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "b0e43a3e-e4d1-577d-992d-02456f43adec",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d84bb23e-0319-56b0-a6ca-73a055f98748",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d84bb23e-0319-56b0-a6ca-73a055f98748",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d84bb23e-0319-56b0-a6ca-73a055f98748",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d01d1ba8-0221-5892-b591-6681aaca7c9a",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d01d1ba8-0221-5892-b591-6681aaca7c9a",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "d01d1ba8-0221-5892-b591-6681aaca7c9a",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "aa0d3a2b-c473-5100-bcf5-7a9631b382fd",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "6dace445-dc0e-5a24-b097-7c8b041fd20d"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "aa0d3a2b-c473-5100-bcf5-7a9631b382fd",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "c577ebe0-4013-5b41-900b-aa3fe2e17c18"
+    },
+    {
+      "from_type": "spare_part",
+      "from_id": "aa0d3a2b-c473-5100-bcf5-7a9631b382fd",
+      "relation": "stocked_at",
+      "to_type": "service_location",
+      "to_id": "623f0e96-8f26-51f5-a52d-1a48a8d4c271"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "ec97bd41-5314-5239-a818-d6391c13c9c6"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "ec97bd41-5314-5239-a818-d6391c13c9c6"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "4ed92612-12a4-5354-a660-d30678acf559",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "5a790fe3-b6b5-5589-9f8c-c785625e15b0"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "5a790fe3-b6b5-5589-9f8c-c785625e15b0"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "bbc4c40c-9d5d-545e-ae17-41e3a7401bdd"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "bbc4c40c-9d5d-545e-ae17-41e3a7401bdd"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "c164af90-748a-58b2-8d8f-f4f02d053165",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "a50ea7d0-9c11-501c-9e99-28cb5d0e3760"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "a50ea7d0-9c11-501c-9e99-28cb5d0e3760"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "e4feee7a-65a5-550f-81dd-1cf4308d1337"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "e4feee7a-65a5-550f-81dd-1cf4308d1337"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "c8ee46a3-b0ce-5338-8118-2f99b17aa6a8"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "c8ee46a3-b0ce-5338-8118-2f99b17aa6a8"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "b5e1632e-baa4-5e03-b56a-ef79ff867012"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "b5e1632e-baa4-5e03-b56a-ef79ff867012"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "b8394d1c-b0e0-5eb8-98d2-25acfc65dfe1",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "f93bb573-fe95-5c2b-8bfa-febc4e6dc09a"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "f93bb573-fe95-5c2b-8bfa-febc4e6dc09a"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3a52bcf3-9bbc-588d-9c9d-3f8f7b3f4fbd",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "d7928efa-4047-54cb-be68-2515b5291a6e"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "d7928efa-4047-54cb-be68-2515b5291a6e"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3d266db2-4762-5660-a790-9981cee9688f",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "bbf91b5b-deaa-5b45-88c1-a6dffa4c9dde"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "bbf91b5b-deaa-5b45-88c1-a6dffa4c9dde"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "dd426f0d-6baa-5693-b32c-405f10de5ad6",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "38282405-4110-560c-8588-663856c1913b"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "38282405-4110-560c-8588-663856c1913b"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "fd382095-2eb4-587b-8b9c-8df493009c10",
+      "relation": "has_parts_order",
+      "to_type": "parts_order",
+      "to_id": "891c5b1c-0fd8-5f24-a770-d93b155abebb"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "placed_parts_order",
+      "to_type": "parts_order",
+      "to_id": "891c5b1c-0fd8-5f24-a770-d93b155abebb"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "ec97bd41-5314-5239-a818-d6391c13c9c6",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "7c4bedf8-f2d0-51f8-8ce1-5dd53e7ffdca"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "5a790fe3-b6b5-5589-9f8c-c785625e15b0",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "0b54a1c4-250a-5cf7-8c1c-f132b937da08"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "bbc4c40c-9d5d-545e-ae17-41e3a7401bdd",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "e05bb690-13f9-5c85-86b2-bd08d803dff0"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "a50ea7d0-9c11-501c-9e99-28cb5d0e3760",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "d84bb23e-0319-56b0-a6ca-73a055f98748"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "e4feee7a-65a5-550f-81dd-1cf4308d1337",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "d84bb23e-0319-56b0-a6ca-73a055f98748"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "c8ee46a3-b0ce-5338-8118-2f99b17aa6a8",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "aa0d3a2b-c473-5100-bcf5-7a9631b382fd"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "b5e1632e-baa4-5e03-b56a-ef79ff867012",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "1de98d0f-1efb-5f8b-b05d-1588dc18ab65"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "f93bb573-fe95-5c2b-8bfa-febc4e6dc09a",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "d751976d-5bc4-55f6-ad47-8fcf55a3cc29"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "d7928efa-4047-54cb-be68-2515b5291a6e",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "17dd2b8b-f251-5c6d-850a-9c5f77780073"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "bbf91b5b-deaa-5b45-88c1-a6dffa4c9dde",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "d01d1ba8-0221-5892-b591-6681aaca7c9a"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "38282405-4110-560c-8588-663856c1913b",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "6cc1b383-b5b8-5157-ba8e-eacdd0ea7e14"
+    },
+    {
+      "from_type": "parts_order",
+      "from_id": "891c5b1c-0fd8-5f24-a770-d93b155abebb",
+      "relation": "contains_part",
+      "to_type": "spare_part",
+      "to_id": "e05bb690-13f9-5c85-86b2-bd08d803dff0"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-GFC-DRY-EMAIL-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-GFC-DRY-EMAIL-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-GFC-DRY-SERVICE-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-GFC-DRY-SERVICE-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "4ed92612-12a4-5354-a660-d30678acf559",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-GFC-CHL-EMAIL-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-GFC-CHL-EMAIL-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-HFP-DHD-EMAIL-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-HFP-DHD-EMAIL-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "a1ac33f9-0a88-5548-b7de-af8c5eacd24b",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-HFP-DHD-DUP-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-HFP-DHD-DUP-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "c164af90-748a-58b2-8d8f-f4f02d053165",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-HFP-GR-SERVICE-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-HFP-GR-SERVICE-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-MTP-GR-ORDER-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-MTP-GR-ORDER-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "3a52bcf3-9bbc-588d-9c9d-3f8f7b3f4fbd",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-MTP-CHL-SERVICE-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-MTP-CHL-SERVICE-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "0ca8d4e4-4da8-577a-aaa4-f857d074bcac",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-MTP-MTC-EMAIL-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-MTP-MTC-EMAIL-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-GFC-ORDER-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-GFC-ORDER-001"
+    },
+    {
+      "from_type": "machine",
+      "from_id": "dd426f0d-6baa-5693-b32c-405f10de5ad6",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-HFP-DRY-EMAIL-001"
+    },
+    {
+      "from_type": "customer",
+      "from_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "relation": "has_historical_source",
+      "to_type": "source_document",
+      "to_id": "HIST-HFP-DRY-EMAIL-001"
+    }
+  ],
+  "source_documents": [
+    {
+      "source_id": "DOC-DRY220-001",
+      "source_file": "dry-220_synthetic_manual.md",
+      "path": "data/historical/dry-220_synthetic_manual.md",
+      "source_class": "technical",
+      "document_type": "technical_manual",
+      "customer_id": null,
+      "machine_model": "DRY-220",
+      "authority": "primary_technical",
+      "version": 1
+    },
+    {
+      "source_id": "DOC-DHD170-001",
+      "source_file": "dhd-170_synthetic_manual.md",
+      "path": "data/historical/dhd-170_synthetic_manual.md",
+      "source_class": "technical",
+      "document_type": "technical_manual",
+      "customer_id": null,
+      "machine_model": "DHD-170",
+      "authority": "primary_technical",
+      "version": 1
+    },
+    {
+      "source_id": "DOC-CHL095-001",
+      "source_file": "chl-095_synthetic_manual.md",
+      "path": "data/historical/chl-095_synthetic_manual.md",
+      "source_class": "technical",
+      "document_type": "technical_manual",
+      "customer_id": null,
+      "machine_model": "CHL-095",
+      "authority": "primary_technical",
+      "version": 1
+    },
+    {
+      "source_id": "DOC-MTC110-001",
+      "source_file": "mtc-110_synthetic_manual.md",
+      "path": "data/historical/mtc-110_synthetic_manual.md",
+      "source_class": "technical",
+      "document_type": "technical_manual",
+      "customer_id": null,
+      "machine_model": "MTC-110",
+      "authority": "primary_technical",
+      "version": 1
+    },
+    {
+      "source_id": "DOC-GR420-001",
+      "source_file": "gr-420_synthetic_manual.md",
+      "path": "data/historical/gr-420_synthetic_manual.md",
+      "source_class": "technical",
+      "document_type": "technical_manual",
+      "customer_id": null,
+      "machine_model": "GR-420",
+      "authority": "primary_technical",
+      "version": 1
+    },
+    {
+      "source_id": "DOC-SB-2026-021",
+      "source_file": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+      "path": "data/historical/SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+      "source_class": "technical",
+      "document_type": "service_bulletin",
+      "customer_id": null,
+      "machine_model": null,
+      "authority": "primary_technical",
+      "version": 1
+    },
+    {
+      "source_id": "DOC-POLICY-SVC-002",
+      "source_file": "service_contract_and_service_policy_v3.md",
+      "path": "data/historical/service_contract_and_service_policy_v3.md",
+      "source_class": "technical",
+      "document_type": "policy",
+      "customer_id": null,
+      "machine_model": null,
+      "authority": "primary_technical",
+      "version": 1
+    },
+    {
+      "source_id": "DOC-PARTS-CATALOG-003",
+      "source_file": "synthetic_spare_parts_catalogue_v3.md",
+      "path": "data/historical/synthetic_spare_parts_catalogue_v3.md",
+      "source_class": "technical",
+      "document_type": "parts_catalogue",
+      "customer_id": null,
+      "machine_model": null,
+      "authority": "primary_technical",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-GFC-DRY-EMAIL-001",
+      "source_file": "greenfield_dry220_email_thread.md",
+      "path": "data/historical/greenfield_dry220_email_thread.md",
+      "raw_source_path": "data/raw/emails/greenfield_dry220_email_thread.eml",
+      "source_class": "historical",
+      "document_type": "historical_email",
+      "customer_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "customer_key": "GFC",
+      "machine_model": "DRY-220",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-GFC-DRY-SERVICE-001",
+      "source_file": "greenfield_dry220_service_report.md",
+      "path": "data/historical/greenfield_dry220_service_report.md",
+      "raw_source_path": "data/raw/service_reports/greenfield_dry220_service_report.txt",
+      "source_class": "historical",
+      "document_type": "historical_service_report",
+      "customer_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "customer_key": "GFC",
+      "machine_model": "DRY-220",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-GFC-CHL-EMAIL-001",
+      "source_file": "greenfield_chl095_email_thread.md",
+      "path": "data/historical/greenfield_chl095_email_thread.md",
+      "raw_source_path": "data/raw/emails/greenfield_chl095_email_thread.eml",
+      "source_class": "historical",
+      "document_type": "historical_email",
+      "customer_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "customer_key": "GFC",
+      "machine_model": "CHL-095",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-HFP-DHD-EMAIL-001",
+      "source_file": "horizon_dhd170_email_thread.md",
+      "path": "data/historical/horizon_dhd170_email_thread.md",
+      "raw_source_path": "data/raw/emails/horizon_dhd170_email_thread.eml",
+      "source_class": "historical",
+      "document_type": "historical_email",
+      "customer_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "customer_key": "HFP",
+      "machine_model": "DHD-170",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-HFP-DHD-DUP-001",
+      "source_file": "horizon_dhd170_duplicate_message.md",
+      "path": "data/historical/horizon_dhd170_duplicate_message.md",
+      "raw_source_path": "data/raw/emails/horizon_dhd170_duplicate_message.eml",
+      "source_class": "historical",
+      "document_type": "historical_email",
+      "customer_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "customer_key": "HFP",
+      "machine_model": "DHD-170",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-HFP-GR-SERVICE-001",
+      "source_file": "horizon_gr420_service_report.md",
+      "path": "data/historical/horizon_gr420_service_report.md",
+      "raw_source_path": "data/raw/service_reports/horizon_gr420_service_report.txt",
+      "source_class": "historical",
+      "document_type": "historical_service_report",
+      "customer_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "customer_key": "HFP",
+      "machine_model": "GR-420",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-MTP-GR-ORDER-001",
+      "source_file": "meridian_gr420_parts_email_thread.md",
+      "path": "data/historical/meridian_gr420_parts_email_thread.md",
+      "raw_source_path": "data/raw/emails/meridian_gr420_parts_email_thread.eml",
+      "source_class": "historical",
+      "document_type": "historical_email",
+      "customer_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "customer_key": "MTP",
+      "machine_model": "GR-420",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-MTP-CHL-SERVICE-001",
+      "source_file": "meridian_chl095_service_report.md",
+      "path": "data/historical/meridian_chl095_service_report.md",
+      "raw_source_path": "data/raw/service_reports/meridian_chl095_service_report.txt",
+      "source_class": "historical",
+      "document_type": "historical_service_report",
+      "customer_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "customer_key": "MTP",
+      "machine_model": "CHL-095",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-MTP-MTC-EMAIL-001",
+      "source_file": "meridian_mtc110_email_thread.md",
+      "path": "data/historical/meridian_mtc110_email_thread.md",
+      "raw_source_path": "data/raw/emails/meridian_mtc110_email_thread.eml",
+      "source_class": "historical",
+      "document_type": "historical_email",
+      "customer_id": "bf808da5-976e-5b3d-9426-46d69971fef4",
+      "customer_key": "MTP",
+      "machine_model": "MTC-110",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-GFC-ORDER-001",
+      "source_file": "greenfield_parts_order_followup.md",
+      "path": "data/historical/greenfield_parts_order_followup.md",
+      "raw_source_path": "data/raw/emails/greenfield_parts_order_followup.eml",
+      "source_class": "historical",
+      "document_type": "historical_email",
+      "customer_id": "8d150242-6b02-552c-a730-8feefe022cf5",
+      "customer_key": "GFC",
+      "machine_model": "DRY-220",
+      "authority": "historical_observation",
+      "version": 1
+    },
+    {
+      "source_id": "HIST-HFP-DRY-EMAIL-001",
+      "source_file": "horizon_dry220_email_thread.md",
+      "path": "data/historical/horizon_dry220_email_thread.md",
+      "raw_source_path": "data/raw/emails/horizon_dry220_email_thread.eml",
+      "source_class": "historical",
+      "document_type": "historical_email",
+      "customer_id": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+      "customer_key": "HFP",
+      "machine_model": "DRY-220",
+      "authority": "historical_observation",
+      "version": 1
+    }
+  ],
+  "evidence_units": [
+    {
+      "evidence_id": "EV-TECH-DRY-001",
+      "source_id": "DOC-DRY220-001",
+      "source_file": "dry-220_synthetic_manual.md",
+      "section_title": "Model scope and identification",
+      "anchor_text": "This manual applies only to the fictional DRY-220 dryer family. Verify the machine nameplate and serial number before using an error-code definition. The suffix E12 on another mode",
+      "supported_fact": "The manual is model-specific and requires serial/model verification.",
+      "entity_refs": [
+        "DRY-220"
+      ],
+      "start_char": 259,
+      "end_char": 439,
+      "match_rule": {
+        "document_name": "dry-220_synthetic_manual.md",
+        "section_title": "Model scope and identification",
+        "anchor_contains": "This manual applies only to the fictional DRY-220 dryer family. Verify the machine nameplate and ser"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DRY-002",
+      "source_id": "DOC-DRY220-001",
+      "source_file": "dry-220_synthetic_manual.md",
+      "section_title": "Error code DRY-E12",
+      "anchor_text": "DRY-E12 means return-airflow feedback is below the configured operating band. The code reports a measured condition; it does not by itself prove a failed airflow sensor, clogged fi",
+      "supported_fact": "DRY-E12 means return-airflow feedback below configured operating band; it does not establish a root cause.",
+      "entity_refs": [
+        "DRY-220"
+      ],
+      "start_char": 495,
+      "end_char": 675,
+      "match_rule": {
+        "document_name": "dry-220_synthetic_manual.md",
+        "section_title": "Error code DRY-E12",
+        "anchor_contains": "DRY-E12 means return-airflow feedback is below the configured operating band. Th"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DRY-003",
+      "source_id": "DOC-DRY220-001",
+      "source_file": "dry-220_synthetic_manual.md",
+      "section_title": "Operator-visible checks",
+      "anchor_text": "Record the displayed airflow value, alarm time, selected operating mode and filter differential-pressure indicator if visible externally. Check only for obvious external obstructio",
+      "supported_fact": "Record visible readings and do not remove guards or open electrical enclosures.",
+      "entity_refs": [
+        "DRY-220"
+      ],
+      "start_char": 724,
+      "end_char": 904,
+      "match_rule": {
+        "document_name": "dry-220_synthetic_manual.md",
+        "section_title": "Operator-visible checks",
+        "anchor_contains": "Record the displayed airflow value, alarm time, selected operating mode and filt"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DRY-004",
+      "source_id": "DOC-DRY220-001",
+      "source_file": "dry-220_synthetic_manual.md",
+      "section_title": "Authorised service procedure",
+      "anchor_text": "A qualified service engineer should inspect filter condition, airflow path and sensor signal using the model-specific service procedure. Replace a sensor only after the diagnostic ",
+      "supported_fact": "Sensor replacement requires a confirmed diagnostic finding.",
+      "entity_refs": [
+        "DRY-220"
+      ],
+      "start_char": 1020,
+      "end_char": 1200,
+      "match_rule": {
+        "document_name": "dry-220_synthetic_manual.md",
+        "section_title": "Authorised service procedure",
+        "anchor_contains": "A qualified service engineer should inspect filter condition, airflow path and s"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DRY-005",
+      "source_id": "DOC-DRY220-001",
+      "source_file": "dry-220_synthetic_manual.md",
+      "section_title": "Safety",
+      "anchor_text": "Stop and escalate if there is smoke, unusual burning odour, damaged cabling, abnormal vibration or a safety interlock warning. Do not bypass an interlock or work inside an energise",
+      "supported_fact": "Safety conditions require stop and escalation; never bypass interlocks.",
+      "entity_refs": [
+        "DRY-220"
+      ],
+      "start_char": 1253,
+      "end_char": 1433,
+      "match_rule": {
+        "document_name": "dry-220_synthetic_manual.md",
+        "section_title": "Safety",
+        "anchor_contains": "Stop and escalate if there is smoke, unusual burning odour, damaged cabling, abn"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DHD-001",
+      "source_id": "DOC-DHD170-001",
+      "source_file": "dhd-170_synthetic_manual.md",
+      "section_title": "Model scope and identification",
+      "anchor_text": "This fictional manual applies only to DHD-170 dryers. DHD-E05 is not the same code as DRY-E12.",
+      "supported_fact": "DHD-170 is a separate model and DHD-E05 is distinct from DRY-E12.",
+      "entity_refs": [
+        "DHD-170"
+      ],
+      "start_char": 259,
+      "end_char": 353,
+      "match_rule": {
+        "document_name": "dhd-170_synthetic_manual.md",
+        "section_title": "Model scope and identification",
+        "anchor_contains": "This fictional manual applies only to DHD-170 dryers. DHD-E05 is not the same co"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DHD-002",
+      "source_id": "DOC-DHD170-001",
+      "source_file": "dhd-170_synthetic_manual.md",
+      "section_title": "Error code DHD-E05",
+      "anchor_text": "DHD-E05 means the dew-point probe signal is outside its valid measurement range. It is a signal-quality indication and does not prove that the probe itself has failed.",
+      "supported_fact": "DHD-E05 indicates dew-point probe signal outside valid range.",
+      "entity_refs": [
+        "DHD-170"
+      ],
+      "start_char": 378,
+      "end_char": 545,
+      "match_rule": {
+        "document_name": "dhd-170_synthetic_manual.md",
+        "section_title": "Error code DHD-E05",
+        "anchor_contains": "DHD-E05 means the dew-point probe signal is outside its valid measurement range."
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DHD-003",
+      "source_id": "DOC-DHD170-001",
+      "source_file": "dhd-170_synthetic_manual.md",
+      "section_title": "Error code DHD-E11",
+      "anchor_text": "DHD-E11 means dew point remains above the configured target after a regeneration cycle. A trend log is required before identifying the cause.",
+      "supported_fact": "DHD-E11 means dew point remains above target after regeneration; trend evidence is needed.",
+      "entity_refs": [
+        "DHD-170"
+      ],
+      "start_char": 570,
+      "end_char": 711,
+      "match_rule": {
+        "document_name": "dhd-170_synthetic_manual.md",
+        "section_title": "Error code DHD-E11",
+        "anchor_contains": "DHD-E11 means dew point remains above the configured target after a regeneration"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DHD-004",
+      "source_id": "DOC-DHD170-001",
+      "source_file": "dhd-170_synthetic_manual.md",
+      "section_title": "Operator-visible checks",
+      "anchor_text": "Record the displayed dew point, target, regeneration cycle state and alarm time. Check only externally visible air-intake obstruction. Do not disconnect probes or open panels.",
+      "supported_fact": "Record display and cycle information; do not disconnect probes or open panels.",
+      "entity_refs": [
+        "DHD-170"
+      ],
+      "start_char": 741,
+      "end_char": 916,
+      "match_rule": {
+        "document_name": "dhd-170_synthetic_manual.md",
+        "section_title": "Operator-visible checks",
+        "anchor_contains": "Record the displayed dew point, target, regeneration cycle state and alarm time."
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-DHD-005",
+      "source_id": "DOC-DHD170-001",
+      "source_file": "dhd-170_synthetic_manual.md",
+      "section_title": "Service escalation",
+      "anchor_text": "An authorised technician should review a complete regeneration trend and verify probe signal, heater operation and airflow in accordance with the service procedure. Do not replace ",
+      "supported_fact": "Probe replacement should not be based only on operator suspicion.",
+      "entity_refs": [
+        "DHD-170"
+      ],
+      "start_char": 941,
+      "end_char": 1121,
+      "match_rule": {
+        "document_name": "dhd-170_synthetic_manual.md",
+        "section_title": "Service escalation",
+        "anchor_contains": "An authorised technician should review a complete regeneration trend and verify "
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-CHL-001",
+      "source_id": "DOC-CHL095-001",
+      "source_file": "chl-095_synthetic_manual.md",
+      "section_title": "Model scope",
+      "anchor_text": "This fictional procedure applies only to the CHL-095 process chiller. Confirm the model and serial before interpreting flow alarms.",
+      "supported_fact": "Verify CHL-095 model and serial before interpreting alarms.",
+      "entity_refs": [
+        "CHL-095"
+      ],
+      "start_char": 240,
+      "end_char": 371,
+      "match_rule": {
+        "document_name": "chl-095_synthetic_manual.md",
+        "section_title": "Model scope",
+        "anchor_contains": "This fictional procedure applies only to the CHL-095 process chiller. Confirm th"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-CHL-002",
+      "source_id": "DOC-CHL095-001",
+      "source_file": "chl-095_synthetic_manual.md",
+      "section_title": "Error code CHL-F09",
+      "anchor_text": "CHL-F09 means process-water flow feedback is below the configured threshold. The code does not by itself prove pump failure or a defective flow switch.",
+      "supported_fact": "CHL-F09 means process-water flow feedback below threshold; it does not prove pump or switch failure.",
+      "entity_refs": [
+        "CHL-095"
+      ],
+      "start_char": 396,
+      "end_char": 547,
+      "match_rule": {
+        "document_name": "chl-095_synthetic_manual.md",
+        "section_title": "Error code CHL-F09",
+        "anchor_contains": "CHL-F09 means process-water flow feedback is below the configured threshold. The"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-CHL-003",
+      "source_id": "DOC-CHL095-001",
+      "source_file": "chl-095_synthetic_manual.md",
+      "section_title": "Operator-visible checks",
+      "anchor_text": "Record the flow display, inlet and outlet temperature displays, alarm time and whether the external isolation valves appear in their normal marked positions. Do not loosen pipework",
+      "supported_fact": "Record displayed flow and temperatures; do not loosen pipework or open covers.",
+      "entity_refs": [
+        "CHL-095"
+      ],
+      "start_char": 577,
+      "end_char": 757,
+      "match_rule": {
+        "document_name": "chl-095_synthetic_manual.md",
+        "section_title": "Operator-visible checks",
+        "anchor_contains": "Record the flow display, inlet and outlet temperature displays, alarm time and w"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-CHL-004",
+      "source_id": "DOC-CHL095-001",
+      "source_file": "chl-095_synthetic_manual.md",
+      "section_title": "Authorised service steps",
+      "anchor_text": "A qualified service engineer should inspect the strainer, verify flow-switch signal and test pump performance under the documented procedure. Component replacement requires a confi",
+      "supported_fact": "Inspect strainer, flow-switch signal and pump through authorised tests; replace only after confirmation.",
+      "entity_refs": [
+        "CHL-095"
+      ],
+      "start_char": 815,
+      "end_char": 995,
+      "match_rule": {
+        "document_name": "chl-095_synthetic_manual.md",
+        "section_title": "Authorised service steps",
+        "anchor_contains": "A qualified service engineer should inspect the strainer, verify flow-switch sig"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-CHL-005",
+      "source_id": "DOC-CHL095-001",
+      "source_file": "chl-095_synthetic_manual.md",
+      "section_title": "Safety",
+      "anchor_text": "Stop and escalate for a water leak near electrical equipment, unusual pump noise, overheating or visible cable damage.",
+      "supported_fact": "Escalate for water near electrical equipment, overheating or cable damage.",
+      "entity_refs": [
+        "CHL-095"
+      ],
+      "start_char": 1025,
+      "end_char": 1143,
+      "match_rule": {
+        "document_name": "chl-095_synthetic_manual.md",
+        "section_title": "Safety",
+        "anchor_contains": "Stop and escalate for a water leak near electrical equipment, unusual pump noise"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-MTC110-001",
+      "source_id": "DOC-MTC110-001",
+      "source_file": "mtc-110_synthetic_manual.md",
+      "section_title": "Model scope",
+      "anchor_text": "This fictional manual applies only to MTC-110 mould temperature controllers.",
+      "supported_fact": "The document applies to MTC-110.",
+      "entity_refs": [
+        "MTC-110"
+      ],
+      "start_char": 253,
+      "end_char": 329,
+      "match_rule": {
+        "document_name": "mtc-110_synthetic_manual.md",
+        "section_title": "Model scope",
+        "anchor_contains": "This fictional manual applies only to MTC-110 mould temperature controllers."
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-MTC110-002",
+      "source_id": "DOC-MTC110-001",
+      "source_file": "mtc-110_synthetic_manual.md",
+      "section_title": "Error code MTC-T12",
+      "anchor_text": "MTC-T12 means outlet temperature deviates from the selected setpoint beyond the configured tolerance. It is a control-condition alert, not a component diagnosis.",
+      "supported_fact": "MTC-T12 indicates outlet temperature deviation beyond configured tolerance.",
+      "entity_refs": [
+        "MTC-110"
+      ],
+      "start_char": 354,
+      "end_char": 515,
+      "match_rule": {
+        "document_name": "mtc-110_synthetic_manual.md",
+        "section_title": "Error code MTC-T12",
+        "anchor_contains": "MTC-T12 means outlet temperature deviates from the selected setpoint beyond the "
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-MTC110-003",
+      "source_id": "DOC-MTC110-001",
+      "source_file": "mtc-110_synthetic_manual.md",
+      "section_title": "Operator-visible checks",
+      "anchor_text": "Record setpoint, outlet-temperature display, return-temperature display, active mode and time of occurrence. Check the external hose path for visible kinks without disconnecting an",
+      "supported_fact": "Record displayed temperature values and visually check external hose path only.",
+      "entity_refs": [
+        "MTC-110"
+      ],
+      "start_char": 545,
+      "end_char": 725,
+      "match_rule": {
+        "document_name": "mtc-110_synthetic_manual.md",
+        "section_title": "Operator-visible checks",
+        "anchor_contains": "Record setpoint, outlet-temperature display, return-temperature display, active "
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-MTC110-004",
+      "source_id": "DOC-MTC110-001",
+      "source_file": "mtc-110_synthetic_manual.md",
+      "section_title": "Authorised service",
+      "anchor_text": "An authorised technician should review trend data and test control-valve response and sensor calibration. Do not open the control enclosure or disconnect a temperature probe.",
+      "supported_fact": "Technician should review trends and test valve response and sensor calibration.",
+      "entity_refs": [
+        "MTC-110"
+      ],
+      "start_char": 760,
+      "end_char": 934,
+      "match_rule": {
+        "document_name": "mtc-110_synthetic_manual.md",
+        "section_title": "Authorised service",
+        "anchor_contains": "An authorised technician should review trend data and test control-valve respons"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-GR420-001",
+      "source_id": "DOC-GR420-001",
+      "source_file": "gr-420_synthetic_manual.md",
+      "section_title": "Model scope",
+      "anchor_text": "This fictional manual applies only to the GR-420 granulator.",
+      "supported_fact": "The document applies to GR-420.",
+      "entity_refs": [
+        "GR-420"
+      ],
+      "start_char": 232,
+      "end_char": 292,
+      "match_rule": {
+        "document_name": "gr-420_synthetic_manual.md",
+        "section_title": "Model scope",
+        "anchor_contains": "This fictional manual applies only to the GR-420 granulator."
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-GR420-002",
+      "source_id": "DOC-GR420-001",
+      "source_file": "gr-420_synthetic_manual.md",
+      "section_title": "Error code GR-J09",
+      "anchor_text": "GR-J09 means rotor load is above the configured operating threshold. The alert does not identify whether material feed, cutter condition or drive condition is responsible.",
+      "supported_fact": "GR-J09 indicates high rotor load without proving a specific cause.",
+      "entity_refs": [
+        "GR-420"
+      ],
+      "start_char": 316,
+      "end_char": 487,
+      "match_rule": {
+        "document_name": "gr-420_synthetic_manual.md",
+        "section_title": "Error code GR-J09",
+        "anchor_contains": "GR-J09 means rotor load is above the configured operating threshold. The alert d"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-GR420-003",
+      "source_id": "DOC-GR420-001",
+      "source_file": "gr-420_synthetic_manual.md",
+      "section_title": "Operator-visible checks",
+      "anchor_text": "Follow the approved stop procedure and record the alarm, material type and display state. Do not reach into the feed opening or attempt to clear material while the rotor can move.",
+      "supported_fact": "Stop using approved procedure; never reach into feed opening.",
+      "entity_refs": [
+        "GR-420"
+      ],
+      "start_char": 517,
+      "end_char": 696,
+      "match_rule": {
+        "document_name": "gr-420_synthetic_manual.md",
+        "section_title": "Operator-visible checks",
+        "anchor_contains": "Follow the approved stop procedure and record the alarm, material type and displ"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-GR420-004",
+      "source_id": "DOC-GR420-001",
+      "source_file": "gr-420_synthetic_manual.md",
+      "section_title": "Authorised service",
+      "anchor_text": "A qualified engineer should inspect cutter condition, drive belt condition and rotor movement only after isolation and the site lockout procedure. Bearing replacement requires a co",
+      "supported_fact": "Service inspection requires isolation and lockout; bearing replacement needs confirmation.",
+      "entity_refs": [
+        "GR-420"
+      ],
+      "start_char": 721,
+      "end_char": 901,
+      "match_rule": {
+        "document_name": "gr-420_synthetic_manual.md",
+        "section_title": "Authorised service",
+        "anchor_contains": "A qualified engineer should inspect cutter condition, drive belt condition and r"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-GR420-005",
+      "source_id": "DOC-GR420-001",
+      "source_file": "gr-420_synthetic_manual.md",
+      "section_title": "Error code GR-J02",
+      "anchor_text": "GR-J02 means cutter-drive feedback is inconsistent with the commanded operating state. Stop and escalate for an authorised drive inspection.",
+      "supported_fact": "GR-J02 means cutter-drive feedback inconsistency and requires escalation.",
+      "entity_refs": [
+        "GR-420"
+      ],
+      "start_char": 955,
+      "end_char": 1095,
+      "match_rule": {
+        "document_name": "gr-420_synthetic_manual.md",
+        "section_title": "Error code GR-J02",
+        "anchor_contains": "GR-J02 means cutter-drive feedback is inconsistent with the commanded operating "
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-BULLETIN-001",
+      "source_id": "DOC-SB-2026-021",
+      "source_file": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+      "section_title": "Applicability",
+      "anchor_text": "This fictional service bulletin applies to DRY-220 and DHD-170 dryer families only. It does not change the meaning of any error code.",
+      "supported_fact": "Bulletin applies to DRY-220 and DHD-170 only.",
+      "entity_refs": [],
+      "start_char": 266,
+      "end_char": 399,
+      "match_rule": {
+        "document_name": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+        "section_title": "Applicability",
+        "anchor_contains": "This fictional service bulletin applies to DRY-220 and DHD-170 dryer families on"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-BULLETIN-002",
+      "source_id": "DOC-SB-2026-021",
+      "source_file": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+      "section_title": "Required record",
+      "anchor_text": "When a filter restriction is suspected, record the machine serial, filter part number, differential-pressure reading if available, alarm time and observation before and after appro",
+      "supported_fact": "Temporary improvement after cleaning does not prove permanent root cause.",
+      "entity_refs": [],
+      "start_char": 421,
+      "end_char": 601,
+      "match_rule": {
+        "document_name": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+        "section_title": "Required record",
+        "anchor_contains": "When a filter restriction is suspected, record the machine serial, filter part n"
+      }
+    },
+    {
+      "evidence_id": "EV-TECH-BULLETIN-003",
+      "source_id": "DOC-SB-2026-021",
+      "source_file": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+      "section_title": "Approval boundary",
+      "anchor_text": "Filter replacement must use the approved part number for the machine model and revision. Do not substitute a visually similar part without engineering approval.",
+      "supported_fact": "Use model/revision approved part; no visual substitution.",
+      "entity_refs": [],
+      "start_char": 715,
+      "end_char": 875,
+      "match_rule": {
+        "document_name": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+        "section_title": "Approval boundary",
+        "anchor_contains": "Filter replacement must use the approved part number for the machine model and r"
+      }
+    },
+    {
+      "evidence_id": "EV-POL-AMC-001",
+      "source_id": "DOC-POLICY-SVC-002",
+      "source_file": "service_contract_and_service_policy_v3.md",
+      "section_title": "Warranty scope",
+      "anchor_text": "Warranty eligibility is determined by the active contract record, its dates and covered-services list. An expired warranty does not become active because the machine is under AMC.",
+      "supported_fact": "Coverage is determined by explicit contract dates and covered services.",
+      "entity_refs": [],
+      "start_char": 231,
+      "end_char": 410,
+      "match_rule": {
+        "document_name": "service_contract_and_service_policy_v3.md",
+        "section_title": "Warranty scope",
+        "anchor_contains": "Warranty eligibility is determined by the active contract record, its dates and "
+      }
+    },
+    {
+      "evidence_id": "EV-POL-AMC-002",
+      "source_id": "DOC-POLICY-SVC-002",
+      "source_file": "service_contract_and_service_policy_v3.md",
+      "section_title": "AMC visit allowance",
+      "anchor_text": "The annual preventive-visit limit is recorded on the relevant AMC contract. Count completed service visits explicitly linked to that contract and falling within the applicable cont",
+      "supported_fact": "Only completed visits linked to the AMC count against the annual allowance.",
+      "entity_refs": [],
+      "start_char": 436,
+      "end_char": 616,
+      "match_rule": {
+        "document_name": "service_contract_and_service_policy_v3.md",
+        "section_title": "AMC visit allowance",
+        "anchor_contains": "The annual preventive-visit limit is recorded on the relevant AMC contract. Coun"
+      }
+    },
+    {
+      "evidence_id": "EV-POL-AMC-003",
+      "source_id": "DOC-POLICY-SVC-002",
+      "source_file": "service_contract_and_service_policy_v3.md",
+      "section_title": "Breakdown charges",
+      "anchor_text": "A breakdown visit fee may be listed on a contract record. Do not quote a fee unless the active contract and relevant service terms are retrieved for the machine.",
+      "supported_fact": "Only quote breakdown fee from a verified active contract record.",
+      "entity_refs": [],
+      "start_char": 701,
+      "end_char": 862,
+      "match_rule": {
+        "document_name": "service_contract_and_service_policy_v3.md",
+        "section_title": "Breakdown charges",
+        "anchor_contains": "A breakdown visit fee may be listed on a contract record. Do not quote a fee unl"
+      }
+    },
+    {
+      "evidence_id": "EV-PARTS-001",
+      "source_id": "DOC-PARTS-CATALOG-003",
+      "source_file": "synthetic_spare_parts_catalogue_v3.md",
+      "section_title": "Compatibility rule",
+      "anchor_text": "A part is compatible only when the machine model and part number appear in the approved compatibility table. Similar names or dimensions do not establish compatibility.",
+      "supported_fact": "Compatibility must be checked using the approved model/part mapping.",
+      "entity_refs": [],
+      "start_char": 260,
+      "end_char": 428,
+      "match_rule": {
+        "document_name": "synthetic_spare_parts_catalogue_v3.md",
+        "section_title": "Compatibility rule",
+        "anchor_contains": "A part is compatible only when the machine model and part number appear in the a"
+      }
+    },
+    {
+      "evidence_id": "EV-PARTS-002",
+      "source_id": "DOC-PARTS-CATALOG-003",
+      "source_file": "synthetic_spare_parts_catalogue_v3.md",
+      "section_title": "Stock rule",
+      "anchor_text": "Available stock equals quantity on hand minus quantity reserved at a service location. A positive quantity at another depot does not by itself authorise transfer or dispatch.",
+      "supported_fact": "Available stock is on-hand minus reserved; cross-depot stock does not authorise transfer.",
+      "entity_refs": [],
+      "start_char": 445,
+      "end_char": 619,
+      "match_rule": {
+        "document_name": "synthetic_spare_parts_catalogue_v3.md",
+        "section_title": "Stock rule",
+        "anchor_contains": "Available stock equals quantity on hand minus quantity reserved at a service loc"
+      }
+    },
+    {
+      "evidence_id": "EV-PARTS-003",
+      "source_id": "DOC-PARTS-CATALOG-003",
+      "source_file": "synthetic_spare_parts_catalogue_v3.md",
+      "section_title": "Order status rule",
+      "anchor_text": "An order is delivered only when a delivery confirmation is recorded. A carrier pickup or dispatch timestamp is not proof of delivery.",
+      "supported_fact": "Dispatch is not proof of delivery.",
+      "entity_refs": [],
+      "start_char": 643,
+      "end_char": 776,
+      "match_rule": {
+        "document_name": "synthetic_spare_parts_catalogue_v3.md",
+        "section_title": "Order status rule",
+        "anchor_contains": "An order is delivered only when a delivery confirmation is recorded. A carrier p"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-GFC-001",
+      "source_id": "HIST-GFC-DRY-EMAIL-001",
+      "source_file": "greenfield_dry220_email_thread.md",
+      "section_title": "Email thread \u2014 November 3 to November 7, 2025",
+      "anchor_text": "From: production.supervisor@greenfield.example.test",
+      "supported_fact": "Greenfield reported DRY-E12 on November 3; after filter cleaning, airflow returned to normal during observation; November 7 similar symptom lacked a confirmed code.",
+      "entity_refs": [
+        "GFC",
+        "GFC-DRY-101",
+        "MTS-4001"
+      ],
+      "start_char": 272,
+      "end_char": 323,
+      "match_rule": {
+        "document_name": "greenfield_dry220_email_thread.md",
+        "section_title": "Email thread \u2014 November 3 to November 7, 2025",
+        "anchor_contains": "From: production.supervisor@greenfield.example.test"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-GFC-002",
+      "source_id": "HIST-GFC-DRY-SERVICE-001",
+      "source_file": "greenfield_dry220_service_report.md",
+      "section_title": "Engineer visit \u2014 4 November 2025",
+      "anchor_text": "Machine: GFC-DRY-101 (DRY-220)",
+      "supported_fact": "Engineer observed fine polymer dust on filter media and improvement after cleaning; no sensor fault or permanent root cause was confirmed.",
+      "entity_refs": [
+        "GFC",
+        "GFC-DRY-101",
+        "MTS-4001"
+      ],
+      "start_char": 263,
+      "end_char": 293,
+      "match_rule": {
+        "document_name": "greenfield_dry220_service_report.md",
+        "section_title": "Engineer visit \u2014 4 November 2025",
+        "anchor_contains": "Machine: GFC-DRY-101 (DRY-220)"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-GFC-003",
+      "source_id": "HIST-GFC-CHL-EMAIL-001",
+      "source_file": "greenfield_chl095_email_thread.md",
+      "section_title": "Email thread \u2014 December 3 to December 5, 2026",
+      "anchor_text": "From: utilities.lead@greenfield.example.test",
+      "supported_fact": "Greenfield CHL-095 recurring CHL-F09; pump failure not established and flow-switch diagnostic recommended.",
+      "entity_refs": [
+        "GFC",
+        "GFC-CHL-103",
+        "MTS-4019"
+      ],
+      "start_char": 271,
+      "end_char": 315,
+      "match_rule": {
+        "document_name": "greenfield_chl095_email_thread.md",
+        "section_title": "Email thread \u2014 December 3 to December 5, 2026",
+        "anchor_contains": "From: utilities.lead@greenfield.example.test"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-HFP-001",
+      "source_id": "HIST-HFP-DHD-EMAIL-001",
+      "source_file": "horizon_dhd170_email_thread.md",
+      "section_title": "Email thread \u2014 October 8 to October 11, 2026",
+      "anchor_text": "From: plant.maintenance@horizon.example.test",
+      "supported_fact": "Horizon DHD-170 recorded DHD-E11 on three shifts; intermittent probe readings observed but probe failure not confirmed.",
+      "entity_refs": [
+        "HFP",
+        "HFP-DHD-202",
+        "MTS-4007"
+      ],
+      "start_char": 268,
+      "end_char": 312,
+      "match_rule": {
+        "document_name": "horizon_dhd170_email_thread.md",
+        "section_title": "Email thread \u2014 October 8 to October 11, 2026",
+        "anchor_contains": "From: plant.maintenance@horizon.example.test"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-HFP-002",
+      "source_id": "HIST-HFP-DHD-DUP-001",
+      "source_file": "horizon_dhd170_duplicate_message.md",
+      "section_title": "Forwarded copy \u2014 October 8, 2026",
+      "anchor_text": "Forwarded by the shift coordinator:",
+      "supported_fact": "This email is a duplicate forwarded copy of the October 8 DHD-E11 report, not a second incident.",
+      "entity_refs": [
+        "HFP",
+        "HFP-DHD-202",
+        "MTS-4007"
+      ],
+      "start_char": 259,
+      "end_char": 294,
+      "match_rule": {
+        "document_name": "horizon_dhd170_duplicate_message.md",
+        "section_title": "Forwarded copy \u2014 October 8, 2026",
+        "anchor_contains": "Forwarded by the shift coordinator:"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-HFP-003",
+      "source_id": "HIST-HFP-GR-SERVICE-001",
+      "source_file": "horizon_gr420_service_report.md",
+      "section_title": "Service visit \u2014 June 2026",
+      "anchor_text": "Machine: HFP-GR-205",
+      "supported_fact": "Horizon GR-420 belt wear was visible; rotor-bearing failure was not established.",
+      "entity_refs": [
+        "HFP",
+        "HFP-GR-205",
+        "MTS-4010"
+      ],
+      "start_char": 251,
+      "end_char": 270,
+      "match_rule": {
+        "document_name": "horizon_gr420_service_report.md",
+        "section_title": "Service visit \u2014 June 2026",
+        "anchor_contains": "Machine: HFP-GR-205"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-MTP-001",
+      "source_id": "HIST-MTP-GR-ORDER-001",
+      "source_file": "meridian_gr420_parts_email_thread.md",
+      "section_title": "Email thread \u2014 November 2 to November 4, 2026",
+      "anchor_text": "From: procurement@meridian.example.test",
+      "supported_fact": "BLT-GR-61 is listed for GR-420; MTP-PO-26102 is awaiting approval; another depot's stock does not authorise transfer.",
+      "entity_refs": [
+        "MTP",
+        "MTP-GR-305",
+        "MTP-PO-26102",
+        "BLT-GR-61"
+      ],
+      "start_char": 274,
+      "end_char": 313,
+      "match_rule": {
+        "document_name": "meridian_gr420_parts_email_thread.md",
+        "section_title": "Email thread \u2014 November 2 to November 4, 2026",
+        "anchor_contains": "From: procurement@meridian.example.test"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-MTP-002",
+      "source_id": "HIST-MTP-CHL-SERVICE-001",
+      "source_file": "meridian_chl095_service_report.md",
+      "section_title": "Service visit \u2014 July 2026",
+      "anchor_text": "Machine: MTP-CHL-303",
+      "supported_fact": "Meridian CHL-095 strainer contained residue; flow feedback improved after inspection; pump/switch failure not confirmed.",
+      "entity_refs": [
+        "MTP",
+        "MTP-CHL-303",
+        "MTS-4013"
+      ],
+      "start_char": 253,
+      "end_char": 273,
+      "match_rule": {
+        "document_name": "meridian_chl095_service_report.md",
+        "section_title": "Service visit \u2014 July 2026",
+        "anchor_contains": "Machine: MTP-CHL-303"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-MTP-003",
+      "source_id": "HIST-MTP-MTC-EMAIL-001",
+      "source_file": "meridian_mtc110_email_thread.md",
+      "section_title": "Email thread \u2014 September 2026",
+      "anchor_text": "The operator reported MTC-T12 on MTP-MTC-304. The displayed outlet temperature deviated from the selected setpoint. The operator believed the control valve had failed, but no valve",
+      "supported_fact": "Meridian MTC-110 MTC-T12 report did not confirm control-valve failure.",
+      "entity_refs": [
+        "MTP",
+        "MTP-MTC-304",
+        "MTS-4014"
+      ],
+      "start_char": 254,
+      "end_char": 434,
+      "match_rule": {
+        "document_name": "meridian_mtc110_email_thread.md",
+        "section_title": "Email thread \u2014 September 2026",
+        "anchor_contains": "The operator reported MTC-T12 on MTP-MTC-304. The displayed outlet temperature d"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-GFC-004",
+      "source_id": "HIST-GFC-ORDER-001",
+      "source_file": "greenfield_parts_order_followup.md",
+      "section_title": "Order follow-up \u2014 November 2026",
+      "anchor_text": "The customer asked whether GFC-PO-26041 had shipped. The order record remains in processing with an expected delivery date of 30 December 2026. No dispatch timestamp, carrier or tr",
+      "supported_fact": "GFC-PO-26041 is processing and has no dispatch evidence.",
+      "entity_refs": [
+        "GFC",
+        "GFC-PO-26041",
+        "GFC-DRY-101"
+      ],
+      "start_char": 254,
+      "end_char": 434,
+      "match_rule": {
+        "document_name": "greenfield_parts_order_followup.md",
+        "section_title": "Order follow-up \u2014 November 2026",
+        "anchor_contains": "The customer asked whether GFC-PO-26041 had shipped. The order record remains in"
+      }
+    },
+    {
+      "evidence_id": "EV-HIST-HFP-004",
+      "source_id": "HIST-HFP-DRY-EMAIL-001",
+      "source_file": "horizon_dry220_email_thread.md",
+      "section_title": "Email \u2014 August 2026",
+      "anchor_text": "Horizon reported DRY-E12 on HFP-DRY-201. The message contains the error code but no airflow readings, filter differential-pressure measurement or engineer confirmation. It should",
+      "supported_fact": "Horizon DRY-E12 email contains no confirmed root cause and must not be conflated with Greenfield history.",
+      "entity_refs": [
+        "HFP",
+        "HFP-DRY-201"
+      ],
+      "start_char": 242,
+      "end_char": 420,
+      "match_rule": {
+        "document_name": "horizon_dry220_email_thread.md",
+        "section_title": "Email \u2014 August 2026",
+        "anchor_contains": "Horizon reported DRY-E12 on HFP-DRY-201. The message contains the error code b"
+      }
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "incident_key": "HFP-DHD-E11-2026-10-08",
+      "canonical_source_id": "HIST-HFP-DHD-EMAIL-001",
+      "duplicate_source_ids": [
+        "HIST-HFP-DHD-DUP-001"
+      ],
+      "reason": "Forwarded copy explicitly identifies itself as the same October 8 message."
+    }
+  ],
+  "uncertainty_register": [
+    {
+      "topic": "Greenfield DRY-220 airflow event",
+      "machine_serial": "GFC-DRY-101",
+      "confirmed": [
+        "DRY-E12 was reported on 2025-11-03",
+        "fine polymer dust was observed on the filter media",
+        "airflow feedback returned to normal during the observation after cleaning"
+      ],
+      "not_confirmed": [
+        "airflow sensor failure",
+        "permanent root cause",
+        "whether the 2025-11-07 similar symptom had the same error code"
+      ],
+      "evidence_ids": [
+        "EV-HIST-GFC-001",
+        "EV-HIST-GFC-002"
+      ]
+    },
+    {
+      "topic": "Horizon DHD-170 dew point",
+      "machine_serial": "HFP-DHD-202",
+      "confirmed": [
+        "DHD-E11 occurred on three shifts",
+        "probe readings were intermittent in a captured sample"
+      ],
+      "not_confirmed": [
+        "probe failure",
+        "permanent root cause"
+      ],
+      "evidence_ids": [
+        "EV-HIST-HFP-001"
+      ]
+    },
+    {
+      "topic": "Greenfield CHL-095 flow issue",
+      "machine_serial": "GFC-CHL-103",
+      "confirmed": [
+        "CHL-F09 returned after strainer cleaning",
+        "flow switch was not replaced"
+      ],
+      "not_confirmed": [
+        "pump failure",
+        "flow-switch failure"
+      ],
+      "evidence_ids": [
+        "EV-HIST-GFC-003"
+      ]
+    },
+    {
+      "topic": "Meridian GR-420 parts order",
+      "machine_serial": "MTP-GR-305",
+      "confirmed": [
+        "BLT-GR-61 is listed for GR-420",
+        "MTP-PO-26102 is awaiting approval",
+        "inventory exists at another service depot"
+      ],
+      "not_confirmed": [
+        "transfer approval",
+        "dispatch",
+        "delivery"
+      ],
+      "evidence_ids": [
+        "EV-HIST-MTP-001",
+        "EV-PARTS-001",
+        "EV-PARTS-002"
+      ]
+    }
+  ],
+  "scenario_relationships": [
+    {
+      "scenario_id": "GFC-DRY-AIRFLOW",
+      "customer": "GFC",
+      "plant": "VAD",
+      "machine": "GFC-DRY-101",
+      "contract_numbers": [
+        "GFC-WAR-001",
+        "GFC-AMC-001"
+      ],
+      "ticket_refs": [
+        "MTS-4001",
+        "MTS-4016"
+      ],
+      "visit_ids": [
+        "585ca91c-6dac-5cf5-b0b1-58030d8c9e81",
+        "e5525081-13f9-5e60-8d13-164e596b9a68"
+      ],
+      "source_ids": [
+        "HIST-GFC-DRY-EMAIL-001",
+        "HIST-GFC-DRY-SERVICE-001",
+        "DOC-DRY220-001",
+        "DOC-SB-2026-021"
+      ],
+      "part_numbers": [
+        "FLT-DRY-21",
+        "SNS-DRY-22"
+      ],
+      "order_numbers": [
+        "GFC-PO-26041"
+      ]
+    },
+    {
+      "scenario_id": "HFP-DHD-DEWPOINT",
+      "customer": "HFP",
+      "plant": "BHI",
+      "machine": "HFP-DHD-202",
+      "contract_numbers": [
+        "HFP-WAR-007",
+        "HFP-AMC-007"
+      ],
+      "ticket_refs": [
+        "MTS-4007",
+        "MTS-4017"
+      ],
+      "visit_ids": [
+        "561914d1-cd46-597b-9a55-babf2c482891",
+        "0db495cc-99cb-5631-bc2f-c978f6e29bee"
+      ],
+      "source_ids": [
+        "HIST-HFP-DHD-EMAIL-001",
+        "HIST-HFP-DHD-DUP-001",
+        "DOC-DHD170-001"
+      ],
+      "part_numbers": [
+        "DPT-DHD-32"
+      ],
+      "order_numbers": [
+        "HFP-PO-26019"
+      ]
+    },
+    {
+      "scenario_id": "MTP-GR-PARTS",
+      "customer": "MTP",
+      "plant": "COI",
+      "machine": "MTP-GR-305",
+      "contract_numbers": [
+        "MTP-WAR-015",
+        "MTP-AMC-015"
+      ],
+      "ticket_refs": [
+        "MTS-4015",
+        "MTS-4018"
+      ],
+      "visit_ids": [
+        "c7743ed9-6b53-5c24-ae98-1c71c88de0da"
+      ],
+      "source_ids": [
+        "HIST-MTP-GR-ORDER-001",
+        "DOC-GR420-001",
+        "DOC-PARTS-CATALOG-003"
+      ],
+      "part_numbers": [
+        "BLT-GR-61",
+        "BRG-GR-62",
+        "KNF-GR-63"
+      ],
+      "order_numbers": [
+        "MTP-PO-26102",
+        "MTP-PO-26055"
+      ]
+    }
+  ]
+}

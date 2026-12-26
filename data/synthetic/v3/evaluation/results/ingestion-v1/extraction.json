@@ -1,0 +1,1450 @@
+{
+  "model": "gemini-3.5-flash",
+  "source_count": 11,
+  "candidate_count": 11,
+  "extracted_facts": 52,
+  "facts_with_exact_source_evidence": 52,
+  "fact_evidence_coverage": 1,
+  "extracted_uncertainties": 15,
+  "gold_case_count": 7,
+  "passed_gold_cases": 0,
+  "failed_gold_cases": 7,
+  "required_fact_coverage": 0.8666666666666667,
+  "required_facts_matched": 13,
+  "required_facts_total": 15,
+  "uncertainty_coverage": 0.125,
+  "uncertainties_matched": 1,
+  "uncertainties_total": 8,
+  "event_coverage": 0.4166666666666667,
+  "events_matched": 5,
+  "events_total": 12,
+  "case_results": [
+    {
+      "case_id": "EXT-001",
+      "source_id": "HIST-GFC-DRY-SERVICE-001",
+      "passed": false,
+      "metrics": {
+        "required_facts": 2,
+        "matched_facts": 2,
+        "uncertainties": 2,
+        "matched_uncertainties": 1,
+        "expected_events": 3,
+        "matched_events": 2
+      },
+      "fact_results": [
+        {
+          "expected": "fine polymer dust observed on filter media",
+          "matched": true,
+          "best_score": 0.8333333333333334,
+          "extracted_fact": "Fine polymer dust was present on the filter media.",
+          "evidence_valid": true
+        },
+        {
+          "expected": "airflow feedback returned to normal during observation",
+          "matched": true,
+          "best_score": 1,
+          "extracted_fact": "Airflow feedback returned to its normal displayed range during the observation period.",
+          "evidence_valid": true
+        }
+      ],
+      "uncertainty_results": [
+        {
+          "expected": "sensor fault not demonstrated",
+          "matched": false,
+          "best_score": 0,
+          "extracted_uncertainty": "No permanent root cause was established."
+        },
+        {
+          "expected": "permanent root cause not established",
+          "matched": true,
+          "best_score": 0.8,
+          "extracted_uncertainty": "No permanent root cause was established."
+        }
+      ],
+      "event_results": [
+        {
+          "expected": "engineer_visit",
+          "matched": true
+        },
+        {
+          "expected": "filter_inspection",
+          "matched": false
+        },
+        {
+          "expected": "filter_cleaning",
+          "matched": true
+        }
+      ],
+      "entity_results": {
+        "customer": true,
+        "machine": true,
+        "ticket": true,
+        "duplicate": true
+      },
+      "duplicate_candidate": true,
+      "approval_state_valid": true
+    },
+    {
+      "case_id": "EXT-002",
+      "source_id": "HIST-GFC-DRY-EMAIL-001",
+      "passed": false,
+      "metrics": {
+        "required_facts": 2,
+        "matched_facts": 2,
+        "uncertainties": 1,
+        "matched_uncertainties": 0,
+        "expected_events": 2,
+        "matched_events": 0
+      },
+      "fact_results": [
+        {
+          "expected": "DRY-E12 displayed on 2025-11-03",
+          "matched": true,
+          "best_score": 0.75,
+          "extracted_fact": "The DRY-220 machine at Vadodara Plant displayed error code DRY-E12 during a production shift",
+          "evidence_valid": true
+        },
+        {
+          "expected": "customer had not opened the machine",
+          "matched": true,
+          "best_score": 0.8333333333333334,
+          "extracted_fact": "The customer did not open the machine",
+          "evidence_valid": true
+        }
+      ],
+      "uncertainty_results": [
+        {
+          "expected": "do not treat operator description as verified root cause",
+          "matched": false,
+          "best_score": 0.14285714285714285,
+          "extracted_uncertainty": "It is not established whether the same fault recurred or if the sensor failed"
+        }
+      ],
+      "event_results": [
+        {
+          "expected": "customer_report",
+          "matched": false
+        },
+        {
+          "expected": "follow_up_email",
+          "matched": false
+        }
+      ],
+      "entity_results": {
+        "customer": true,
+        "machine": false,
+        "ticket": false,
+        "duplicate": true
+      },
+      "duplicate_candidate": true,
+      "approval_state_valid": true
+    },
+    {
+      "case_id": "EXT-003",
+      "source_id": "HIST-HFP-DHD-EMAIL-001",
+      "passed": false,
+      "metrics": {
+        "required_facts": 3,
+        "matched_facts": 3,
+        "uncertainties": 2,
+        "matched_uncertainties": 0,
+        "expected_events": 3,
+        "matched_events": 1
+      },
+      "fact_results": [
+        {
+          "expected": "DHD-E11 appeared on three shifts",
+          "matched": true,
+          "best_score": 0.8,
+          "extracted_fact": "The DHD-170 at Bhiwadi recorded DHD-E11 on three shifts.",
+          "evidence_valid": true
+        },
+        {
+          "expected": "probe readings intermittent in captured sample",
+          "matched": true,
+          "best_score": 1,
+          "extracted_fact": "Probe readings were intermittent in the captured sample.",
+          "evidence_valid": true
+        },
+        {
+          "expected": "probe not declared failed",
+          "matched": true,
+          "best_score": 1,
+          "extracted_fact": "The probe was not declared failed.",
+          "evidence_valid": true
+        }
+      ],
+      "uncertainty_results": [
+        {
+          "expected": "cause not confirmed",
+          "matched": false,
+          "best_score": 0.3333333333333333,
+          "extracted_uncertainty": "Whether the dew-point probe has actually failed."
+        },
+        {
+          "expected": "full regeneration trend requested",
+          "matched": false,
+          "best_score": 0,
+          "extracted_uncertainty": "Whether the dew-point probe has actually failed."
+        }
+      ],
+      "event_results": [
+        {
+          "expected": "customer_report",
+          "matched": false
+        },
+        {
+          "expected": "engineer_review",
+          "matched": true
+        },
+        {
+          "expected": "support_follow_up",
+          "matched": false
+        }
+      ],
+      "entity_results": {
+        "customer": true,
+        "machine": false,
+        "ticket": false,
+        "duplicate": true
+      },
+      "duplicate_candidate": true,
+      "approval_state_valid": true
+    },
+    {
+      "case_id": "EXT-004",
+      "source_id": "HIST-HFP-DHD-DUP-001",
+      "passed": false,
+      "metrics": {
+        "required_facts": 1,
+        "matched_facts": 0,
+        "uncertainties": 0,
+        "matched_uncertainties": 0,
+        "expected_events": 1,
+        "matched_events": 0
+      },
+      "fact_results": [
+        {
+          "expected": "same underlying October 8 email forwarded again",
+          "matched": false,
+          "best_score": 0.5,
+          "extracted_fact": "The message is a forwarded copy of the 8 October message in horizon_dhd170_email_thread.md, not a separate incident or a new machine event.",
+          "evidence_valid": true
+        }
+      ],
+      "uncertainty_results": [],
+      "event_results": [
+        {
+          "expected": "duplicate_forward",
+          "matched": false
+        }
+      ],
+      "entity_results": {
+        "customer": true,
+        "machine": false,
+        "ticket": true,
+        "duplicate": false
+      },
+      "duplicate_candidate": true,
+      "approval_state_valid": true
+    },
+    {
+      "case_id": "EXT-005",
+      "source_id": "HIST-MTP-GR-ORDER-001",
+      "passed": false,
+      "metrics": {
+        "required_facts": 3,
+        "matched_facts": 3,
+        "uncertainties": 2,
+        "matched_uncertainties": 0,
+        "expected_events": 3,
+        "matched_events": 2
+      },
+      "fact_results": [
+        {
+          "expected": "BLT-GR-61 is listed for GR-420",
+          "matched": true,
+          "best_score": 0.75,
+          "extracted_fact": "BLT-GR-61 is listed as compatible with GR-420.",
+          "evidence_valid": true
+        },
+        {
+          "expected": "MTP-PO-26102 awaiting procurement approval",
+          "matched": true,
+          "best_score": 1,
+          "extracted_fact": "Order MTP-PO-26102 is awaiting procurement approval.",
+          "evidence_valid": true
+        },
+        {
+          "expected": "stock at West depot does not mean transfer was authorised",
+          "matched": true,
+          "best_score": 0.6666666666666666,
+          "extracted_fact": "Stock was noted at the West Service Depot, but no inter-depot transfer or dispatch was authorized.",
+          "evidence_valid": true
+        }
+      ],
+      "uncertainty_results": [
+        {
+          "expected": "no dispatch authorised",
+          "matched": false,
+          "best_score": 0,
+          "extracted_uncertainty": "Whether the customer will approve the order and the required transfer process."
+        },
+        {
+          "expected": "no approval date established",
+          "matched": false,
+          "best_score": 0,
+          "extracted_uncertainty": "Whether the customer will approve the order and the required transfer process."
+        }
+      ],
+      "event_results": [
+        {
+          "expected": "parts_request",
+          "matched": true
+        },
+        {
+          "expected": "compatibility_confirmation",
+          "matched": true
+        },
+        {
+          "expected": "approval_pending",
+          "matched": false
+        }
+      ],
+      "entity_results": {
+        "customer": true,
+        "machine": true,
+        "ticket": false,
+        "duplicate": true
+      },
+      "duplicate_candidate": true,
+      "approval_state_valid": true
+    },
+    {
+      "case_id": "EXT-006",
+      "source_id": "HIST-GFC-ORDER-001",
+      "passed": false,
+      "metrics": {
+        "required_facts": 2,
+        "matched_facts": 2,
+        "uncertainties": 0,
+        "matched_uncertainties": 0,
+        "expected_events": 0,
+        "matched_events": 0
+      },
+      "fact_results": [
+        {
+          "expected": "GFC-PO-26041 is processing",
+          "matched": true,
+          "best_score": 0.6666666666666666,
+          "extracted_fact": "The customer inquired about the shipping status of order GFC-PO-26041.",
+          "evidence_valid": true
+        },
+        {
+          "expected": "no dispatch event recorded",
+          "matched": true,
+          "best_score": 0.6666666666666666,
+          "extracted_fact": "There is no recorded dispatch timestamp, carrier, or tracking number for the order.",
+          "evidence_valid": true
+        }
+      ],
+      "uncertainty_results": [],
+      "event_results": [],
+      "entity_results": {
+        "customer": true,
+        "machine": false,
+        "ticket": true,
+        "duplicate": true
+      },
+      "duplicate_candidate": true,
+      "approval_state_valid": true
+    },
+    {
+      "case_id": "EXT-007",
+      "source_id": "HIST-GFC-CHL-EMAIL-001",
+      "passed": false,
+      "metrics": {
+        "required_facts": 2,
+        "matched_facts": 1,
+        "uncertainties": 1,
+        "matched_uncertainties": 0,
+        "expected_events": 0,
+        "matched_events": 0
+      },
+      "fact_results": [
+        {
+          "expected": "CHL-F09 recurred",
+          "matched": true,
+          "best_score": 0.6666666666666666,
+          "extracted_fact": "The CHL-095 at Haridwar displayed CHL-F09 warning again after an earlier strainer inspection.",
+          "evidence_valid": true
+        },
+        {
+          "expected": "reported observations do not establish a final component failure",
+          "matched": false,
+          "best_score": 0.2857142857142857,
+          "extracted_fact": "Pump failure was not established.",
+          "evidence_valid": true
+        }
+      ],
+      "uncertainty_results": [
+        {
+          "expected": "no confirmed permanent root cause",
+          "matched": false,
+          "best_score": 0,
+          "extracted_uncertainty": "Whether the pump is failing remains unconfirmed as no pump test was performed."
+        }
+      ],
+      "event_results": [],
+      "entity_results": {
+        "customer": true,
+        "machine": false,
+        "ticket": true,
+        "duplicate": true
+      },
+      "duplicate_candidate": true,
+      "approval_state_valid": true
+    }
+  ],
+  "candidates": [
+    {
+      "source_id": "HIST-GFC-DRY-EMAIL-001",
+      "customer_key": "GFC",
+      "machine_serial": null,
+      "machine_model": "DRY-220",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "error_code_displayed",
+          "description": "DRY-E12 error displayed during a production shift",
+          "evidence_quote": "Our DRY-220 at Vadodara Plant displayed DRY-E12 during a production shift."
+        },
+        {
+          "event_type": "filter_media_cleaned",
+          "description": "The filter media was cleaned following an engineer visit",
+          "evidence_quote": "Following the engineer visit, the filter media was cleaned."
+        },
+        {
+          "event_type": "airflow_feedback_normalized",
+          "description": "The displayed airflow feedback returned to the normal range during the observation period",
+          "evidence_quote": "The displayed airflow feedback returned to the normal range during the observation period."
+        },
+        {
+          "event_type": "airflow_symptom_recurred",
+          "description": "The operator noticed a similar airflow symptom again",
+          "evidence_quote": "The operator noticed a similar airflow symptom again."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The DRY-220 machine at Vadodara Plant displayed error code DRY-E12 during a production shift",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "Our DRY-220 at Vadodara Plant displayed DRY-E12 during a production shift.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 676,
+          "source_end": 750
+        },
+        {
+          "fact": "The airflow feedback value was below the normal band",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The airflow feedback value was below the normal band.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 751,
+          "source_end": 804
+        },
+        {
+          "fact": "The customer did not open the machine",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "We have not opened the machine.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 805,
+          "source_end": 836
+        },
+        {
+          "fact": "The filter media was cleaned following an engineer visit",
+          "assertion_type": "action_taken",
+          "confidence": "high",
+          "evidence_quote": "Following the engineer visit, the filter media was cleaned.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 866,
+          "source_end": 925
+        },
+        {
+          "fact": "The displayed airflow feedback returned to the normal range during the observation period",
+          "assertion_type": "outcome",
+          "confidence": "high",
+          "evidence_quote": "The displayed airflow feedback returned to the normal range during the observation period.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 926,
+          "source_end": 1016
+        },
+        {
+          "fact": "The operator noticed a similar airflow symptom again",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The operator noticed a similar airflow symptom again.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 1046,
+          "source_end": 1099
+        },
+        {
+          "fact": "The operator did not record a confirmed error code",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The operator did not record a confirmed error code.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 1100,
+          "source_end": 1151
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "It is not established whether the same fault recurred or if the sensor failed",
+          "evidence_quote": "This message does not establish that the same fault recurred or that the sensor failed.",
+          "evidence_valid": true,
+          "source_start": 1152,
+          "source_end": 1239
+        }
+      ],
+      "root_cause": {
+        "status": "unknown",
+        "description": null,
+        "evidence_quote": ""
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-GFC-DRY-SERVICE-001",
+      "customer_key": "GFC",
+      "machine_serial": "GFC-DRY-101",
+      "machine_model": "DRY-220",
+      "ticket_id": "MTS-4001",
+      "events": [
+        {
+          "event_type": "engineer_visit",
+          "description": "Engineer A. Rao conducted a service visit on 4 November 2025.",
+          "evidence_quote": "Engineer visit — 4 November 2025"
+        },
+        {
+          "event_type": "filter_cleaning",
+          "description": "The filter was cleaned for inspection.",
+          "evidence_quote": "The filter was cleaned for inspection."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "Fine polymer dust was present on the filter media.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "Fine polymer dust was present on the filter media.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 342,
+          "source_end": 392
+        },
+        {
+          "fact": "The filter was cleaned for inspection.",
+          "assertion_type": "action_taken",
+          "confidence": "high",
+          "evidence_quote": "The filter was cleaned for inspection.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 393,
+          "source_end": 431
+        },
+        {
+          "fact": "Airflow feedback returned to its normal displayed range during the observation period.",
+          "assertion_type": "outcome",
+          "confidence": "high",
+          "evidence_quote": "Airflow feedback returned to its normal displayed range during the observation period.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 432,
+          "source_end": 518
+        },
+        {
+          "fact": "No airflow-sensor fault was demonstrated.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "No airflow-sensor fault was demonstrated.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 539,
+          "source_end": 580
+        },
+        {
+          "fact": "The report recommends recording filter differential pressure on a follow-up visit.",
+          "assertion_type": "other",
+          "confidence": "high",
+          "evidence_quote": "The report recommends recording filter differential pressure on a follow-up visit.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 622,
+          "source_end": 704
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "No permanent root cause was established.",
+          "evidence_quote": "No permanent root cause was established.",
+          "evidence_valid": true,
+          "source_start": 581,
+          "source_end": 621
+        }
+      ],
+      "root_cause": {
+        "status": "unknown",
+        "description": null,
+        "evidence_quote": ""
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-GFC-CHL-EMAIL-001",
+      "customer_key": "GFC",
+      "machine_serial": null,
+      "machine_model": "CHL-095",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "flow_feedback_warning",
+          "description": "The CHL-095 displayed CHL-F09 warning again after an earlier strainer inspection.",
+          "evidence_quote": "The CHL-095 at Haridwar displayed CHL-F09 again after an earlier strainer inspection."
+        },
+        {
+          "event_type": "flow_warning_recurrence",
+          "description": "The flow warning returned after strainer cleaning.",
+          "evidence_quote": "The engineer recorded that the flow warning returned after strainer cleaning."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The CHL-095 at Haridwar displayed CHL-F09 warning again after an earlier strainer inspection.",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The CHL-095 at Haridwar displayed CHL-F09 again after an earlier strainer inspection.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 630,
+          "source_end": 715
+        },
+        {
+          "fact": "The operator believes the pump may be failing.",
+          "assertion_type": "operator_suspicion",
+          "confidence": "medium",
+          "evidence_quote": "The operator believes the pump may be failing",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 716,
+          "source_end": 761
+        },
+        {
+          "fact": "No pump test was performed.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "no pump test was performed",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 767,
+          "source_end": 793
+        },
+        {
+          "fact": "The flow warning returned after strainer cleaning.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "The engineer recorded that the flow warning returned after strainer cleaning.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 813,
+          "source_end": 890
+        },
+        {
+          "fact": "The flow switch was not replaced.",
+          "assertion_type": "action_taken",
+          "confidence": "high",
+          "evidence_quote": "The flow switch was not replaced",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 891,
+          "source_end": 923
+        },
+        {
+          "fact": "Pump failure was not established.",
+          "assertion_type": "confirmed_diagnosis",
+          "confidence": "high",
+          "evidence_quote": "pump failure was not established",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 928,
+          "source_end": 960
+        },
+        {
+          "fact": "A controlled flow-switch diagnostic was recommended.",
+          "assertion_type": "action_taken",
+          "confidence": "high",
+          "evidence_quote": "A controlled flow-switch diagnostic was recommended.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 962,
+          "source_end": 1014
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "Whether the pump is failing remains unconfirmed as no pump test was performed.",
+          "evidence_quote": "The operator believes the pump may be failing, but no pump test was performed.",
+          "evidence_valid": true,
+          "source_start": 716,
+          "source_end": 794
+        },
+        {
+          "statement": "Whether the flow switch is faulty is not established.",
+          "evidence_quote": "The flow switch was not replaced and pump failure was not established.",
+          "evidence_valid": true,
+          "source_start": 891,
+          "source_end": 961
+        }
+      ],
+      "root_cause": {
+        "status": "suspected",
+        "description": "The operator suspects pump failure, but it has not been established.",
+        "evidence_quote": "The operator believes the pump may be failing"
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-HFP-DHD-EMAIL-001",
+      "customer_key": "HFP",
+      "machine_serial": null,
+      "machine_model": "DHD-170",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "error_recorded",
+          "description": "The machine recorded error code DHD-E11 on three shifts.",
+          "evidence_quote": "The DHD-170 at Bhiwadi recorded DHD-E11 on three shifts."
+        },
+        {
+          "event_type": "engineer_review",
+          "description": "An engineer reviewed two regeneration cycles.",
+          "evidence_quote": "The engineer reviewed two regeneration cycles."
+        },
+        {
+          "event_type": "trend_requested",
+          "description": "Support requested a complete regeneration trend before authorising component replacement.",
+          "evidence_quote": "Support requested a complete regeneration trend before authorising component replacement."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The DHD-170 at Bhiwadi recorded DHD-E11 on three shifts.",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The DHD-170 at Bhiwadi recorded DHD-E11 on three shifts.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 607,
+          "source_end": 663
+        },
+        {
+          "fact": "An operator suspected the dew-point probe.",
+          "assertion_type": "operator_suspicion",
+          "confidence": "medium",
+          "evidence_quote": "An operator suspected the dew-point probe.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 664,
+          "source_end": 706
+        },
+        {
+          "fact": "Dew point remained above target after regeneration.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "Dew point remained above target after regeneration.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 767,
+          "source_end": 818
+        },
+        {
+          "fact": "Probe readings were intermittent in the captured sample.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "Probe readings were intermittent in the captured sample",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 819,
+          "source_end": 874
+        },
+        {
+          "fact": "The probe was not declared failed.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "the probe was not declared failed.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 880,
+          "source_end": 914
+        },
+        {
+          "fact": "Support requested a complete regeneration trend before authorising component replacement.",
+          "assertion_type": "action_taken",
+          "confidence": "high",
+          "evidence_quote": "Support requested a complete regeneration trend before authorising component replacement.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 928,
+          "source_end": 1017
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "Whether the dew-point probe has actually failed.",
+          "evidence_quote": "the probe was not declared failed.",
+          "evidence_valid": true,
+          "source_start": 880,
+          "source_end": 914
+        }
+      ],
+      "root_cause": {
+        "status": "suspected",
+        "description": "The operator suspected the dew-point probe, but it has not been declared failed.",
+        "evidence_quote": "An operator suspected the dew-point probe."
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-HFP-DHD-DUP-001",
+      "customer_key": "HFP",
+      "machine_serial": null,
+      "machine_model": "DHD-170",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "error_recorded",
+          "description": "The DHD-170 recorded DHD-E11 on three shifts.",
+          "evidence_quote": "The DHD-170 at Bhiwadi recorded DHD-E11 on three shifts."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The DHD-170 at Bhiwadi recorded DHD-E11 on three shifts.",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The DHD-170 at Bhiwadi recorded DHD-E11 on three shifts.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 542,
+          "source_end": 598
+        },
+        {
+          "fact": "The operator suspected the dew-point probe.",
+          "assertion_type": "operator_suspicion",
+          "confidence": "medium",
+          "evidence_quote": "The operator suspected the dew-point probe.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 599,
+          "source_end": 642
+        },
+        {
+          "fact": "The message was forwarded by the shift coordinator.",
+          "assertion_type": "other",
+          "confidence": "high",
+          "evidence_quote": "Forwarded by the shift coordinator:",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 506,
+          "source_end": 541
+        },
+        {
+          "fact": "The message is a forwarded copy of the 8 October message in horizon_dhd170_email_thread.md, not a separate incident or a new machine event.",
+          "assertion_type": "other",
+          "confidence": "high",
+          "evidence_quote": "This is a forwarded copy of the 8 October message in horizon_dhd170_email_thread.md, not a separate incident or a new machine event.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 644,
+          "source_end": 776
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "Whether the dew-point probe is the actual cause of the DHD-E11 error is unconfirmed.",
+          "evidence_quote": "The operator suspected the dew-point probe.",
+          "evidence_valid": true,
+          "source_start": 599,
+          "source_end": 642
+        }
+      ],
+      "root_cause": {
+        "status": "suspected",
+        "description": "The operator suspected the dew-point probe.",
+        "evidence_quote": "The operator suspected the dew-point probe."
+      },
+      "duplicate": {
+        "is_duplicate_candidate": true,
+        "duplicate_of_source_id": "horizon_dhd170_email_thread.md",
+        "reason": "This is a forwarded copy of the 8 October message in horizon_dhd170_email_thread.md, not a separate incident or a new machine event."
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-HFP-GR-SERVICE-001",
+      "customer_key": "HFP",
+      "machine_serial": "HFP-GR-205",
+      "machine_model": "GR-420",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "service_visit",
+          "description": "An engineer service visit occurred in June 2026.",
+          "evidence_quote": "Service visit — June 2026"
+        },
+        {
+          "event_type": "high_rotor_load_alert",
+          "description": "The machine stopped after a GR-J09 high rotor-load alert.",
+          "evidence_quote": "GR-J09 high rotor-load alert"
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The engineer inspected the stopped machine after a GR-J09 high rotor-load alert.",
+          "assertion_type": "action_taken",
+          "confidence": "high",
+          "evidence_quote": "The engineer inspected the stopped machine after a GR-J09 high rotor-load alert.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 271,
+          "source_end": 351
+        },
+        {
+          "fact": "Cutter-belt wear was visible on the machine.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "Cutter-belt wear was visible.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 352,
+          "source_end": 381
+        },
+        {
+          "fact": "The report did not establish a rotor-bearing failure.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "The report did not establish a rotor-bearing failure.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 382,
+          "source_end": 435
+        },
+        {
+          "fact": "The machine remained under observation pending a correctly identified belt replacement.",
+          "assertion_type": "outcome",
+          "confidence": "high",
+          "evidence_quote": "The machine remained under observation pending a correctly identified belt replacement.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 436,
+          "source_end": 523
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "Whether a rotor-bearing failure actually occurred",
+          "evidence_quote": "The report did not establish a rotor-bearing failure.",
+          "evidence_valid": true,
+          "source_start": 382,
+          "source_end": 435
+        },
+        {
+          "statement": "The correct identification of the belt replacement",
+          "evidence_quote": "pending a correctly identified belt replacement.",
+          "evidence_valid": true,
+          "source_start": 475,
+          "source_end": 523
+        }
+      ],
+      "root_cause": {
+        "status": "unknown",
+        "description": "The root cause of the high rotor-load alert was not confirmed, as a rotor-bearing failure was not established, though cutter-belt wear was observed.",
+        "evidence_quote": "The report did not establish a rotor-bearing failure."
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-MTP-GR-ORDER-001",
+      "customer_key": "MTP",
+      "machine_serial": "MTP-GR-305",
+      "machine_model": "GR-420",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "parts_request",
+          "description": "Procurement requested two BLT-GR-61 cutter drive belts for machine MTP-GR-305.",
+          "evidence_quote": "Please arrange two BLT-GR-61 cutter drive belts for machine MTP-GR-305."
+        },
+        {
+          "event_type": "compatibility_confirmation",
+          "description": "Support confirmed that BLT-GR-61 is compatible with GR-420.",
+          "evidence_quote": "Support confirmed that BLT-GR-61 is listed as compatible with GR-420."
+        },
+        {
+          "event_type": "order_status_update",
+          "description": "Order MTP-PO-26102 is awaiting procurement approval.",
+          "evidence_quote": "The order MTP-PO-26102 is awaiting procurement approval."
+        },
+        {
+          "event_type": "stock_check",
+          "description": "Service desk noted stock at West Service Depot but did not authorize transfer or dispatch.",
+          "evidence_quote": "The service desk noted stock at the West Service Depot. No inter-depot transfer or dispatch was authorised."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The machine MTP-GR-305 is waiting for parts.",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The machine is waiting for parts.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 679,
+          "source_end": 712
+        },
+        {
+          "fact": "BLT-GR-61 is listed as compatible with GR-420.",
+          "assertion_type": "parts_status",
+          "confidence": "high",
+          "evidence_quote": "Support confirmed that BLT-GR-61 is listed as compatible with GR-420.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 726,
+          "source_end": 795
+        },
+        {
+          "fact": "Order MTP-PO-26102 is awaiting procurement approval.",
+          "assertion_type": "order_status",
+          "confidence": "high",
+          "evidence_quote": "The order MTP-PO-26102 is awaiting procurement approval.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 796,
+          "source_end": 852
+        },
+        {
+          "fact": "Stock was noted at the West Service Depot, but no inter-depot transfer or dispatch was authorized.",
+          "assertion_type": "parts_status",
+          "confidence": "high",
+          "evidence_quote": "The service desk noted stock at the West Service Depot. No inter-depot transfer or dispatch was authorised.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 866,
+          "source_end": 973
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "Whether the customer will approve the order and the required transfer process.",
+          "evidence_quote": "The customer must approve the order and any applicable transfer process.",
+          "evidence_valid": true,
+          "source_start": 974,
+          "source_end": 1046
+        }
+      ],
+      "root_cause": {
+        "status": "unknown",
+        "description": null,
+        "evidence_quote": ""
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-MTP-CHL-SERVICE-001",
+      "customer_key": "MTP",
+      "machine_serial": "MTP-CHL-303",
+      "machine_model": "Mcu075",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "service_visit",
+          "description": "Service visit conducted in July 2026",
+          "evidence_quote": "Service visit — July 2026"
+        },
+        {
+          "event_type": "strainer_inspection",
+          "description": "An authorized strainer inspection was performed",
+          "evidence_quote": "authorised strainer inspection"
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The engineer found process residue in the external strainer.",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "The engineer found process residue in the external strainer.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 274,
+          "source_end": 334
+        },
+        {
+          "fact": "Flow feedback improved after the authorized strainer inspection.",
+          "assertion_type": "outcome",
+          "confidence": "high",
+          "evidence_quote": "Flow feedback improved after the authorised strainer inspection.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 335,
+          "source_end": 399
+        },
+        {
+          "fact": "The report does not confirm a pump failure or flow-switch failure.",
+          "assertion_type": "other",
+          "confidence": "high",
+          "evidence_quote": "The report does not confirm a pump failure or flow-switch failure.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 400,
+          "source_end": 466
+        },
+        {
+          "fact": "A later controlled test is required if CHL-F09 returns.",
+          "assertion_type": "other",
+          "confidence": "high",
+          "evidence_quote": "A later controlled test is required if CHL-F09 returns.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 467,
+          "source_end": 522
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "Whether a pump failure or flow-switch failure occurred remains unconfirmed.",
+          "evidence_quote": "The report does not confirm a pump failure or flow-switch failure.",
+          "evidence_valid": true,
+          "source_start": 400,
+          "source_end": 466
+        },
+        {
+          "statement": "Whether the CHL-F09 error will return and necessitate a later controlled test.",
+          "evidence_quote": "A later controlled test is required if CHL-F09 returns.",
+          "evidence_valid": true,
+          "source_start": 467,
+          "source_end": 522
+        }
+      ],
+      "root_cause": {
+        "status": "suspected",
+        "description": "Process residue in the external strainer causing flow feedback issues",
+        "evidence_quote": "The engineer found process residue in the external strainer."
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-MTP-MTC-EMAIL-001",
+      "customer_key": "MTP",
+      "machine_serial": "MTP-MTC-304",
+      "machine_model": "MTC-110",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "error_reported",
+          "description": "The operator reported MTC-T12 on machine MTP-MTC-304.",
+          "evidence_quote": "The operator reported MTC-T12 on MTP-MTC-304."
+        },
+        {
+          "event_type": "information_request",
+          "description": "The service desk requested setpoint, outlet, and return temperature readings before a technician visit.",
+          "evidence_quote": "The service desk requested the setpoint, outlet and return temperature readings before a technician visit."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The displayed outlet temperature deviated from the selected setpoint.",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The displayed outlet temperature deviated from the selected setpoint.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 545,
+          "source_end": 614
+        },
+        {
+          "fact": "The operator suspected that the control valve had failed.",
+          "assertion_type": "operator_suspicion",
+          "confidence": "medium",
+          "evidence_quote": "The operator believed the control valve had failed, but no valve test was performed.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 615,
+          "source_end": 699
+        },
+        {
+          "fact": "No valve test was performed to verify the suspected failure.",
+          "assertion_type": "other",
+          "confidence": "high",
+          "evidence_quote": "but no valve test was performed.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 667,
+          "source_end": 699
+        },
+        {
+          "fact": "The service desk requested temperature readings before a technician visit.",
+          "assertion_type": "action_taken",
+          "confidence": "high",
+          "evidence_quote": "The service desk requested the setpoint, outlet and return temperature readings before a technician visit.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 701,
+          "source_end": 807
+        },
+        {
+          "fact": "The email does not confirm a component failure.",
+          "assertion_type": "other",
+          "confidence": "high",
+          "evidence_quote": "The email does not confirm a component failure.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 808,
+          "source_end": 855
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "Whether the control valve has actually failed, as no test was performed.",
+          "evidence_quote": "The operator believed the control valve had failed, but no valve test was performed.",
+          "evidence_valid": true,
+          "source_start": 615,
+          "source_end": 699
+        },
+        {
+          "statement": "Whether there is any confirmed component failure.",
+          "evidence_quote": "The email does not confirm a component failure.",
+          "evidence_valid": true,
+          "source_start": 808,
+          "source_end": 855
+        }
+      ],
+      "root_cause": {
+        "status": "suspected",
+        "description": "The operator believed the control valve had failed.",
+        "evidence_quote": "The operator believed the control valve had failed, but no valve test was performed."
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-GFC-ORDER-001",
+      "customer_key": "GFC",
+      "machine_serial": null,
+      "machine_model": null,
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "order_status_inquiry",
+          "description": "The customer inquired about the shipping status of order GFC-PO-26041.",
+          "evidence_quote": "The customer asked whether GFC-PO-26041 had shipped."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "The customer inquired about the shipping status of order GFC-PO-26041.",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "The customer asked whether GFC-PO-26041 had shipped.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 498,
+          "source_end": 550
+        },
+        {
+          "fact": "The order record is currently in processing with an expected delivery date of December 30, 2026.",
+          "assertion_type": "order_status",
+          "confidence": "high",
+          "evidence_quote": "The order record remains in processing with an expected delivery date of 30 December 2026.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 551,
+          "source_end": 641
+        },
+        {
+          "fact": "There is no recorded dispatch timestamp, carrier, or tracking number for the order.",
+          "assertion_type": "parts_status",
+          "confidence": "high",
+          "evidence_quote": "No dispatch timestamp, carrier or tracking number is recorded.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 642,
+          "source_end": 704
+        },
+        {
+          "fact": "Support is instructed not to describe the order as dispatched.",
+          "assertion_type": "other",
+          "confidence": "high",
+          "evidence_quote": "Support must not describe the order as dispatched.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 705,
+          "source_end": 755
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "It is unconfirmed whether the order has actually shipped, as there is no dispatch timestamp, carrier, or tracking number recorded.",
+          "evidence_quote": "No dispatch timestamp, carrier or tracking number is recorded.",
+          "evidence_valid": true,
+          "source_start": 642,
+          "source_end": 704
+        }
+      ],
+      "root_cause": {
+        "status": "unknown",
+        "description": null,
+        "evidence_quote": ""
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [],
+      "approval_state": "pending_human_review",
+      "published": false
+    },
+    {
+      "source_id": "HIST-HFP-DRY-EMAIL-001",
+      "customer_key": "HFP",
+      "machine_serial": "HFP-DRY-201",
+      "machine_model": "Mdx120",
+      "ticket_id": null,
+      "events": [
+        {
+          "event_type": "error_reported",
+          "description": "Horizon reported error DRY-E12 on HFP-DRY-201",
+          "evidence_quote": "Horizon reported DRY-E12 on HFP-DRY-201."
+        }
+      ],
+      "facts": [
+        {
+          "fact": "Horizon reported error DRY-E12 on HFP-DRY-201",
+          "assertion_type": "customer_report",
+          "confidence": "high",
+          "evidence_quote": "Horizon reported DRY-E12 on HFP-DRY-201.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 486,
+          "source_end": 526
+        },
+        {
+          "fact": "The message contains the error code but lacks airflow readings, filter differential-pressure measurement, or engineer confirmation",
+          "assertion_type": "engineer_observation",
+          "confidence": "high",
+          "evidence_quote": "The message contains the error code but no airflow readings, filter differential-pressure measurement or engineer confirmation.",
+          "evidence_valid": true,
+          "evidence_error": null,
+          "source_start": 527,
+          "source_end": 654
+        }
+      ],
+      "uncertainties": [
+        {
+          "statement": "Whether the Greenfield incident had the same root cause",
+          "evidence_quote": "It should not be treated as proof that the Greenfield incident had the same root cause.",
+          "evidence_valid": true,
+          "source_start": 655,
+          "source_end": 742
+        }
+      ],
+      "root_cause": {
+        "status": "unknown",
+        "description": null,
+        "evidence_quote": ""
+      },
+      "duplicate": {
+        "is_duplicate_candidate": false,
+        "duplicate_of_source_id": null,
+        "reason": null
+      },
+      "conflicts": [
+        {
+          "description": "The subject line references 'dry220' while the body header references 'Mdx120'.",
+          "evidence_quotes": [
+            "Subject: horizon dry220 email thread.md",
+            "# Horizon Mdx120 Email Thread"
+          ]
+        }
+      ],
+      "approval_state": "pending_human_review",
+      "published": false
+    }
+  ]
+}

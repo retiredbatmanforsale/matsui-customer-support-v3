@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# Matsui Customer Support Web Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React and TypeScript chat interface for the Matsui AI Customer Support Agent. The client provides a synthetic customer selector, conversation history, new conversations, chat messaging, and Markdown rendering for assistant responses.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js and npm.
+- The Express backend running at `http://localhost:3000`.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From this directory:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the Vite URL printed in the terminal (normally `http://localhost:5173`). The Vite development server proxies `/api` requests to the backend at `http://localhost:3000`.
+
+Start the backend separately from the repository root:
+
+```bash
+npm install
+npm run dev
+```
+
+## Build and lint
+
+```bash
+npm run build
+npm run lint
+```
+
+`npm run build` runs the TypeScript project build and creates the production Vite bundle in `dist/`.
+
+## Demo customer context
+
+The UI contains three synthetic customer accounts. Selecting one sets the `x-customer-id` header for API requests. This is a demo-only customer switcher, **not authentication**. The header can be changed by a client and must not be used as a production tenant security boundary.
+
+## Main source files
+
+- `src/App.tsx` — customer selection, conversation list, chat screen, and UI state.
+- `src/services/api.ts` — API client; attaches `x-customer-id` and calls the agent conversation endpoints.
+- `src/components/MarkdownMessage.tsx` — renders assistant Markdown.
+- `src/types.ts` — client-side API and view types.
+- `vite.config.ts` — local `/api` proxy configuration.
+
+The client does not directly call Vertex AI or PostgreSQL. All model calls, retrieval, data access, conversation persistence, and action confirmation are handled by the backend.

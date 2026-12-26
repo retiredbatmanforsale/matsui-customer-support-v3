@@ -1,0 +1,67 @@
+{
+  "datasetId": "matsui-synthetic-environment-v3",
+  "datasetVersion": "3.0.0",
+  "manifestSha256OfCanonicalJson": "3cbddc31de19d7bc4fb879842552242d2bece1d146d8c5321a31ba786b8ef650",
+  "baseUrl": "http://localhost:3000",
+  "runsPerScenario": 3,
+  "warmupsPerScenario": 1,
+  "createdAt": "2026-12-25T05:37:11.081Z",
+  "note": "HTTP end-to-end timings only; not internal trace attribution. This profiler uses the current demo x-customer-id header, which is not secure authentication.",
+  "summary": {
+    "totalSamples": 3,
+    "successfulSamples": 3,
+    "failedSamples": 0,
+    "overallP50Ms": 8926.19,
+    "overallP95Ms": 13863.12
+  },
+  "byScenario": [
+    {
+      "scenarioId": "LAT-03",
+      "category": "technical",
+      "successfulSamples": 3,
+      "failedSamples": 0,
+      "p50Ms": 8926.19,
+      "p95Ms": 13863.12,
+      "minMs": 4545.09,
+      "maxMs": 13863.12
+    }
+  ],
+  "samples": [
+    {
+      "scenarioId": "LAT-03",
+      "category": "technical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 1,
+      "durationMs": 4545.09,
+      "status": 200,
+      "ok": true,
+      "conversationId": "06473cad-38fb-42d9-ae4b-3d5e77e39658",
+      "error": null
+    },
+    {
+      "scenarioId": "LAT-03",
+      "category": "technical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 2,
+      "durationMs": 8926.19,
+      "status": 200,
+      "ok": true,
+      "conversationId": "7494902a-0a66-474b-a969-d17597472836",
+      "error": null
+    },
+    {
+      "scenarioId": "LAT-03",
+      "category": "technical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 3,
+      "durationMs": 13863.12,
+      "status": 200,
+      "ok": true,
+      "conversationId": "fd507abd-a978-49cb-b65b-45bcb03e95ee",
+      "error": null
+    }
+  ]
+}

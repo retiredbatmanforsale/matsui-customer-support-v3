@@ -1,0 +1,15 @@
+From: contact@nsp.example.test
+To: matsui.support@example.test
+Subject: horizon dry220 email thread.md
+Date: 2026-08-12 12:00:00 +0530
+Message-ID: <hist-nsp-dry-email-001@example.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+# Horizon Mdx120 Email Thread
+Source document ID: HIST-HFP-DRY-EMAIL-001
+Synthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.
+
+## Email — August 2026
+
+Horizon reported DRY-E12 on HFP-DRY-201. The message contains the error code but no airflow readings, filter differential-pressure measurement or engineer confirmation. It should not be treated as proof that the Greenfield incident had the same root cause.

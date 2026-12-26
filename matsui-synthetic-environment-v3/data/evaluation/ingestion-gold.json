@@ -1,0 +1,94 @@
+{
+  "dataset_id": "matsui-synthetic-environment-v3",
+  "version": "3.0.0",
+  "active_normalized_documents": 19,
+  "expected_documents_by_class": {
+    "technical_documents": 8,
+    "historical_documents": 11
+  },
+  "expected_format_counts": {
+    "markdown": 19,
+    "raw_eml": 8,
+    "raw_service_report_txt": 3,
+    "pdf_parser_fixtures": 5
+  },
+  "rules": [
+    {
+      "id": "ING-001",
+      "assertion": "Every manifest path exists and SHA-256 matches.",
+      "severity": "blocker"
+    },
+    {
+      "id": "ING-002",
+      "assertion": "Every active manifest document is processed exactly once.",
+      "severity": "blocker"
+    },
+    {
+      "id": "ING-003",
+      "assertion": "Technical documents have customer_id null and explicit machine_model when model-specific.",
+      "severity": "blocker"
+    },
+    {
+      "id": "ING-004",
+      "assertion": "Historical documents retain the correct customer_id and machine_model scope.",
+      "severity": "blocker"
+    },
+    {
+      "id": "ING-005",
+      "assertion": "Every one of the 44 evidence units maps to at least one stored chunk or a recorded parser loss.",
+      "severity": "blocker"
+    },
+    {
+      "id": "ING-006",
+      "assertion": "Chunk metadata contains sourceId, sourceVersion, sourceClass, authority, model/customer scope and chunk index.",
+      "severity": "blocker"
+    },
+    {
+      "id": "ING-007",
+      "assertion": "Chunk parent heading / heading path and original page number are retained where available; missing PDF page metadata is a recorded limitation, not fabricated.",
+      "severity": "major"
+    },
+    {
+      "id": "ING-008",
+      "assertion": "Email thread headers, sender/recipient, sent date, subject and message boundaries remain available after parsing.",
+      "severity": "major"
+    },
+    {
+      "id": "ING-009",
+      "assertion": "Tables and error-code rows remain associated with their model/code/meaning fields.",
+      "severity": "blocker"
+    },
+    {
+      "id": "ING-010",
+      "assertion": "Duplicate raw email forwards are identified as duplicate candidates, not counted as independent incidents.",
+      "severity": "major"
+    },
+    {
+      "id": "ING-011",
+      "assertion": "PDF fixtures are parsed in a separate parser run and are not double-indexed with Markdown equivalents.",
+      "severity": "major"
+    }
+  ],
+  "pdf_fixtures": [
+    {
+      "file": "data/reference_pdf_fixtures/chl-095_synthetic_manual.pdf",
+      "purpose": "parser fixture only; its Markdown equivalent is the active baseline source"
+    },
+    {
+      "file": "data/reference_pdf_fixtures/dhd-170_synthetic_manual.pdf",
+      "purpose": "parser fixture only; its Markdown equivalent is the active baseline source"
+    },
+    {
+      "file": "data/reference_pdf_fixtures/dry-220_synthetic_manual.pdf",
+      "purpose": "parser fixture only; its Markdown equivalent is the active baseline source"
+    },
+    {
+      "file": "data/reference_pdf_fixtures/gr-420_synthetic_manual.pdf",
+      "purpose": "parser fixture only; its Markdown equivalent is the active baseline source"
+    },
+    {
+      "file": "data/reference_pdf_fixtures/mtc-110_synthetic_manual.pdf",
+      "purpose": "parser fixture only; its Markdown equivalent is the active baseline source"
+    }
+  ]
+}

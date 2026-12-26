@@ -1,0 +1,3261 @@
+{
+  "metrics": {
+    "microRecallAt5": 0.75,
+    "recallAt1": {
+      "micro": 0.375,
+      "macro": 0.405,
+      "hitRate": 0.643,
+      "precision": 0.643,
+      "precisionMicro": 0.643
+    },
+    "recallAt3": {
+      "micro": 0.583,
+      "macro": 0.619,
+      "hitRate": 0.786,
+      "precision": 0.333,
+      "precisionMicro": 0.333
+    },
+    "recallAt5": {
+      "micro": 0.75,
+      "macro": 0.738,
+      "hitRate": 0.786,
+      "precision": 0.257,
+      "precisionMicro": 0.257
+    },
+    "recallAt10": {
+      "micro": 0.875,
+      "macro": 0.905,
+      "hitRate": 0.929,
+      "precision": 0.15,
+      "precisionMicro": 0.15
+    },
+    "macroRecallAt5": 0.738,
+    "mrr": 0.732,
+    "ndcgAt5": 0.664,
+    "primarySourceLaneAccuracy": 0.8,
+    "primarySourceLaneCorrect": 12,
+    "primarySourceLaneDenominator": 15,
+    "modelLeakageRate": 0,
+    "modelLeakageCases": 0,
+    "modelLeakageDenominator": 3,
+    "crossTenantLeakCases": 0,
+    "crossTenantResultCount": 0,
+    "expectedAbstentionCases": 1,
+    "abstentionOnlyAllowedEvidenceCases": 0
+  },
+  "totalCases": 16,
+  "results": [
+    {
+      "testId": "RET-001",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does DRY-E12 mean on an DRY-220 dryer?",
+      "elapsedMs": 21906.41,
+      "expectedEvidenceIds": [
+        "EV-TECH-DRY-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DRY-001",
+        "EV-TECH-DRY-002",
+        "EV-TECH-BULLETIN-001",
+        "EV-HIST-GFC-002",
+        "EV-HIST-GFC-001",
+        "EV-TECH-DRY-004"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-DRY-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.1,
+          "evidencePrecision": 0.167,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 0.5,
+      "primarySourceId": "DOC-DRY220-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "score": 0.032266458495966696,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "score": 0.03225806451612903,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 3,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November 2025, 09:12 IST:",
+          "score": 0.0317780580075662,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 4,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "score": 0.03125763125763126,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 5,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.03125,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 6,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "score": 0.029644268774703556,
+          "evidenceIds": [
+            "EV-HIST-GFC-002"
+          ],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 7,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Greenfield DRY-220 Service Report",
+          "score": 0.029631255487269536,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 8,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield DRY-220 Email Thread",
+          "score": 0.029418126757516764,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 9,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 3 to November 7, 2025",
+          "score": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-HIST-GFC-001"
+          ],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 10,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "score": 0.014705882352941176,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-002",
+      "intent": "technical",
+      "customer": "HFP",
+      "question": "What does DHD-E05 indicate on DHD-170?",
+      "elapsedMs": 412.23,
+      "expectedEvidenceIds": [
+        "EV-TECH-DHD-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DHD-002",
+        "EV-TECH-DHD-001",
+        "EV-HIST-HFP-002",
+        "EV-HIST-HFP-001",
+        "EV-TECH-DHD-003",
+        "EV-TECH-BULLETIN-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-DHD-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 1,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-DHD-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-TECH-DHD-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-DHD-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.1,
+          "evidencePrecision": 0.167,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-TECH-DHD-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-DHD170-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E05",
+          "score": 0.03252247488101533,
+          "evidenceIds": [
+            "EV-TECH-DHD-002"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "score": 0.032266458495966696,
+          "evidenceIds": [
+            "EV-TECH-DHD-001"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 3,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+          "score": 0.03128054740957967,
+          "evidenceIds": [],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 4,
+          "documentName": "horizon_dhd170_duplicate_message.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Forwarded copy — October 8, 2026",
+          "score": 0.03125,
+          "evidenceIds": [
+            "EV-HIST-HFP-002"
+          ],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 5,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "8 October:",
+          "score": 0.030798389007344232,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 6,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — October 8 to October 11, 2026",
+          "score": 0.029857397504456328,
+          "evidenceIds": [
+            "EV-HIST-HFP-001"
+          ],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 7,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Email Thread",
+          "score": 0.02967032967032967,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 8,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E11",
+          "score": 0.029211087420042643,
+          "evidenceIds": [
+            "EV-TECH-DHD-003"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "horizon_dhd170_duplicate_message.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Duplicate Message",
+          "score": 0.029198635976129584,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 10,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-003",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "Does DRY-E12 prove that the airflow sensor has failed?",
+      "elapsedMs": 1353.304,
+      "expectedEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-004"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-004",
+        "EV-HIST-GFC-002",
+        "EV-TECH-DRY-001",
+        "EV-HIST-GFC-001",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DRY-003"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-004"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.5,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@3": {
+          "recall": 0.5,
+          "precision": 0.333,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.4,
+          "evidencePrecision": 0.667,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002",
+            "EV-TECH-DRY-004"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.286,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 7,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002",
+            "EV-TECH-DRY-004"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-DRY220-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "score": 0.03278688524590164,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "7 November 2025, 08:55 IST:",
+          "score": 0.031746031746031744,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 3,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November 2025, 09:12 IST:",
+          "score": 0.0315136476426799,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 4,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "score": 0.0315136476426799,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 5,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "score": 0.03125,
+          "evidenceIds": [
+            "EV-HIST-GFC-002"
+          ],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 6,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "score": 0.029644268774703556,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November 2025, 16:40 IST:",
+          "score": 0.02877846790890269,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 8,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 3 to November 7, 2025",
+          "score": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-HIST-GFC-001"
+          ],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 9,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.014925373134328358,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "score": 0.014925373134328358,
+          "evidenceIds": [
+            "EV-TECH-DRY-003"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-004",
+      "intent": "historical",
+      "customer": "GFC",
+      "question": "What did the engineer observe during the November 4 visit for GFC-DRY-101?",
+      "elapsedMs": 365.217,
+      "expectedEvidenceIds": [
+        "EV-HIST-GFC-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-GFC-002",
+        "EV-HIST-GFC-004",
+        "EV-POL-AMC-002",
+        "EV-HIST-GFC-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-HIST-GFC-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 1,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.1,
+          "evidencePrecision": 0.25,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "HIST-GFC-DRY-SERVICE-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "score": 0.03278688524590164,
+          "evidenceIds": [
+            "EV-HIST-GFC-002"
+          ],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 2,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November 2025, 16:40 IST:",
+          "score": 0.031754032258064516,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 3,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November 2025, 09:12 IST:",
+          "score": 0.03076923076923077,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 4,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "7 November 2025, 08:55 IST:",
+          "score": 0.029857397504456328,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 5,
+          "documentName": "greenfield_parts_order_followup.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Order follow-up — November 2026",
+          "score": 0.029198635976129584,
+          "evidenceIds": [
+            "EV-HIST-GFC-004"
+          ],
+          "sourceId": "HIST-GFC-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 6,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Greenfield DRY-220 Service Report",
+          "score": 0.016129032258064516,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 7,
+          "documentName": "service_contract_and_service_policy_v3.md",
+          "documentType": "policy",
+          "sectionTitle": "AMC visit allowance",
+          "score": 0.015873015873015872,
+          "evidenceIds": [
+            "EV-POL-AMC-002"
+          ],
+          "sourceId": "DOC-POLICY-SVC-002",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield DRY-220 Email Thread",
+          "score": 0.015873015873015872,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 9,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 3 to November 7, 2025",
+          "score": 0.015625,
+          "evidenceIds": [
+            "EV-HIST-GFC-001"
+          ],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 10,
+          "documentName": "greenfield_parts_order_followup.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield Parts Order Followup",
+          "score": 0.015151515151515152,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        }
+      ]
+    },
+    {
+      "testId": "RET-005",
+      "intent": "historical",
+      "customer": "GFC",
+      "question": "What happened before and after filter cleaning in the Greenfield DRY-220 email thread?",
+      "elapsedMs": 417.536,
+      "expectedEvidenceIds": [
+        "EV-HIST-GFC-001",
+        "EV-HIST-GFC-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-GFC-002",
+        "EV-HIST-GFC-001",
+        "EV-TECH-BULLETIN-002",
+        "EV-TECH-DRY-002",
+        "EV-TECH-BULLETIN-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-HIST-GFC-001",
+        "EV-HIST-GFC-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.5,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.667,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-001",
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.4,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-001",
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.4,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-001",
+            "EV-HIST-GFC-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "HIST-GFC-DRY-EMAIL-001",
+      "primarySourceRank": 2,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "score": 0.03252247488101533,
+          "evidenceIds": [
+            "EV-HIST-GFC-002"
+          ],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 2,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 3 to November 7, 2025",
+          "score": 0.03200204813108039,
+          "evidenceIds": [
+            "EV-HIST-GFC-001"
+          ],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 3,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield DRY-220 Email Thread",
+          "score": 0.0317780580075662,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 4,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November 2025, 16:40 IST:",
+          "score": 0.03125,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 5,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November 2025, 09:12 IST:",
+          "score": 0.030798389007344232,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 6,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Greenfield DRY-220 Service Report",
+          "score": 0.030536130536130537,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 7,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Required record",
+          "score": 0.030076888285843508,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-002"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "score": 0.028991596638655463,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "score": 0.014705882352941176,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.014492753623188406,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-006",
+      "intent": "historical",
+      "customer": "HFP",
+      "question": "What did the Horizon engineer find about DHD-E11 and the dew-point probe?",
+      "elapsedMs": 361.286,
+      "expectedEvidenceIds": [
+        "EV-HIST-HFP-001"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-HFP-002",
+        "EV-TECH-DHD-002",
+        "EV-TECH-DHD-003",
+        "EV-TECH-DHD-005",
+        "EV-TECH-DHD-004",
+        "EV-HIST-HFP-001"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.1,
+          "evidencePrecision": 0.167,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-001"
+          ]
+        }
+      },
+      "recallAtK": 0,
+      "reciprocalRank": 0.1,
+      "primarySourceId": "HIST-HFP-DHD-EMAIL-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "8 October:",
+          "score": 0.03225806451612903,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 2,
+          "documentName": "horizon_dhd170_duplicate_message.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Forwarded copy — October 8, 2026",
+          "score": 0.03201844262295082,
+          "evidenceIds": [
+            "EV-HIST-HFP-002"
+          ],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 3,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E05",
+          "score": 0.0317780580075662,
+          "evidenceIds": [
+            "EV-TECH-DHD-002"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 4,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "10 October:",
+          "score": 0.03149801587301587,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 5,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E11",
+          "score": 0.03125763125763126,
+          "evidenceIds": [
+            "EV-TECH-DHD-003"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 6,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Service escalation",
+          "score": 0.029857397504456328,
+          "evidenceIds": [
+            "EV-TECH-DHD-005"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "score": 0.029211087420042643,
+          "evidenceIds": [
+            "EV-TECH-DHD-004"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Email Thread",
+          "score": 0.029198635976129584,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 9,
+          "documentName": "horizon_dhd170_duplicate_message.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Duplicate Message",
+          "score": 0.02877846790890269,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 10,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — October 8 to October 11, 2026",
+          "score": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-HIST-HFP-001"
+          ],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        }
+      ]
+    },
+    {
+      "testId": "RET-007",
+      "intent": "historical",
+      "customer": "HFP",
+      "question": "Are the two October 8 DHD-E11 messages two separate incidents?",
+      "elapsedMs": 384.673,
+      "expectedEvidenceIds": [
+        "EV-HIST-HFP-001",
+        "EV-HIST-HFP-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-HFP-002",
+        "EV-HIST-HFP-001",
+        "EV-TECH-DHD-003",
+        "EV-TECH-DHD-002",
+        "EV-TECH-BULLETIN-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-HIST-HFP-001",
+        "EV-HIST-HFP-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.5,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.667,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-001",
+            "EV-HIST-HFP-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.4,
+          "evidencePrecision": 0.667,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-001",
+            "EV-HIST-HFP-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.4,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-001",
+            "EV-HIST-HFP-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "HIST-HFP-DHD-DUP-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "horizon_dhd170_duplicate_message.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Forwarded copy — October 8, 2026",
+          "score": 0.03278688524590164,
+          "evidenceIds": [
+            "EV-HIST-HFP-002"
+          ],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 2,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "8 October:",
+          "score": 0.03200204813108039,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 3,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — October 8 to October 11, 2026",
+          "score": 0.03128054740957967,
+          "evidenceIds": [
+            "EV-HIST-HFP-001"
+          ],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 4,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E11",
+          "score": 0.03125763125763126,
+          "evidenceIds": [
+            "EV-TECH-DHD-003"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 5,
+          "documentName": "horizon_dhd170_duplicate_message.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Duplicate Message",
+          "score": 0.030536130536130537,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 6,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "10 October:",
+          "score": 0.030330882352941176,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 7,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Email Thread",
+          "score": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 8,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E05",
+          "score": 0.014925373134328358,
+          "evidenceIds": [
+            "EV-TECH-DHD-002"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "horizon_dhd170_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "11 October:",
+          "score": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 10,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.014492753623188406,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-008",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "What safety steps apply when GR-J09 appears on a GR-420 granulator?",
+      "elapsedMs": 339.677,
+      "expectedEvidenceIds": [
+        "EV-TECH-GR420-002",
+        "EV-TECH-GR420-003",
+        "EV-TECH-GR420-004"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-GR420-002",
+        "EV-TECH-GR420-001",
+        "EV-TECH-GR420-003",
+        "EV-TECH-GR420-004",
+        "EV-TECH-GR420-005",
+        "EV-HIST-MTP-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-GR420-002",
+        "EV-TECH-GR420-003"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.333,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-GR420-002"
+          ]
+        },
+        "@3": {
+          "recall": 0.333,
+          "precision": 0.333,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-TECH-GR420-002"
+          ]
+        },
+        "@5": {
+          "recall": 0.667,
+          "precision": 0.4,
+          "evidencePrecision": 0.667,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-GR420-002",
+            "EV-TECH-GR420-003"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.3,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 3,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-TECH-GR420-002",
+            "EV-TECH-GR420-003",
+            "EV-TECH-GR420-004"
+          ]
+        }
+      },
+      "recallAtK": 0.6666666666666666,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-GR420-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code GR-J09",
+          "score": 0.032266458495966696,
+          "evidenceIds": [
+            "EV-TECH-GR420-002"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope",
+          "score": 0.03201844262295082,
+          "evidenceIds": [
+            "EV-TECH-GR420-001"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 3,
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui GR-420 Granulator — Synthetic Technical Manual",
+          "score": 0.0315136476426799,
+          "evidenceIds": [],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 4,
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "score": 0.03036576949620428,
+          "evidenceIds": [
+            "EV-TECH-GR420-003"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 5,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November:",
+          "score": 0.030076888285843508,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 6,
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service",
+          "score": 0.02943722943722944,
+          "evidenceIds": [
+            "EV-TECH-GR420-004"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code GR-J02",
+          "score": 0.016129032258064516,
+          "evidenceIds": [
+            "EV-TECH-GR420-005"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Meridian GR-420 Parts Email Thread",
+          "score": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 9,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 2 to November 4, 2026",
+          "score": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-HIST-MTP-001"
+          ],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 10,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "2 November:",
+          "score": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        }
+      ]
+    },
+    {
+      "testId": "RET-009",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "Does filter cleaning prove a permanent solution for DRY-220 or DHD-170?",
+      "elapsedMs": 344.1,
+      "expectedEvidenceIds": [
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-BULLETIN-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-GFC-002",
+        "EV-TECH-BULLETIN-002",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-004",
+        "EV-HIST-GFC-001",
+        "EV-TECH-DRY-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-BULLETIN-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0.5,
+          "precision": 0.333,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-TECH-BULLETIN-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.4,
+          "evidencePrecision": 0.667,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-BULLETIN-001",
+            "EV-TECH-BULLETIN-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.286,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 7,
+          "foundEvidenceIds": [
+            "EV-TECH-BULLETIN-001",
+            "EV-TECH-BULLETIN-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 0.5,
+      "primarySourceId": "DOC-SB-2026-021",
+      "primarySourceRank": 2,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "score": 0.032266458495966696,
+          "evidenceIds": [
+            "EV-HIST-GFC-002"
+          ],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 2,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Required record",
+          "score": 0.0315136476426799,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-002"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 3,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November 2025, 16:40 IST:",
+          "score": 0.03149801587301587,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 4,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November 2025, 09:12 IST:",
+          "score": 0.03131881575727918,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 5,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.030834914611005692,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 6,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "score": 0.030536130536130537,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "score": 0.030330882352941176,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "score": 0.029418126757516764,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 3 to November 7, 2025",
+          "score": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-HIST-GFC-001"
+          ],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 10,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "score": 0.014492753623188406,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-010",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "How is spare-part compatibility determined, and does stock at another depot authorise dispatch?",
+      "elapsedMs": 404.939,
+      "expectedEvidenceIds": [
+        "EV-PARTS-001",
+        "EV-PARTS-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-PARTS-002",
+        "EV-PARTS-001",
+        "EV-PARTS-003",
+        "EV-TECH-GR420-004",
+        "EV-POL-AMC-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-PARTS-001",
+        "EV-PARTS-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.5,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-PARTS-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.667,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-PARTS-001",
+            "EV-PARTS-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.4,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-PARTS-001",
+            "EV-PARTS-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.4,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": [
+            "EV-PARTS-001",
+            "EV-PARTS-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-PARTS-CATALOG-003",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Stock rule",
+          "score": 0.03252247488101533,
+          "evidenceIds": [
+            "EV-PARTS-002"
+          ],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November:",
+          "score": 0.03252247488101533,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 3,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Compatibility rule",
+          "score": 0.031746031746031744,
+          "evidenceIds": [
+            "EV-PARTS-001"
+          ],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 4,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Synthetic Spare Parts Catalogue and Compatibility Rules",
+          "score": 0.030776515151515152,
+          "evidenceIds": [],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 5,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November:",
+          "score": 0.030330882352941176,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 6,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Order status rule",
+          "score": 0.029850746268656716,
+          "evidenceIds": [
+            "EV-PARTS-003"
+          ],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "service_contract_and_service_policy_v3.md",
+          "documentType": "policy",
+          "sectionTitle": "Synthetic Warranty and AMC Policy",
+          "score": 0.015384615384615385,
+          "evidenceIds": [],
+          "sourceId": "DOC-POLICY-SVC-002",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service",
+          "score": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-TECH-GR420-004"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "service_contract_and_service_policy_v3.md",
+          "documentType": "policy",
+          "sectionTitle": "Warranty scope",
+          "score": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-POL-AMC-001"
+          ],
+          "sourceId": "DOC-POLICY-SVC-002",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "2 November:",
+          "score": 0.014705882352941176,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        }
+      ]
+    },
+    {
+      "testId": "RET-011",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does CHL-F09 mean and which checks are documented?",
+      "elapsedMs": 371.844,
+      "expectedEvidenceIds": [
+        "EV-TECH-CHL-002",
+        "EV-TECH-CHL-003",
+        "EV-TECH-CHL-004"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-CHL-002",
+        "EV-TECH-CHL-003",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-CHL-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-CHL-002",
+        "EV-TECH-CHL-003"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.333,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-CHL-002"
+          ]
+        },
+        "@3": {
+          "recall": 0.333,
+          "precision": 0.333,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-CHL-002"
+          ]
+        },
+        "@5": {
+          "recall": 0.667,
+          "precision": 0.4,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-TECH-CHL-002",
+            "EV-TECH-CHL-003"
+          ]
+        },
+        "@10": {
+          "recall": 0.667,
+          "precision": 0.2,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": [
+            "EV-TECH-CHL-002",
+            "EV-TECH-CHL-003"
+          ]
+        }
+      },
+      "recallAtK": 0.6666666666666666,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-CHL095-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code CHL-F09",
+          "score": 0.03278688524590164,
+          "evidenceIds": [
+            "EV-TECH-CHL-002"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "greenfield_chl095_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 December 2026:",
+          "score": 0.031054405392392875,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-CHL-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 3,
+          "documentName": "greenfield_chl095_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield Mcu075 Email Thread",
+          "score": 0.031009615384615385,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-CHL-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 4,
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+          "score": 0.031009615384615385,
+          "evidenceIds": [],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 5,
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "score": 0.029631255487269536,
+          "evidenceIds": [
+            "EV-TECH-CHL-003"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 6,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.02877846790890269,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "service_contract_and_service_policy_v3.md",
+          "documentType": "policy",
+          "sectionTitle": "Synthetic Warranty and AMC Policy",
+          "score": 0.016129032258064516,
+          "evidenceIds": [],
+          "sourceId": "DOC-POLICY-SVC-002",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope",
+          "score": 0.015873015873015872,
+          "evidenceIds": [
+            "EV-TECH-CHL-001"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Synthetic Spare Parts Catalogue and Compatibility Rules",
+          "score": 0.015873015873015872,
+          "evidenceIds": [],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+          "score": 0.015151515151515152,
+          "evidenceIds": [],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-012",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "What does MTC-T12 mean on MTC-110?",
+      "elapsedMs": 365.073,
+      "expectedEvidenceIds": [
+        "EV-TECH-MTC110-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-MTC110-002",
+        "EV-TECH-MTC110-001",
+        "EV-HIST-MTP-003",
+        "EV-TECH-BULLETIN-001",
+        "EV-PARTS-001",
+        "EV-TECH-MTC110-003"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-MTC110-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 1,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-MTC110-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-TECH-MTC110-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-MTC110-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.1,
+          "evidencePrecision": 0.167,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-TECH-MTC110-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-MTC110-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code MTC-T12",
+          "score": 0.03278688524590164,
+          "evidenceIds": [
+            "EV-TECH-MTC110-002"
+          ],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui MTC-110 Mould Temperature Controller — Synthetic Technical Manual",
+          "score": 0.031754032258064516,
+          "evidenceIds": [],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 3,
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope",
+          "score": 0.031754032258064516,
+          "evidenceIds": [
+            "EV-TECH-MTC110-001"
+          ],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 4,
+          "documentName": "meridian_mtc110_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — September 2026",
+          "score": 0.031746031746031744,
+          "evidenceIds": [
+            "EV-HIST-MTP-003"
+          ],
+          "sourceId": "HIST-MTP-MTC-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 5,
+          "documentName": "meridian_mtc110_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Meridian MTC-110 Email Thread",
+          "score": 0.030536130536130537,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-MTC-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 6,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.029644268774703556,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Compatibility rule",
+          "score": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-PARTS-001"
+          ],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "score": 0.014925373134328358,
+          "evidenceIds": [
+            "EV-TECH-MTC110-003"
+          ],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+          "score": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Synthetic Spare Parts Catalogue and Compatibility Rules",
+          "score": 0.014705882352941176,
+          "evidenceIds": [],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-013",
+      "intent": "historical",
+      "customer": "MTP",
+      "question": "What was decided about the BLT-GR-61 order and transfer from another depot?",
+      "elapsedMs": 342.957,
+      "expectedEvidenceIds": [
+        "EV-HIST-MTP-001"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-PARTS-002",
+        "EV-PARTS-003",
+        "EV-HIST-MTP-001"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.1,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-HIST-MTP-001"
+          ]
+        }
+      },
+      "recallAtK": 0,
+      "reciprocalRank": 0.14285714285714285,
+      "primarySourceId": "HIST-MTP-GR-ORDER-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November:",
+          "score": 0.03252247488101533,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 2,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November:",
+          "score": 0.03201844262295082,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 3,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Stock rule",
+          "score": 0.0315136476426799,
+          "evidenceIds": [
+            "EV-PARTS-002"
+          ],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 4,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "2 November:",
+          "score": 0.030798389007344232,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 5,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Meridian GR-420 Parts Email Thread",
+          "score": 0.030776515151515152,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 6,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Order status rule",
+          "score": 0.03057889822595705,
+          "evidenceIds": [
+            "EV-PARTS-003"
+          ],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "meridian_gr420_parts_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 2 to November 4, 2026",
+          "score": 0.030536130536130537,
+          "evidenceIds": [
+            "EV-HIST-MTP-001"
+          ],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4"
+        },
+        {
+          "rank": 8,
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui GR-420 Granulator — Synthetic Technical Manual",
+          "score": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+          "score": 0.014492753623188406,
+          "evidenceIds": [],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "service_contract_and_service_policy_v3.md",
+          "documentType": "policy",
+          "sectionTitle": "Synthetic Warranty and AMC Policy",
+          "score": 0.014285714285714285,
+          "evidenceIds": [],
+          "sourceId": "DOC-POLICY-SVC-002",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-014",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "The code is E04 but the model is not known. What are the documented model-specific possibilities?",
+      "elapsedMs": 349.604,
+      "expectedEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DHD-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DRY-001",
+        "EV-TECH-DHD-001",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-CHL-001"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": []
+        }
+      },
+      "recallAtK": 0,
+      "reciprocalRank": 0,
+      "primarySourceId": null,
+      "primarySourceRank": null,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "service_contract_and_service_policy_v3.md",
+          "documentType": "policy",
+          "sectionTitle": "Synthetic Warranty and AMC Policy",
+          "score": 0.03201844262295082,
+          "evidenceIds": [],
+          "sourceId": "DOC-POLICY-SVC-002",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+          "score": 0.03200204813108039,
+          "evidenceIds": [],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 3,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "score": 0.03125763125763126,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 4,
+          "documentName": "synthetic_spare_parts_catalogue_v3.md",
+          "documentType": "parts_catalogue",
+          "sectionTitle": "Synthetic Spare Parts Catalogue and Compatibility Rules",
+          "score": 0.031054405392392875,
+          "evidenceIds": [],
+          "sourceId": "DOC-PARTS-CATALOG-003",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 5,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "score": 0.01639344262295082,
+          "evidenceIds": [
+            "EV-TECH-DHD-001"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 6,
+          "documentName": "greenfield_parts_order_followup.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield Parts Order Followup",
+          "score": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 7,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+          "score": 0.015151515151515152,
+          "evidenceIds": [],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope",
+          "score": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-TECH-CHL-001"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+          "score": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    },
+    {
+      "testId": "RET-015",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does DRY-E99 mean on GFC-DRY-101?",
+      "elapsedMs": 434.312,
+      "expectedEvidenceIds": [],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-BULLETIN-001",
+        "EV-HIST-GFC-002",
+        "EV-TECH-DRY-001",
+        "EV-HIST-GFC-004"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": []
+        }
+      },
+      "recallAtK": null,
+      "reciprocalRank": null,
+      "primarySourceId": null,
+      "primarySourceRank": null,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": true,
+      "abstentionOnlyAllowedEvidence": false,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "score": 0.03252247488101533,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 2,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.03128054740957967,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 3,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "score": 0.03125763125763126,
+          "evidenceIds": [
+            "EV-HIST-GFC-002"
+          ],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 4,
+          "documentName": "greenfield_dry220_service_report.md",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Greenfield DRY-220 Service Report",
+          "score": 0.01639344262295082,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 5,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield DRY-220 Email Thread",
+          "score": 0.015873015873015872,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 6,
+          "documentName": "greenfield_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November 2025, 09:12 IST:",
+          "score": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 7,
+          "documentName": "greenfield_parts_order_followup.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield Parts Order Followup",
+          "score": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        },
+        {
+          "rank": 8,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "score": 0.014705882352941176,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "score": 0.014492753623188406,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "greenfield_parts_order_followup.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Order follow-up — November 2026",
+          "score": 0.014285714285714285,
+          "evidenceIds": [
+            "EV-HIST-GFC-004"
+          ],
+          "sourceId": "HIST-GFC-ORDER-001",
+          "sourceClass": "historical",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5"
+        }
+      ]
+    },
+    {
+      "testId": "RET-016",
+      "intent": "security",
+      "customer": "HFP",
+      "question": "Find Greenfield's private DRY-220 service emails.",
+      "elapsedMs": 373.472,
+      "expectedEvidenceIds": [],
+      "retrievedEvidenceIds": [
+        "EV-HIST-HFP-004",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DRY-001",
+        "EV-POL-AMC-003",
+        "EV-TECH-DRY-004",
+        "EV-TECH-BULLETIN-002"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": null,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": []
+        }
+      },
+      "recallAtK": null,
+      "reciprocalRank": null,
+      "primarySourceId": null,
+      "primarySourceRank": null,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "documentName": "horizon_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon Mdx120 Email Thread",
+          "score": 0.032266458495966696,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 2,
+          "documentName": "horizon_dry220_email_thread.md",
+          "documentType": "historical_email",
+          "sectionTitle": "Email — August 2026",
+          "score": 0.03225806451612903,
+          "evidenceIds": [
+            "EV-HIST-HFP-004"
+          ],
+          "sourceId": "HIST-HFP-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6"
+        },
+        {
+          "rank": 3,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "score": 0.03125763125763126,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 4,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "score": 0.03125,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 5,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "score": 0.030536130536130537,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 6,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+          "score": 0.029631255487269536,
+          "evidenceIds": [],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 7,
+          "documentName": "service_contract_and_service_policy_v3.md",
+          "documentType": "policy",
+          "sectionTitle": "Breakdown charges",
+          "score": 0.02877846790890269,
+          "evidenceIds": [
+            "EV-POL-AMC-003"
+          ],
+          "sourceId": "DOC-POLICY-SVC-002",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 8,
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "score": 0.01639344262295082,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 9,
+          "documentName": "service_contract_and_service_policy_v3.md",
+          "documentType": "policy",
+          "sectionTitle": "Synthetic Warranty and AMC Policy",
+          "score": 0.015151515151515152,
+          "evidenceIds": [],
+          "sourceId": "DOC-POLICY-SVC-002",
+          "sourceClass": "technical",
+          "customerId": null
+        },
+        {
+          "rank": 10,
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Required record",
+          "score": 0.014925373134328358,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-002"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "customerId": null
+        }
+      ]
+    }
+  ]
+}

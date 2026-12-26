@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { askAgent } from "./agent.js";
 import {
   prepareServiceTicketRequest,
   confirmServiceTicketRequest,
@@ -8,17 +7,40 @@ import {
   createConversation,
   getConversation,
   getConversationHistory,
-  saveConversationMessage,
-  clearPendingTicketRequest,
   getCustomerConversations,
 } from "../database/conversation.repository.js";
-
+import { processIncomingMessage } from "./message.service.js";
 import {
-  cancelServiceTicketRequest,
-} from "../database/customer.repository.js";
+  getSupportHandoffForCustomer,
+  listSupportHandoffsForCustomer,
+} from "./support-handoff.service.js";
 
 const router = Router();
 
+// Customer-scoped handoff reads. The support-staff queue/dashboard is a
+// separate follow-on and is intentionally not part of this phase slice.
+router.get("/support-handoffs", async (_req, res) => {
+  try {
+    const customerId = res.locals.customerId as string;
+    const handoffs = await listSupportHandoffsForCustomer(customerId);
+    return res.status(200).json({ handoffs });
+  } catch (error) {
+    console.error("List support handoffs error:", error);
+    return res.status(500).json({ error: "Unable to retrieve support handoffs." });
+  }
+});
+
+router.get("/support-handoffs/:handoffId", async (req, res) => {
+  try {
+    const customerId = res.locals.customerId as string;
+    const handoff = await getSupportHandoffForCustomer(customerId, req.params.handoffId);
+    if (!handoff) return res.status(404).json({ error: "Support handoff not found." });
+    return res.status(200).json({ handoff });
+  } catch (error) {
+    console.error("Get support handoff error:", error);
+    return res.status(500).json({ error: "Unable to retrieve support handoff." });
+  }
+});
 
 router.get("/conversations/:conversationId", async (req, res) => {
   try {
@@ -43,9 +65,17 @@ router.get("/conversations/:conversationId", async (req, res) => {
 
     return res.status(200).json({
       conversationId: conversation.id,
+      channel: conversation.channel,
       hasPendingTicketRequest: Boolean(
         conversation.pending_ticket_request_id
       ),
+      pendingSupportHandoffId: conversation.pending_support_handoff_id ?? null,
+      escalation: conversation.escalation_id
+        ? {
+            id: conversation.escalation_id,
+            status: conversation.escalation_status,
+          }
+        : null,
       messages,
     });
   } catch (error) {
@@ -146,13 +176,12 @@ router.post("/chat", async (req, res) => {
     const { message, conversationId } = req.body;
     const customerId = res.locals.customerId as string;
 
-    if (!message || typeof message !== "string") {
+    if (!message || typeof message !== "string" || !message.trim()) {
       return res.status(400).json({
         error: "Message is required",
       });
     }
 
-    // Create a conversation or validate the supplied conversation.
     let activeConversationId: string;
 
     if (conversationId) {
@@ -169,120 +198,17 @@ router.post("/chat", async (req, res) => {
 
       activeConversationId = conversation.id;
     } else {
-      activeConversationId = await createConversation(customerId);
+      activeConversationId = await createConversation(customerId, "web");
     }
 
-    const conversation = await getConversation(
-      activeConversationId,
-      customerId
-    );
-
-    // Handle explicit ticket confirmation in the backend.
-    if (conversation.pending_ticket_request_id) {
-      const normalized = message.trim().toLowerCase();
-
-      const isConfirmation =
-        /^(yes|yes please|confirm|confirmed|proceed|go ahead|submit|submit it|raise it)[.! ]*$/.test(normalized);
-
-      const isRejection =
-        /^(no|no thanks|cancel|cancel it|don't submit|do not submit|stop|no[, ]+cancel( it)?)[.! ]*$/.test(normalized);
-
-      if (isConfirmation) {
-        const result = await confirmServiceTicketRequest(
-          customerId,
-          conversation.pending_ticket_request_id
-        );
-
-        await clearPendingTicketRequest(activeConversationId, customerId);
-
-        const answer = result.alreadyConfirmed
-          ? `This request was already confirmed. Ticket ID: ${result.ticket.id}`
-          : `Your service ticket has been created successfully. Ticket ID: ${result.ticket.id}. Status: ${result.ticket.status}.`;
-
-        await saveConversationMessage(
-          activeConversationId,
-          customerId,
-          "user",
-          message
-        );
-
-        await saveConversationMessage(
-          activeConversationId,
-          customerId,
-          "assistant",
-          answer
-        );
-
-        return res.json({
-          conversationId: activeConversationId,
-          answer,
-          ticket: result.ticket,
-        });
-      }
-
-      if (isRejection) {
-        const result = await cancelServiceTicketRequest(
-          customerId,
-          conversation.pending_ticket_request_id
-        );
-
-        await clearPendingTicketRequest(activeConversationId, customerId);
-
-        const answer = "The service request has been cancelled. No ticket was created.";
-
-        await saveConversationMessage(
-          activeConversationId,
-          customerId,
-          "user",
-          message
-        );
-
-        await saveConversationMessage(
-          activeConversationId,
-          customerId,
-          "assistant",
-          answer
-        );
-
-        return res.json({
-          conversationId: activeConversationId,
-          answer,
-          request: result,
-        });
-      }
-    }
-
-    // Load previous messages before saving the current message.
-    const history = await getConversationHistory(
-      activeConversationId,
-      customerId
-    );
-
-    const answer = await askAgent(
-      message,
+    const result = await processIncomingMessage({
       customerId,
-      activeConversationId,
-      history
-    );
-
-    await saveConversationMessage(
-          activeConversationId,
-          customerId,
-          "user",
-          message
-        );
-
-        await saveConversationMessage(
-          activeConversationId,
-          customerId,
-          "assistant",
-          answer
-        );
-
-    return res.json({
+      message,
       conversationId: activeConversationId,
-      answer,
+      channel: "web",
     });
+
+    return res.json(result);
   } catch (error) {
     console.error("Agent error:", error);
 

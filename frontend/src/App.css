@@ -1009,3 +1009,137 @@
   border-top: 1px solid #ddd;
   margin: 18px 0;
 }
+/* Submission polish and interaction states */
+.icon-button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.icon-button:hover {
+  color: #244e76;
+  background: #edf2f7;
+  border-color: #e1e8ef;
+}
+
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(65, 107, 147, 0.28);
+  outline-offset: 2px;
+}
+
+.connection-indicator .status-dot {
+  background: #4f83b5;
+}
+
+.pending-ticket-banner {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pending-ticket-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pending-ticket-copy > span {
+  display: block;
+}
+
+.pending-ticket-copy strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #765018;
+}
+
+.confirm-handoff-button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 8px 13px;
+  color: #fff;
+  background: #805719;
+  border: 1px solid #805719;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.confirm-handoff-button:hover:not(:disabled) {
+  background: #684511;
+  transform: translateY(-1px);
+}
+
+.confirm-handoff-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.source-citation {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 2px;
+  padding: 1px 6px;
+  color: #285982;
+  background: #eaf2f9;
+  border: 1px solid #d7e5f1;
+  border-radius: 5px;
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.markdown-message a {
+  color: #245d8f;
+  text-decoration: underline;
+  text-decoration-color: #aac3da;
+  text-underline-offset: 2px;
+}
+
+.markdown-message a:hover {
+  color: #173f65;
+  text-decoration-color: currentColor;
+}
+
+.markdown-message img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.chat-input-box textarea {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .pending-ticket-banner {
+    align-items: stretch;
+  }
+
+  .confirm-handoff-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "baseline": {
+    "historical_extraction": "No measured structured historical extraction baseline was supplied.",
+    "retrieval_index_chunks": 74,
+    "retrieval_logic_changed": false
+  },
+  "candidate": {
+    "raw_historical_sources": 11,
+    "extracted_candidates": 11,
+    "exact_evidence_coverage": 1,
+    "gold_fact_coverage": 0.8666666666666667,
+    "gold_uncertainty_coverage": 0.125,
+    "gold_event_coverage": 0.4166666666666667,
+    "gold_cases_passed": 0,
+    "gold_cases_total": 7,
+    "retrieval_impact": "not_run",
+    "answer_impact": "not_run"
+  },
+  "phase6_assessment": {
+    "raw_source_extraction": "measured",
+    "source_quote_validation": "measured",
+    "gold_case_evaluation": "measured",
+    "explicit_duplicate_flagging": "measured",
+    "near_duplicate_detection": "not_implemented",
+    "cross_document_contradiction_review": "not_implemented",
+    "human_approval_workflow": "not_implemented",
+    "database_persistence": "not_run",
+    "retrieval_impact": "not_run",
+    "answer_impact": "not_run"
+  }
+}

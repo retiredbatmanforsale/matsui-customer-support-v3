@@ -1,6 +1,10 @@
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { chunkText, chunkBySections } from "../src/ingestion/chunker.js";
+import {
+  chunkText,
+  chunkBySections,
+  estimateTokenCount,
+} from "../src/ingestion/chunker.js";
 import { customerAuthMiddleware } from "../src/middleware/customer-auth.js";
 
 const { queryMock, embeddingMock } = vi.hoisted(() => ({
@@ -19,9 +23,9 @@ vi.mock("../src/ingestion/embeddings.js", () => ({
 }));
 
 import {
-  searchTechnicalDocs,
-  searchTechnicalDocsByKeyword,
+  extractExactIdentifiers,
   searchTechnicalDocsHybrid,
+  searchHistoricalDocsHybrid,
 } from "../src/retrieval/retrieval.js";
 
 describe("Document chunking", () => {
@@ -69,13 +73,21 @@ describe("Document chunking", () => {
 
     const chunks = chunkBySections(
       `# Maintenance\n\n${content}`,
-      120,
-      20
+      {
+        maxTokens: 32,
+        overlapTokens: 5,
+      }
     );
 
     expect(chunks.length).toBeGreaterThan(1);
-    expect(chunks.every((chunk) => chunk.sectionTitle === "Maintenance")).toBe(true);
-    expect(chunks.every((chunk) => chunk.content.length <= 120)).toBe(true);
+
+    expect(
+      chunks.every((chunk) => chunk.sectionTitle === "Maintenance")
+    ).toBe(true);
+
+    expect(
+      chunks.every((chunk) => estimateTokenCount(chunk.content) <= 32)
+    ).toBe(true);
   });
 });
 
@@ -135,93 +147,102 @@ describe("Customer authentication middleware", () => {
   });
 });
 
-describe("Technical document retrieval", () => {
+describe("Phase 7 document retrieval", () => {
+  const customerId = "8d150242-6b02-552c-a730-8feefe022cf5";
+
   beforeEach(() => {
     vi.clearAllMocks();
-
-    embeddingMock.mockResolvedValue([0.1, 0.2, 0.3]);
-
+    embeddingMock.mockResolvedValue(new Array(768).fill(0.1));
     queryMock.mockResolvedValue({
       rows: [
         {
-          document_name: "MDX-120 Manual",
+          id: "00000000-0000-4000-8000-000000000001",
+          document_name: "dry-220_synthetic_manual.md",
           document_type: "technical_manual",
-          section_title: "Troubleshooting",
-          content: "Check the pressure sensor.",
-          similarity: "0.92",
+          section_title: "Error code DRY-E12",
+          content: "DRY-E12 indicates a high filter differential pressure.",
+          retrieval_score: "0.092",
+          source_id: "DOC-DRY220-001",
+          source_class: "technical",
+          authority: "primary_technical",
+          customer_id: null,
+          machine_model: "DRY-220",
+          source_version: "1",
+          evidence_ids: ["EV-TECH-DRY-002"],
+          metadata: { headingPath: ["Troubleshooting", "Error codes"] },
+          exact_identifier_rank: "1",
+          vector_rank: "2",
+          keyword_rank: "1",
+          parent_section_context: "Troubleshooting\nGeneral diagnostic context.",
         },
       ],
     });
   });
 
-  it("performs vector retrieval with customer and machine filters", async () => {
-    const results = await searchTechnicalDocs(
-      "pressure sensor",
-      "customer-123",
-      "MDX-120"
-    );
-
-    expect(embeddingMock).toHaveBeenCalledWith(
-      "pressure sensor",
-      "RETRIEVAL_QUERY"
-    );
-
-    expect(queryMock).toHaveBeenCalledOnce();
-
-    const [sql, params] = queryMock.mock.calls[0];
-
-    expect(sql).toContain("customer_id = $2");
-    expect(sql).toContain("machine_model = $3");
-    expect(params[1]).toBe("customer-123");
-    expect(params[2]).toBe("MDX-120");
-
-    expect(results[0].documentName).toBe("MDX-120 Manual");
-    expect(results[0].similarity).toBe(0.92);
+  it("extracts exact error, model and part identifiers without duplicates", () => {
+    expect(extractExactIdentifiers("DRY-E12 on DRY-220; part MS-440; DRY-E12"))
+      .toEqual(["DRY-E12", "DRY-220", "MS-440"]);
   });
 
-  it("performs keyword retrieval with tenant filtering", async () => {
-    const results = await searchTechnicalDocsByKeyword(
-      "pressure sensor",
-      "customer-123",
-      "MDX-120"
-    );
-
-    const [sql, params] = queryMock.mock.calls[0];
-
-    expect(sql).toContain("search_vector");
-    expect(sql).toContain("customer_id = $2");
-    expect(params[1]).toBe("customer-123");
-    expect(results).toHaveLength(1);
-  });
-
-  it("performs hybrid retrieval using one generated embedding", async () => {
+  it("runs one hybrid query in the technical lane and maps explainability fields", async () => {
     const results = await searchTechnicalDocsHybrid(
-      "pressure sensor",
-      "customer-123",
-      "MDX-120"
+      "What does DRY-E12 mean on DRY-220?",
+      customerId,
+      "DRY-220",
+      5,
     );
 
     expect(embeddingMock).toHaveBeenCalledOnce();
-
+    expect(queryMock).toHaveBeenCalledOnce();
     const [sql, params] = queryMock.mock.calls[0];
 
-    expect(sql).toContain("vector_results");
-    expect(sql).toContain("keyword_results");
-    expect(sql).toContain("final_scores");
-    expect(sql).toContain("customer_id = $3");
-    expect(params[2]).toBe("customer-123");
+    expect(sql).toContain("metadata->>'sourceClass'");
+    expect(sql).toContain("upper(dc.machine_model) = upper($4::text)");
+    expect(sql).toContain("phraseto_tsquery('simple', $4::text)");
+    expect(sql).not.toContain("dc.machine_model IS NULL OR");
+    expect(sql).toContain("exact_ranked");
+    expect(sql).toContain("vector_ranked");
+    expect(sql).toContain("keyword_ranked");
+    expect(sql).toContain("retrieval_score");
+    expect(sql).toContain("parent_section_context");
+    expect(params[2]).toBe(customerId);
+    expect(params[3]).toBe("DRY-220");
+    expect(params[4]).toBe("technical");
+    expect(params[7]).toEqual(["DRY-E12", "DRY-220"]);
 
-    expect(results[0].sectionTitle).toBe("Troubleshooting");
+    expect(results[0]).toMatchObject({
+      documentName: "dry-220_synthetic_manual.md",
+      retrievalScore: 0.092,
+      sourceId: "DOC-DRY220-001",
+      sourceClass: "technical",
+      machineModel: "DRY-220",
+      evidenceIds: ["EV-TECH-DRY-002"],
+      componentRanks: { exactIdentifier: 1, vector: 2, keyword: 1 },
+    });
+    expect(results[0].parentSectionContext).toContain("General diagnostic context");
   });
 
-  it("returns an empty result when retrieval finds no documents", async () => {
-    queryMock.mockResolvedValueOnce({ rows: [] });
+  it("uses a distinct strict-customer historical lane", async () => {
+    await searchHistoricalDocsHybrid("What did the engineer observe?", customerId, "DRY-220", 5);
+    const [sql, params] = queryMock.mock.calls[0];
 
-    const results = await searchTechnicalDocs(
-      "unknown issue",
-      "customer-123"
+    expect(sql).toContain("dc.customer_id = $3::uuid");
+    expect(sql).toContain("$5::text = 'historical'");
+    expect(params[2]).toBe(customerId);
+    expect(params[4]).toBe("historical");
+  });
+
+  it("rejects embeddings that do not match the persisted 768-dimensional index", async () => {
+    embeddingMock.mockResolvedValueOnce([0.1, 0.2, 0.3]);
+    await expect(searchTechnicalDocsHybrid("pressure", customerId)).rejects.toThrow(
+      "Query embedding must contain 768 finite dimensions",
     );
+    expect(queryMock).not.toHaveBeenCalled();
+  });
 
+  it("returns an empty array when neither lane returns candidates", async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+    const results = await searchTechnicalDocsHybrid("unknown issue", customerId);
     expect(results).toEqual([]);
   });
 });

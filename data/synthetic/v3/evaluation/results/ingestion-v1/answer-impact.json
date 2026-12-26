@@ -1,0 +1,7 @@
+{
+  "status": "not_run",
+  "reason": "Candidate observations are not published to the agent or operational database.",
+  "live_agent_prompt_modified": false,
+  "live_agent_behavior_modified": false,
+  "next_required_step": "After approval and controlled indexing, rerun the unchanged answer-quality gold set and compare with baseline-v3."
+}

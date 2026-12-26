@@ -1,0 +1,19 @@
+{
+  "run_name": "historical-extraction-phase6-v1",
+  "started_at": "2026-12-25T08:09:18.389Z",
+  "finished_at": "2026-12-25T08:10:58.602Z",
+  "duration_ms": 100212,
+  "dataset": "matsui-synthetic-environment-v3",
+  "dataset_version": "3.0.0",
+  "model": "gemini-3.5-flash",
+  "vertex_project": "gen-lang-client-0996632481",
+  "vertex_location": "asia-south1",
+  "source_representation": "raw",
+  "source_count": 11,
+  "unique_source_ids": 11,
+  "gold_case_count": 7,
+  "database_writes": false,
+  "retrieval_index_modified": false,
+  "candidate_approval_policy": "pending_human_review",
+  "node_version": "v26.15.1"
+}

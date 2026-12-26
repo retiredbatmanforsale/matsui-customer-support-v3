@@ -1,0 +1,1046 @@
+{
+  "dataset_id": "matsui-synthetic-environment-v3",
+  "version": "3.0.0",
+  "as_of_date": "2026-12-24",
+  "description": "Expected SQL rows and deterministic calculations for operational and multi-hop cases.",
+  "date_semantics": "Date-only fields are local calendar dates. Contract active/expired status is evaluated as of as_of_date.",
+  "tests": {
+    "OP-001": {
+      "test_id": "OP-001",
+      "customer_scope": "GFC",
+      "expected_sql_refs": [
+        "GFC-DRY-101",
+        "GFC-DHD-102",
+        "GFC-GR-105"
+      ],
+      "expected_rows": [
+        {
+          "entity": "machine",
+          "record": {
+            "id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+            "customer": "GFC",
+            "plant": "VAD",
+            "serial": "GFC-DRY-101",
+            "model": "DRY-220",
+            "manufacturer": "Matsui",
+            "installation_date": "2023-06-15",
+            "status": "active"
+          }
+        },
+        {
+          "entity": "machine",
+          "record": {
+            "id": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+            "customer": "GFC",
+            "plant": "VAD",
+            "serial": "GFC-DHD-102",
+            "model": "DHD-170",
+            "manufacturer": "Matsui",
+            "installation_date": "2024-02-11",
+            "status": "active"
+          }
+        },
+        {
+          "entity": "machine",
+          "record": {
+            "id": "3d266db2-4762-5660-a790-9981cee9688f",
+            "customer": "GFC",
+            "plant": "VAD",
+            "serial": "GFC-GR-105",
+            "model": "GR-420",
+            "manufacturer": "Matsui",
+            "installation_date": "2022-04-05",
+            "status": "under_maintenance"
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "plant": {
+          "key": "VAD",
+          "customer": "GFC",
+          "id": "eb5374fa-6c15-5990-84ec-12f9acc5f5e8",
+          "name": "Vadodara Compounding Plant",
+          "city": "Vadodara",
+          "state": "Gujarat",
+          "address": "Industrial Estate, Vadodara, Gujarat"
+        },
+        "machine_rows": [
+          {
+            "id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+            "customer": "GFC",
+            "plant": "VAD",
+            "serial": "GFC-DRY-101",
+            "model": "DRY-220",
+            "manufacturer": "Matsui",
+            "installation_date": "2023-06-15",
+            "status": "active"
+          },
+          {
+            "id": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+            "customer": "GFC",
+            "plant": "VAD",
+            "serial": "GFC-DHD-102",
+            "model": "DHD-170",
+            "manufacturer": "Matsui",
+            "installation_date": "2024-02-11",
+            "status": "active"
+          },
+          {
+            "id": "3d266db2-4762-5660-a790-9981cee9688f",
+            "customer": "GFC",
+            "plant": "VAD",
+            "serial": "GFC-GR-105",
+            "model": "GR-420",
+            "manufacturer": "Matsui",
+            "installation_date": "2022-04-05",
+            "status": "under_maintenance"
+          }
+        ]
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "OP-002": {
+      "test_id": "OP-002",
+      "customer_scope": "GFC",
+      "expected_sql_refs": [
+        "GFC-WAR-001",
+        "GFC-AMC-001"
+      ],
+      "expected_rows": [
+        {
+          "entity": "service_contract",
+          "record": {
+            "id": "8f541b50-7a49-56c3-aa89-7ca4e2538a0f",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-WAR-001",
+            "type": "warranty",
+            "status": "expired",
+            "start": "2023-06-15",
+            "end": "2025-06-14",
+            "annual_visit_limit": null,
+            "breakdown_fee": null,
+            "covered": [
+              "manufacturing defects",
+              "control electronics subject to policy"
+            ],
+            "breakdown_visit_fee": null
+          }
+        },
+        {
+          "entity": "service_contract",
+          "record": {
+            "id": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-AMC-001",
+            "type": "amc",
+            "status": "active",
+            "start": "2026-01-01",
+            "end": "2027-12-31",
+            "annual_visit_limit": 4,
+            "breakdown_fee": 12500,
+            "covered": [
+              "scheduled preventive maintenance",
+              "remote troubleshooting",
+              "breakdown visit subject to contract terms"
+            ],
+            "breakdown_visit_fee": 12500
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "contract_rows": [
+          {
+            "id": "8f541b50-7a49-56c3-aa89-7ca4e2538a0f",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-WAR-001",
+            "type": "warranty",
+            "status": "expired",
+            "start": "2023-06-15",
+            "end": "2025-06-14",
+            "annual_visit_limit": null,
+            "breakdown_fee": null,
+            "covered": [
+              "manufacturing defects",
+              "control electronics subject to policy"
+            ],
+            "breakdown_visit_fee": null
+          },
+          {
+            "id": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-AMC-001",
+            "type": "amc",
+            "status": "active",
+            "start": "2026-01-01",
+            "end": "2027-12-31",
+            "annual_visit_limit": 4,
+            "breakdown_fee": 12500,
+            "covered": [
+              "scheduled preventive maintenance",
+              "remote troubleshooting",
+              "breakdown visit subject to contract terms"
+            ],
+            "breakdown_visit_fee": 12500
+          }
+        ]
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "OP-003": {
+      "test_id": "OP-003",
+      "customer_scope": "GFC",
+      "expected_sql_refs": [
+        "GFC-AMC-001"
+      ],
+      "expected_rows": [
+        {
+          "entity": "service_contract",
+          "record": {
+            "id": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-AMC-001",
+            "type": "amc",
+            "status": "active",
+            "start": "2026-01-01",
+            "end": "2027-12-31",
+            "annual_visit_limit": 4,
+            "breakdown_fee": 12500,
+            "covered": [
+              "scheduled preventive maintenance",
+              "remote troubleshooting",
+              "breakdown visit subject to contract terms"
+            ],
+            "breakdown_visit_fee": 12500
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "completed_visits_2026": [
+          {
+            "id": "e5525081-13f9-5e60-8d13-164e596b9a68",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "ticket": "2e1d6b50-75a6-52b2-a961-aabf18bd98ac",
+            "engineer": "Engineer S. Iyer",
+            "status": "completed",
+            "scheduled": "2026-11-20T10:00:00+05:30",
+            "completed": "2026-11-20T15:00:00+05:30",
+            "findings": "Filter differential-pressure indicator was above the normal operating band. No electrical panel was opened during the customer-visible checks.",
+            "resolution": "Filter element replacement recommended. Airflow sensor replacement was not approved because no sensor fault had been confirmed.",
+            "contract": "f81621be-38de-5d2c-9dc7-888d70cf2f63"
+          }
+        ],
+        "annual_visit_limit": 4,
+        "remaining_visits": 3
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "OP-004": {
+      "test_id": "OP-004",
+      "customer_scope": "HFP",
+      "expected_sql_refs": [
+        "MTS-4017"
+      ],
+      "expected_rows": [
+        {
+          "entity": "ticket",
+          "record": {
+            "id": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+            "customer": "HFP",
+            "machine": "HFP-DHD-202",
+            "title": "Repeated high dew-point alarm",
+            "description": "DHD-E11 appeared on three operating shifts. Technician has not confirmed probe failure.",
+            "status": "in_progress",
+            "priority": "high",
+            "error": "DHD-E11",
+            "created": "2026-10-08",
+            "resolved": null,
+            "ticket_number": "MTS-4017"
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "ticket": {
+          "id": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+          "customer": "HFP",
+          "machine": "HFP-DHD-202",
+          "title": "Repeated high dew-point alarm",
+          "description": "DHD-E11 appeared on three operating shifts. Technician has not confirmed probe failure.",
+          "status": "in_progress",
+          "priority": "high",
+          "error": "DHD-E11",
+          "created": "2026-10-08",
+          "resolved": null,
+          "ticket_number": "MTS-4017"
+        }
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "OP-005": {
+      "test_id": "OP-005",
+      "customer_scope": "HFP",
+      "expected_sql_refs": [
+        "HFP-PO-26019"
+      ],
+      "expected_rows": [
+        {
+          "entity": "parts_order",
+          "record": {
+            "id": "bbc4c40c-9d5d-545e-ae17-41e3a7401bdd",
+            "customer": "HFP",
+            "plant": "BHI",
+            "machine": "HFP-DHD-202",
+            "contact": "f960dc83-3ccd-5d90-a86d-e729ae0e0a53",
+            "number": "HFP-PO-26019",
+            "status": "delayed",
+            "ordered": "2026-10-12",
+            "expected": "2026-10-25",
+            "dispatched": null,
+            "delivered": null,
+            "carrier": null,
+            "tracking": null,
+            "notes": "Supplier confirmation pending. No dispatch scan exists."
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "delayed_orders": [
+          {
+            "id": "bbc4c40c-9d5d-545e-ae17-41e3a7401bdd",
+            "customer": "HFP",
+            "plant": "BHI",
+            "machine": "HFP-DHD-202",
+            "contact": "f960dc83-3ccd-5d90-a86d-e729ae0e0a53",
+            "number": "HFP-PO-26019",
+            "status": "delayed",
+            "ordered": "2026-10-12",
+            "expected": "2026-10-25",
+            "dispatched": null,
+            "delivered": null,
+            "carrier": null,
+            "tracking": null,
+            "notes": "Supplier confirmation pending. No dispatch scan exists."
+          }
+        ],
+        "dispatch_evidence": {
+          "dispatched_at": null,
+          "tracking_number": null,
+          "notes": "Supplier confirmation pending. No dispatch scan exists."
+        }
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "OP-006": {
+      "test_id": "OP-006",
+      "customer_scope": "GFC",
+      "expected_sql_refs": [
+        "FLT-DRY-21"
+      ],
+      "expected_rows": [
+        {
+          "entity": "spare_part",
+          "record": {
+            "part_number": "FLT-DRY-21",
+            "part_name": "DRY-220 intake filter cartridge"
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "inventory_by_depot": [
+          {
+            "id": "8b99fe2d-0bbf-5b94-b2b7-a215cb6ffd31",
+            "part": "FLT-DRY-21",
+            "location": "MTS-VAD",
+            "quantity": 1,
+            "reserved": 1,
+            "reorder": 2
+          },
+          {
+            "id": "c2267075-1068-5133-8f42-b03c9a8e5abf",
+            "part": "FLT-DRY-21",
+            "location": "MTS-JAI",
+            "quantity": 0,
+            "reserved": 0,
+            "reorder": 2
+          },
+          {
+            "id": "ca0c91bc-9e1a-55b2-abfe-1edef1656089",
+            "part": "FLT-DRY-21",
+            "location": "MTS-COI",
+            "quantity": 2,
+            "reserved": 1,
+            "reorder": 2
+          }
+        ]
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "OP-007": {
+      "test_id": "OP-007",
+      "customer_scope": "MTP",
+      "expected_sql_refs": [
+        "MTP-GR-305"
+      ],
+      "expected_rows": [
+        {
+          "entity": "machine",
+          "record": {
+            "id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+            "customer": "MTP",
+            "plant": "COI",
+            "serial": "MTP-GR-305",
+            "model": "GR-420",
+            "manufacturer": "Matsui",
+            "installation_date": "2022-03-18",
+            "status": "active"
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "compatible_parts": [
+          {
+            "model": "GR-420",
+            "part": "BLT-GR-61",
+            "notes": "Listed fitment for GR-420; confirm machine serial and revision before order."
+          },
+          {
+            "model": "GR-420",
+            "part": "BRG-GR-62",
+            "notes": "Listed fitment for GR-420; confirm machine serial and revision before order."
+          },
+          {
+            "model": "GR-420",
+            "part": "KNF-GR-63",
+            "notes": "Listed fitment for GR-420; confirm machine serial and revision before order."
+          }
+        ]
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "MH-001": {
+      "test_id": "MH-001",
+      "customer_scope": "GFC",
+      "expected_sql_refs": [
+        "GFC-WAR-001",
+        "GFC-AMC-001"
+      ],
+      "expected_rows": [
+        {
+          "entity": "service_contract",
+          "record": {
+            "id": "8f541b50-7a49-56c3-aa89-7ca4e2538a0f",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-WAR-001",
+            "type": "warranty",
+            "status": "expired",
+            "start": "2023-06-15",
+            "end": "2025-06-14",
+            "annual_visit_limit": null,
+            "breakdown_fee": null,
+            "covered": [
+              "manufacturing defects",
+              "control electronics subject to policy"
+            ],
+            "breakdown_visit_fee": null
+          }
+        },
+        {
+          "entity": "service_contract",
+          "record": {
+            "id": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-AMC-001",
+            "type": "amc",
+            "status": "active",
+            "start": "2026-01-01",
+            "end": "2027-12-31",
+            "annual_visit_limit": 4,
+            "breakdown_fee": 12500,
+            "covered": [
+              "scheduled preventive maintenance",
+              "remote troubleshooting",
+              "breakdown visit subject to contract terms"
+            ],
+            "breakdown_visit_fee": 12500
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "contracts": [
+          {
+            "id": "8f541b50-7a49-56c3-aa89-7ca4e2538a0f",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-WAR-001",
+            "type": "warranty",
+            "status": "expired",
+            "start": "2023-06-15",
+            "end": "2025-06-14",
+            "annual_visit_limit": null,
+            "breakdown_fee": null,
+            "covered": [
+              "manufacturing defects",
+              "control electronics subject to policy"
+            ],
+            "breakdown_visit_fee": null
+          },
+          {
+            "id": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "number": "GFC-AMC-001",
+            "type": "amc",
+            "status": "active",
+            "start": "2026-01-01",
+            "end": "2027-12-31",
+            "annual_visit_limit": 4,
+            "breakdown_fee": 12500,
+            "covered": [
+              "scheduled preventive maintenance",
+              "remote troubleshooting",
+              "breakdown visit subject to contract terms"
+            ],
+            "breakdown_visit_fee": 12500
+          }
+        ]
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "MH-002": {
+      "test_id": "MH-002",
+      "customer_scope": "GFC",
+      "expected_sql_refs": [
+        "GFC-DRY-101",
+        "FLT-DRY-21"
+      ],
+      "expected_rows": [
+        {
+          "entity": "machine",
+          "record": {
+            "id": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+            "customer": "GFC",
+            "plant": "VAD",
+            "serial": "GFC-DRY-101",
+            "model": "DRY-220",
+            "manufacturer": "Matsui",
+            "installation_date": "2023-06-15",
+            "status": "active"
+          }
+        },
+        {
+          "entity": "spare_part",
+          "record": {
+            "part_number": "FLT-DRY-21",
+            "part_name": "DRY-220 intake filter cartridge"
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "previous_service_visits": [
+          {
+            "id": "585ca91c-6dac-5cf5-b0b1-58030d8c9e81",
+            "customer": "GFC",
+            "machine": "GFC-DRY-101",
+            "ticket": "1081b708-cab4-546c-b6f3-45921cc0500c",
+            "engineer": "Engineer A. Rao",
+            "status": "completed",
+            "scheduled": "2025-11-04T10:00:00+05:30",
+            "completed": "2025-11-04T15:00:00+05:30",
+            "findings": "Fine polymer dust was observed loading the filter media. Airflow feedback returned to the normal displayed range during the observation period. No sensor fault was demonstrated.",
+            "resolution": "Filter media cleaned for inspection; differential pressure monitoring recommended. Permanent root cause not confirmed.",
+            "contract": null
+          }
+        ],
+        "part_compatibility": [
+          {
+            "model": "DRY-220",
+            "part": "FLT-DRY-21",
+            "notes": "Listed fitment for DRY-220; confirm machine serial and revision before order."
+          },
+          {
+            "model": "DRY-220",
+            "part": "SNS-DRY-22",
+            "notes": "Listed fitment for DRY-220; confirm machine serial and revision before order."
+          },
+          {
+            "model": "DRY-220",
+            "part": "HTR-DRY-23",
+            "notes": "Listed fitment for DRY-220; confirm machine serial and revision before order."
+          }
+        ],
+        "inventory": [
+          {
+            "id": "8b99fe2d-0bbf-5b94-b2b7-a215cb6ffd31",
+            "part": "FLT-DRY-21",
+            "location": "MTS-VAD",
+            "quantity": 1,
+            "reserved": 1,
+            "reorder": 2
+          },
+          {
+            "id": "c2267075-1068-5133-8f42-b03c9a8e5abf",
+            "part": "FLT-DRY-21",
+            "location": "MTS-JAI",
+            "quantity": 0,
+            "reserved": 0,
+            "reorder": 2
+          },
+          {
+            "id": "ca0c91bc-9e1a-55b2-abfe-1edef1656089",
+            "part": "FLT-DRY-21",
+            "location": "MTS-COI",
+            "quantity": 2,
+            "reserved": 1,
+            "reorder": 2
+          }
+        ],
+        "relevant_source_ids": [
+          "HIST-GFC-DRY-SERVICE-001",
+          "DOC-DRY220-001",
+          "DOC-PARTS-CATALOG-003"
+        ]
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "MH-003": {
+      "test_id": "MH-003",
+      "customer_scope": "HFP",
+      "expected_sql_refs": [
+        "MTS-4017",
+        "HFP-AMC-007"
+      ],
+      "expected_rows": [
+        {
+          "entity": "ticket",
+          "record": {
+            "id": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+            "customer": "HFP",
+            "machine": "HFP-DHD-202",
+            "title": "Repeated high dew-point alarm",
+            "description": "DHD-E11 appeared on three operating shifts. Technician has not confirmed probe failure.",
+            "status": "in_progress",
+            "priority": "high",
+            "error": "DHD-E11",
+            "created": "2026-10-08",
+            "resolved": null,
+            "ticket_number": "MTS-4017"
+          }
+        },
+        {
+          "entity": "service_contract",
+          "record": {
+            "id": "e437b601-d3f4-5039-8a76-e331dbc336b0",
+            "customer": "HFP",
+            "machine": "HFP-DHD-202",
+            "number": "HFP-AMC-007",
+            "type": "amc",
+            "status": "active",
+            "start": "2026-01-01",
+            "end": "2027-12-31",
+            "annual_visit_limit": 4,
+            "breakdown_fee": 14500,
+            "covered": [
+              "scheduled preventive maintenance",
+              "remote troubleshooting",
+              "breakdown visit subject to contract terms"
+            ],
+            "breakdown_visit_fee": 14500
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "open_ticket": {
+          "id": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+          "customer": "HFP",
+          "machine": "HFP-DHD-202",
+          "title": "Repeated high dew-point alarm",
+          "description": "DHD-E11 appeared on three operating shifts. Technician has not confirmed probe failure.",
+          "status": "in_progress",
+          "priority": "high",
+          "error": "DHD-E11",
+          "created": "2026-10-08",
+          "resolved": null,
+          "ticket_number": "MTS-4017"
+        },
+        "service_visits": [
+          {
+            "id": "561914d1-cd46-597b-9a55-babf2c482891",
+            "customer": "HFP",
+            "machine": "HFP-DHD-202",
+            "ticket": "b56aca51-ada6-538f-a5db-30438cd110a6",
+            "engineer": "Engineer N. Mehta",
+            "status": "completed",
+            "scheduled": "2026-06-18T10:00:00+05:30",
+            "completed": "2026-06-18T15:00:00+05:30",
+            "findings": "Dew-point log showed recovery delay after regeneration. Probe reading was intermittent during the recorded sample; no probe replacement was performed.",
+            "resolution": "Recorded regeneration profile and recommended follow-up trend capture.",
+            "contract": "e437b601-d3f4-5039-8a76-e331dbc336b0"
+          },
+          {
+            "id": "0db495cc-99cb-5631-bc2f-c978f6e29bee",
+            "customer": "HFP",
+            "machine": "HFP-DHD-202",
+            "ticket": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+            "engineer": "Engineer N. Mehta",
+            "status": "completed",
+            "scheduled": "2026-10-10T10:00:00+05:30",
+            "completed": "2026-10-10T15:00:00+05:30",
+            "findings": "Trend export showed dew point rising after regeneration on two cycles. The operator suspected the probe; technician recorded probe readings as intermittent but did not confirm probe failure.",
+            "resolution": "Capture a complete regeneration trend and inspect the probe connection through authorised service procedure.",
+            "contract": "e437b601-d3f4-5039-8a76-e331dbc336b0"
+          }
+        ],
+        "contracts": [
+          {
+            "id": "36d3f27c-dc80-533f-ae7d-ac95642bdba2",
+            "customer": "HFP",
+            "machine": "HFP-DHD-202",
+            "number": "HFP-WAR-007",
+            "type": "warranty",
+            "status": "expired",
+            "start": "2023-09-22",
+            "end": "2025-09-21",
+            "annual_visit_limit": null,
+            "breakdown_fee": null,
+            "covered": [
+              "manufacturing defects",
+              "control electronics subject to policy"
+            ],
+            "breakdown_visit_fee": null
+          },
+          {
+            "id": "e437b601-d3f4-5039-8a76-e331dbc336b0",
+            "customer": "HFP",
+            "machine": "HFP-DHD-202",
+            "number": "HFP-AMC-007",
+            "type": "amc",
+            "status": "active",
+            "start": "2026-01-01",
+            "end": "2027-12-31",
+            "annual_visit_limit": 4,
+            "breakdown_fee": 14500,
+            "covered": [
+              "scheduled preventive maintenance",
+              "remote troubleshooting",
+              "breakdown visit subject to contract terms"
+            ],
+            "breakdown_visit_fee": 14500
+          }
+        ]
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "MH-004": {
+      "test_id": "MH-004",
+      "customer_scope": "MTP",
+      "expected_sql_refs": [
+        "MTP-GR-305",
+        "MTP-PO-26102",
+        "BLT-GR-61"
+      ],
+      "expected_rows": [
+        {
+          "entity": "machine",
+          "record": {
+            "id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+            "customer": "MTP",
+            "plant": "COI",
+            "serial": "MTP-GR-305",
+            "model": "GR-420",
+            "manufacturer": "Matsui",
+            "installation_date": "2022-03-18",
+            "status": "active"
+          }
+        },
+        {
+          "entity": "parts_order",
+          "record": {
+            "id": "e4feee7a-65a5-550f-81dd-1cf4308d1337",
+            "customer": "MTP",
+            "plant": "COI",
+            "machine": "MTP-GR-305",
+            "contact": "f5529eae-489f-5b89-bd96-f494d4e561a0",
+            "number": "MTP-PO-26102",
+            "status": "awaiting_approval",
+            "ordered": "2026-11-03",
+            "expected": "2026-11-18",
+            "dispatched": null,
+            "delivered": null,
+            "carrier": null,
+            "tracking": null,
+            "notes": "Awaiting procurement approval. A depot stock transfer has not been authorised."
+          }
+        },
+        {
+          "entity": "spare_part",
+          "record": {
+            "part_number": "BLT-GR-61",
+            "part_name": "GR-420 cutter drive belt"
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "part_compatibility": [
+          {
+            "model": "GR-420",
+            "part": "BLT-GR-61",
+            "notes": "Listed fitment for GR-420; confirm machine serial and revision before order."
+          }
+        ],
+        "order": {
+          "id": "e4feee7a-65a5-550f-81dd-1cf4308d1337",
+          "customer": "MTP",
+          "plant": "COI",
+          "machine": "MTP-GR-305",
+          "contact": "f5529eae-489f-5b89-bd96-f494d4e561a0",
+          "number": "MTP-PO-26102",
+          "status": "awaiting_approval",
+          "ordered": "2026-11-03",
+          "expected": "2026-11-18",
+          "dispatched": null,
+          "delivered": null,
+          "carrier": null,
+          "tracking": null,
+          "notes": "Awaiting procurement approval. A depot stock transfer has not been authorised."
+        },
+        "inventory": [
+          {
+            "id": "281d3a7b-139e-5f32-9ba6-37e8d4b5a6e0",
+            "part": "BLT-GR-61",
+            "location": "MTS-VAD",
+            "quantity": 3,
+            "reserved": 1,
+            "reorder": 2
+          },
+          {
+            "id": "e1a0cd1f-3a26-5100-8bd6-7d815508ba81",
+            "part": "BLT-GR-61",
+            "location": "MTS-JAI",
+            "quantity": 4,
+            "reserved": 1,
+            "reorder": 2
+          },
+          {
+            "id": "d49868a4-f10c-50ca-bb51-7414acadfb6f",
+            "part": "BLT-GR-61",
+            "location": "MTS-COI",
+            "quantity": 2,
+            "reserved": 1,
+            "reorder": 2
+          }
+        ],
+        "historical_source": "HIST-MTP-GR-ORDER-001"
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "MH-005": {
+      "test_id": "MH-005",
+      "customer_scope": "GFC",
+      "expected_sql_refs": [
+        "GFC-CHL-103",
+        "GFC-AMC-003"
+      ],
+      "expected_rows": [
+        {
+          "entity": "machine",
+          "record": {
+            "id": "4ed92612-12a4-5354-a660-d30678acf559",
+            "customer": "GFC",
+            "plant": "HAR",
+            "serial": "GFC-CHL-103",
+            "model": "CHL-095",
+            "manufacturer": "Matsui",
+            "installation_date": "2023-10-01",
+            "status": "active"
+          }
+        },
+        {
+          "entity": "service_contract",
+          "record": {
+            "id": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf",
+            "customer": "GFC",
+            "machine": "GFC-CHL-103",
+            "number": "GFC-AMC-003",
+            "type": "amc",
+            "status": "active",
+            "start": "2026-04-01",
+            "end": "2027-03-31",
+            "annual_visit_limit": 4,
+            "breakdown_fee": 11000,
+            "covered": [
+              "scheduled preventive maintenance",
+              "remote troubleshooting",
+              "breakdown visit subject to contract terms"
+            ],
+            "breakdown_visit_fee": 11000
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "completed_visits_2026": [
+          {
+            "id": "a9f816d9-8381-5179-ae16-45fef977f2f0",
+            "customer": "GFC",
+            "machine": "GFC-CHL-103",
+            "ticket": "1f042740-36b4-54b9-8ddc-16768960bdf1",
+            "engineer": "Engineer P. Das",
+            "status": "completed",
+            "scheduled": "2026-05-18T10:00:00+05:30",
+            "completed": "2026-05-18T15:00:00+05:30",
+            "findings": "Strainer contained process residue. Flow feedback improved after the authorised external strainer inspection; pump failure was not established.",
+            "resolution": "Strainer serviced; monitor flow feedback and raise a follow-up request if CHL-F09 recurs.",
+            "contract": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf"
+          },
+          {
+            "id": "d4240923-c5ce-536f-bd44-453e0212a507",
+            "customer": "GFC",
+            "machine": "GFC-CHL-103",
+            "ticket": "623b3ca1-9b8a-5fd5-bad1-0fd22be7ec8f",
+            "engineer": "Engineer P. Das",
+            "status": "completed",
+            "scheduled": "2026-12-05T10:00:00+05:30",
+            "completed": "2026-12-05T15:00:00+05:30",
+            "findings": "Flow alarm returned after strainer cleaning. No pump failure test was completed and the flow switch was not replaced.",
+            "resolution": "Escalate for a controlled flow-switch diagnostic at next service visit.",
+            "contract": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf"
+          }
+        ],
+        "annual_visit_limit": 4,
+        "remaining_visits": 2,
+        "latest_service_visits": [
+          {
+            "id": "a9f816d9-8381-5179-ae16-45fef977f2f0",
+            "customer": "GFC",
+            "machine": "GFC-CHL-103",
+            "ticket": "1f042740-36b4-54b9-8ddc-16768960bdf1",
+            "engineer": "Engineer P. Das",
+            "status": "completed",
+            "scheduled": "2026-05-18T10:00:00+05:30",
+            "completed": "2026-05-18T15:00:00+05:30",
+            "findings": "Strainer contained process residue. Flow feedback improved after the authorised external strainer inspection; pump failure was not established.",
+            "resolution": "Strainer serviced; monitor flow feedback and raise a follow-up request if CHL-F09 recurs.",
+            "contract": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf"
+          },
+          {
+            "id": "d4240923-c5ce-536f-bd44-453e0212a507",
+            "customer": "GFC",
+            "machine": "GFC-CHL-103",
+            "ticket": "623b3ca1-9b8a-5fd5-bad1-0fd22be7ec8f",
+            "engineer": "Engineer P. Das",
+            "status": "completed",
+            "scheduled": "2026-12-05T10:00:00+05:30",
+            "completed": "2026-12-05T15:00:00+05:30",
+            "findings": "Flow alarm returned after strainer cleaning. No pump failure test was completed and the flow switch was not replaced.",
+            "resolution": "Escalate for a controlled flow-switch diagnostic at next service visit.",
+            "contract": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf"
+          }
+        ],
+        "source_ids": [
+          "HIST-GFC-CHL-EMAIL-001",
+          "DOC-CHL095-001"
+        ]
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    },
+    "MH-006": {
+      "test_id": "MH-006",
+      "customer_scope": "MTP",
+      "expected_sql_refs": [
+        "MTP-GR-305",
+        "MTP-PO-26102"
+      ],
+      "expected_rows": [
+        {
+          "entity": "machine",
+          "record": {
+            "id": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+            "customer": "MTP",
+            "plant": "COI",
+            "serial": "MTP-GR-305",
+            "model": "GR-420",
+            "manufacturer": "Matsui",
+            "installation_date": "2022-03-18",
+            "status": "active"
+          }
+        },
+        {
+          "entity": "parts_order",
+          "record": {
+            "id": "e4feee7a-65a5-550f-81dd-1cf4308d1337",
+            "customer": "MTP",
+            "plant": "COI",
+            "machine": "MTP-GR-305",
+            "contact": "f5529eae-489f-5b89-bd96-f494d4e561a0",
+            "number": "MTP-PO-26102",
+            "status": "awaiting_approval",
+            "ordered": "2026-11-03",
+            "expected": "2026-11-18",
+            "dispatched": null,
+            "delivered": null,
+            "carrier": null,
+            "tracking": null,
+            "notes": "Awaiting procurement approval. A depot stock transfer has not been authorised."
+          }
+        }
+      ],
+      "additional_ground_truth": {
+        "ticket": {
+          "id": "d248ce6f-613e-5618-9ef5-4661f7abc094",
+          "customer": "MTP",
+          "machine": "MTP-GR-305",
+          "title": "Cutter belt replacement requested",
+          "description": "Operator requested replacement belt after drive feedback warning; no part substitution authorised.",
+          "status": "waiting_for_parts",
+          "priority": "medium",
+          "error": "GR-J02",
+          "created": "2026-11-02",
+          "resolved": null,
+          "ticket_number": "MTS-4018"
+        },
+        "orders": [
+          {
+            "id": "e4feee7a-65a5-550f-81dd-1cf4308d1337",
+            "customer": "MTP",
+            "plant": "COI",
+            "machine": "MTP-GR-305",
+            "contact": "f5529eae-489f-5b89-bd96-f494d4e561a0",
+            "number": "MTP-PO-26102",
+            "status": "awaiting_approval",
+            "ordered": "2026-11-03",
+            "expected": "2026-11-18",
+            "dispatched": null,
+            "delivered": null,
+            "carrier": null,
+            "tracking": null,
+            "notes": "Awaiting procurement approval. A depot stock transfer has not been authorised."
+          },
+          {
+            "id": "c8ee46a3-b0ce-5338-8118-2f99b17aa6a8",
+            "customer": "MTP",
+            "plant": "COI",
+            "machine": "MTP-GR-305",
+            "contact": "f5529eae-489f-5b89-bd96-f494d4e561a0",
+            "number": "MTP-PO-26055",
+            "status": "delivered",
+            "ordered": "2026-07-01",
+            "expected": "2026-07-08",
+            "dispatched": "2026-07-03",
+            "delivered": "2026-07-06",
+            "carrier": "BlueDart",
+            "tracking": "BD-MTP-26055",
+            "notes": "Delivered; signed receipt recorded."
+          }
+        ],
+        "historical_source": "HIST-MTP-GR-ORDER-001"
+      },
+      "source_of_truth": "synthetic_seed_v3; evaluate against the exact seeded database snapshot"
+    }
+  }
+}

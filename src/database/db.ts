@@ -1,5 +1,6 @@
 import { Pool } from "pg";
 import dotenv from "dotenv";
+import { measureTrace } from "../observability/evaluation-trace.js";
 
 dotenv.config();
 
@@ -20,3 +21,12 @@ export const pool = new Pool({
 pool.on("error", (err) => {
   console.error("Unexpected PostgreSQL pool error:", err);
 });
+
+if (process.env.EVAL_TRACE_ENABLED === "true") {
+  const originalQuery = pool.query.bind(pool) as (...args: any[]) => Promise<any>;
+  (pool as any).query = (...args: any[]) => measureTrace(
+    "postgres_statement_ms",
+    () => originalQuery(...args),
+    { sqlShape: typeof args[0] === "string" ? args[0].trim().split(/\s+/).slice(0, 4).join(" ") : "query_config" }
+  );
+}

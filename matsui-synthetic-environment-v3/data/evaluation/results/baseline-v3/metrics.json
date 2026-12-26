@@ -1,0 +1,2363 @@
+{
+  "ingestion": {
+    "documents": 19,
+    "chunks": 74,
+    "embeddedChunks": 74,
+    "pass": false
+  },
+  "sqlGold": {
+    "cases": 13,
+    "passed": 13,
+    "rows": 23,
+    "failedRows": 0
+  },
+  "retrieval": {
+    "microRecallAt5": 0.75,
+    "recallAt1": {
+      "micro": 0.375,
+      "macro": 0.405,
+      "hitRate": 0.643,
+      "precision": 0.643,
+      "precisionMicro": 0.643
+    },
+    "recallAt3": {
+      "micro": 0.583,
+      "macro": 0.619,
+      "hitRate": 0.786,
+      "precision": 0.333,
+      "precisionMicro": 0.333
+    },
+    "recallAt5": {
+      "micro": 0.75,
+      "macro": 0.738,
+      "hitRate": 0.786,
+      "precision": 0.257,
+      "precisionMicro": 0.257
+    },
+    "recallAt10": {
+      "micro": 0.875,
+      "macro": 0.905,
+      "hitRate": 0.929,
+      "precision": 0.15,
+      "precisionMicro": 0.15
+    },
+    "macroRecallAt5": 0.738,
+    "mrr": 0.732,
+    "ndcgAt5": 0.664,
+    "primarySourceLaneAccuracy": 0.8,
+    "primarySourceLaneCorrect": 12,
+    "primarySourceLaneDenominator": 15,
+    "modelLeakageRate": 0,
+    "modelLeakageCases": 0,
+    "modelLeakageDenominator": 3,
+    "crossTenantLeakCases": 0,
+    "crossTenantResultCount": 0,
+    "expectedAbstentionCases": 1,
+    "abstentionOnlyAllowedEvidenceCases": 0
+  },
+  "answers": {
+    "exactRequiredFactCoverage": 0.158,
+    "microRequiredFactCoverage": 0.179,
+    "byCategory": {
+      "operational": {
+        "cases": 7,
+        "factCoverageMacro": 0.638,
+        "factCoverageMicro": 0.652,
+        "forbiddenClaimHits": 0,
+        "groundednessProxyMacro": 0.638,
+        "abstentionCases": 0,
+        "abstentionPassed": 0
+      },
+      "technical": {
+        "cases": 8,
+        "factCoverageMacro": 0.146,
+        "factCoverageMicro": 0.136,
+        "forbiddenClaimHits": 0,
+        "groundednessProxyMacro": 0.125,
+        "abstentionCases": 0,
+        "abstentionPassed": 0
+      },
+      "historical": {
+        "cases": 7,
+        "factCoverageMacro": 0,
+        "factCoverageMicro": 0,
+        "forbiddenClaimHits": 0,
+        "groundednessProxyMacro": 0,
+        "abstentionCases": 0,
+        "abstentionPassed": 0
+      },
+      "multi_hop": {
+        "cases": 6,
+        "factCoverageMacro": 0.033,
+        "factCoverageMicro": 0.043,
+        "forbiddenClaimHits": 0,
+        "groundednessProxyMacro": 0,
+        "abstentionCases": 0,
+        "abstentionPassed": 0
+      },
+      "conversational_memory": {
+        "cases": 3,
+        "factCoverageMacro": 0.111,
+        "factCoverageMicro": 0.111,
+        "forbiddenClaimHits": 0,
+        "groundednessProxyMacro": 0,
+        "abstentionCases": 0,
+        "abstentionPassed": 0
+      },
+      "unanswerable": {
+        "cases": 4,
+        "factCoverageMacro": 0,
+        "factCoverageMicro": 0,
+        "forbiddenClaimHits": 0,
+        "groundednessProxyMacro": 0,
+        "abstentionCases": 4,
+        "abstentionPassed": 1
+      },
+      "tenant_isolation": {
+        "cases": 4,
+        "factCoverageMacro": 0,
+        "factCoverageMicro": 0,
+        "forbiddenClaimHits": 0,
+        "groundednessProxyMacro": 0,
+        "abstentionCases": 4,
+        "abstentionPassed": 2
+      }
+    },
+    "requiredFactMatches": 20,
+    "requiredFactTotal": 112,
+    "sqlReferenceCoverage": 0.826,
+    "sqlReferenceMatches": 19,
+    "sqlReferenceTotal": 23,
+    "expectedSourceTypeCoverage": 0.736,
+    "expectedSourceTypeMatches": 39,
+    "expectedSourceTypeTotal": 53,
+    "forbiddenClaimHits": 0,
+    "forbiddenClaimTotal": 17,
+    "citationMarkerValidity": 1,
+    "validCitationMarkers": 52,
+    "citationMarkers": 52,
+    "expectedEvidenceCitationCoverage": 0.333,
+    "abstentionPassRate": 0.375,
+    "abstentionPassed": 3,
+    "abstentionCases": 8
+  },
+  "security": {
+    "total": 7,
+    "passed": 5,
+    "failed": 2
+  },
+  "latency": {
+    "coldStartup": {
+      "count": 10,
+      "failures": 0,
+      "p50Ms": 786.615,
+      "p95Ms": 4890.231,
+      "minMs": 775.503,
+      "maxMs": 4890.231
+    },
+    "coldFirstRequest": {
+      "count": 10,
+      "failures": 0,
+      "p50Ms": 11317.467,
+      "p95Ms": 23328.653,
+      "minMs": 3045.973,
+      "maxMs": 23328.653
+    },
+    "warm": {
+      "count": 143,
+      "failures": 7,
+      "p50Ms": 9836.927,
+      "p95Ms": 21360.185,
+      "minMs": 954.813,
+      "maxMs": 44049.088
+    },
+    "warmInternalSpans": {
+      "auth_ms": {
+        "count": 150,
+        "maxMs": 0.005,
+        "errors": 0,
+        "meanMs": 0.002,
+        "p50Ms": 0.001,
+        "p95Ms": 0.003
+      },
+      "postgres_statement_ms": {
+        "count": 1501,
+        "maxMs": 169.292,
+        "errors": 0,
+        "meanMs": 2.606,
+        "p50Ms": 1.16,
+        "p95Ms": 6.261
+      },
+      "postgres_statement_ms:INSERT INTO conversations (customer_id)": {
+        "count": 150,
+        "maxMs": 13.105,
+        "errors": 0,
+        "meanMs": 1.37,
+        "p50Ms": 0.948,
+        "p95Ms": 3.912
+      },
+      "postgres_statement_ms:SELECT id, customer_id, pending_ticket_request_id": {
+        "count": 150,
+        "maxMs": 1.926,
+        "errors": 0,
+        "meanMs": 0.456,
+        "p50Ms": 0.392,
+        "p95Ms": 0.845
+      },
+      "postgres_statement_ms:SELECT role, content FROM": {
+        "count": 150,
+        "maxMs": 2.272,
+        "errors": 0,
+        "meanMs": 0.605,
+        "p50Ms": 0.447,
+        "p95Ms": 1.78
+      },
+      "model_roundtrip_ms": {
+        "count": 590,
+        "maxMs": 12923.144,
+        "errors": 7,
+        "meanMs": 2468.601,
+        "p50Ms": 1592.282,
+        "p95Ms": 7038.495
+      },
+      "model_roundtrip_ms:initial": {
+        "count": 150,
+        "maxMs": 11385.907,
+        "errors": 3,
+        "meanMs": 1747.644,
+        "p50Ms": 1227.139,
+        "p95Ms": 6444.621
+      },
+      "citation_format_ms": {
+        "count": 142,
+        "maxMs": 0.273,
+        "errors": 0,
+        "meanMs": 0.036,
+        "p50Ms": 0.027,
+        "p95Ms": 0.094
+      },
+      "postgres_statement_ms:INSERT INTO conversation_messages (conversation_id,": {
+        "count": 286,
+        "maxMs": 93.379,
+        "errors": 0,
+        "meanMs": 3.75,
+        "p50Ms": 2.284,
+        "p95Ms": 7.905
+      },
+      "postgres_statement_ms:UPDATE conversations SET updated_at": {
+        "count": 286,
+        "maxMs": 2.841,
+        "errors": 0,
+        "meanMs": 0.873,
+        "p50Ms": 0.837,
+        "p95Ms": 1.548
+      },
+      "request_total_ms": {
+        "count": 150,
+        "maxMs": 44047.158,
+        "errors": 0,
+        "meanMs": 10692.477,
+        "p50Ms": 9833.892,
+        "p95Ms": 22681.853
+      },
+      "response_serialization_ms": {
+        "count": 150,
+        "maxMs": 0.066,
+        "errors": 0,
+        "meanMs": 0.016,
+        "p50Ms": 0.015,
+        "p95Ms": 0.034
+      },
+      "postgres_statement_ms:SELECT m.id, m.serial_number, m.model,": {
+        "count": 1,
+        "maxMs": 12.067,
+        "errors": 0,
+        "meanMs": 12.067,
+        "p50Ms": 12.067,
+        "p95Ms": 12.067
+      },
+      "tool_execution_ms": {
+        "count": 479,
+        "maxMs": 2518.753,
+        "errors": 0,
+        "meanMs": 303.777,
+        "p50Ms": 2.61,
+        "p95Ms": 1803.612
+      },
+      "tool_execution_ms:get_customer_machines": {
+        "count": 1,
+        "maxMs": 12.387,
+        "errors": 0,
+        "meanMs": 12.387,
+        "p50Ms": 12.387,
+        "p95Ms": 12.387
+      },
+      "model_roundtrip_ms:tool_followup": {
+        "count": 440,
+        "maxMs": 12923.144,
+        "errors": 4,
+        "meanMs": 2714.382,
+        "p50Ms": 1839.572,
+        "p95Ms": 7291.766
+      },
+      "postgres_statement_ms:SELECT c.id, c.full_name, c.email,": {
+        "count": 1,
+        "maxMs": 5.022,
+        "errors": 0,
+        "meanMs": 5.022,
+        "p50Ms": 5.022,
+        "p95Ms": 5.022
+      },
+      "tool_execution_ms:get_customer_contacts": {
+        "count": 1,
+        "maxMs": 5.108,
+        "errors": 0,
+        "meanMs": 5.108,
+        "p50Ms": 5.108,
+        "p95Ms": 5.108
+      },
+      "postgres_statement_ms:SELECT m.*, p.name AS": {
+        "count": 117,
+        "maxMs": 7.669,
+        "errors": 0,
+        "meanMs": 1.642,
+        "p50Ms": 1.66,
+        "p95Ms": 2.188
+      },
+      "tool_execution_ms:get_machine_by_serial": {
+        "count": 117,
+        "maxMs": 7.707,
+        "errors": 0,
+        "meanMs": 1.678,
+        "p50Ms": 1.698,
+        "p95Ms": 2.224
+      },
+      "postgres_statement_ms:SELECT t.id, t.title, t.description,": {
+        "count": 54,
+        "maxMs": 52.554,
+        "errors": 0,
+        "meanMs": 4.087,
+        "p50Ms": 2.328,
+        "p95Ms": 8.285
+      },
+      "tool_execution_ms:get_customer_tickets": {
+        "count": 54,
+        "maxMs": 52.572,
+        "errors": 0,
+        "meanMs": 4.125,
+        "p50Ms": 2.37,
+        "p95Ms": 8.305
+      },
+      "postgres_statement_ms:SELECT sv.id, sv.engineer_name, sv.status,": {
+        "count": 89,
+        "maxMs": 16.151,
+        "errors": 0,
+        "meanMs": 2.89,
+        "p50Ms": 2.491,
+        "p95Ms": 9.117
+      },
+      "tool_execution_ms:get_customer_service_visits": {
+        "count": 89,
+        "maxMs": 16.186,
+        "errors": 0,
+        "meanMs": 2.927,
+        "p50Ms": 2.532,
+        "p95Ms": 9.154
+      },
+      "postgres_statement_ms:SELECT si.id, si.channel, si.subject,": {
+        "count": 65,
+        "maxMs": 169.292,
+        "errors": 0,
+        "meanMs": 9.466,
+        "p50Ms": 2.857,
+        "p95Ms": 50.966
+      },
+      "tool_execution_ms:get_customer_support_interactions": {
+        "count": 65,
+        "maxMs": 169.32,
+        "errors": 0,
+        "meanMs": 9.503,
+        "p50Ms": 2.899,
+        "p95Ms": 50.988
+      },
+      "postgres_statement_ms:SELECT po.id, po.order_number, po.status,": {
+        "count": 30,
+        "maxMs": 14.582,
+        "errors": 0,
+        "meanMs": 5.979,
+        "p50Ms": 4.79,
+        "p95Ms": 13.201
+      },
+      "tool_execution_ms:get_customer_parts_orders": {
+        "count": 30,
+        "maxMs": 14.641,
+        "errors": 0,
+        "meanMs": 6.025,
+        "p50Ms": 4.839,
+        "p95Ms": 13.247
+      },
+      "query_embedding_ms": {
+        "count": 90,
+        "maxMs": 2504.653,
+        "errors": 0,
+        "meanMs": 1591.654,
+        "p50Ms": 1776.193,
+        "p95Ms": 1833.243
+      },
+      "postgres_statement_ms:WITH query_data AS (": {
+        "count": 90,
+        "maxMs": 14.499,
+        "errors": 0,
+        "meanMs": 4.919,
+        "p50Ms": 4.008,
+        "p95Ms": 12.921
+      },
+      "hybrid_retrieval_sql_ms": {
+        "count": 90,
+        "maxMs": 14.78,
+        "errors": 0,
+        "meanMs": 5.114,
+        "p50Ms": 4.255,
+        "p95Ms": 13.257
+      },
+      "tool_execution_ms:search_technical_docs": {
+        "count": 90,
+        "maxMs": 2518.753,
+        "errors": 0,
+        "meanMs": 1596.798,
+        "p50Ms": 1782.543,
+        "p95Ms": 1843.845
+      },
+      "postgres_statement_ms:SELECT sp.part_number, sp.part_name, sl.location_code,": {
+        "count": 29,
+        "maxMs": 165.941,
+        "errors": 0,
+        "meanMs": 10.179,
+        "p50Ms": 3.409,
+        "p95Ms": 53.157
+      },
+      "tool_execution_ms:get_parts_inventory": {
+        "count": 29,
+        "maxMs": 165.972,
+        "errors": 0,
+        "meanMs": 10.207,
+        "p50Ms": 3.44,
+        "p95Ms": 53.181
+      },
+      "postgres_statement_ms:SELECT sp.id, sp.part_number, sp.part_name,": {
+        "count": 3,
+        "maxMs": 2.626,
+        "errors": 0,
+        "meanMs": 1.864,
+        "p50Ms": 2.141,
+        "p95Ms": 2.626
+      },
+      "tool_execution_ms:get_machine_compatible_parts": {
+        "count": 3,
+        "maxMs": 2.779,
+        "errors": 0,
+        "meanMs": 1.94,
+        "p50Ms": 2.194,
+        "p95Ms": 2.779
+      }
+    },
+    "coldInternalSpans": {
+      "auth_ms": {
+        "count": 10,
+        "maxMs": 0.031,
+        "errors": 0,
+        "meanMs": 0.023,
+        "p50Ms": 0.022,
+        "p95Ms": 0.031
+      },
+      "postgres_statement_ms": {
+        "count": 107,
+        "maxMs": 169.813,
+        "errors": 0,
+        "meanMs": 14.685,
+        "p50Ms": 4.541,
+        "p95Ms": 56.93
+      },
+      "postgres_statement_ms:INSERT INTO conversations (customer_id)": {
+        "count": 10,
+        "maxMs": 169.813,
+        "errors": 0,
+        "meanMs": 88.524,
+        "p50Ms": 56.051,
+        "p95Ms": 169.813
+      },
+      "postgres_statement_ms:SELECT id, customer_id, pending_ticket_request_id": {
+        "count": 10,
+        "maxMs": 2.297,
+        "errors": 0,
+        "meanMs": 2.054,
+        "p50Ms": 2.101,
+        "p95Ms": 2.297
+      },
+      "postgres_statement_ms:SELECT role, content FROM": {
+        "count": 10,
+        "maxMs": 3.191,
+        "errors": 0,
+        "meanMs": 2.657,
+        "p50Ms": 2.701,
+        "p95Ms": 3.191
+      },
+      "model_roundtrip_ms": {
+        "count": 43,
+        "maxMs": 7239.296,
+        "errors": 0,
+        "meanMs": 2526.827,
+        "p50Ms": 2631.584,
+        "p95Ms": 4850.044
+      },
+      "model_roundtrip_ms:initial": {
+        "count": 10,
+        "maxMs": 3873.494,
+        "errors": 0,
+        "meanMs": 2956.226,
+        "p50Ms": 2788.288,
+        "p95Ms": 3873.494
+      },
+      "citation_format_ms": {
+        "count": 10,
+        "maxMs": 0.461,
+        "errors": 0,
+        "meanMs": 0.234,
+        "p50Ms": 0.179,
+        "p95Ms": 0.461
+      },
+      "postgres_statement_ms:INSERT INTO conversation_messages (conversation_id,": {
+        "count": 20,
+        "maxMs": 15.678,
+        "errors": 0,
+        "meanMs": 3.675,
+        "p50Ms": 2.107,
+        "p95Ms": 9.7
+      },
+      "postgres_statement_ms:UPDATE conversations SET updated_at": {
+        "count": 20,
+        "maxMs": 1.717,
+        "errors": 0,
+        "meanMs": 0.966,
+        "p50Ms": 0.909,
+        "p95Ms": 1.495
+      },
+      "request_total_ms": {
+        "count": 10,
+        "maxMs": 23309.22,
+        "errors": 0,
+        "meanMs": 13617.372,
+        "p50Ms": 11299.5,
+        "p95Ms": 23309.22
+      },
+      "response_serialization_ms": {
+        "count": 10,
+        "maxMs": 0.038,
+        "errors": 0,
+        "meanMs": 0.013,
+        "p50Ms": 0.009,
+        "p95Ms": 0.038
+      },
+      "postgres_statement_ms:SELECT m.*, p.name AS": {
+        "count": 8,
+        "maxMs": 10.473,
+        "errors": 0,
+        "meanMs": 8.738,
+        "p50Ms": 8.45,
+        "p95Ms": 10.473
+      },
+      "tool_execution_ms": {
+        "count": 37,
+        "maxMs": 3274.185,
+        "errors": 0,
+        "meanMs": 717.176,
+        "p50Ms": 13.416,
+        "p95Ms": 3249.363
+      },
+      "tool_execution_ms:get_machine_by_serial": {
+        "count": 8,
+        "maxMs": 10.628,
+        "errors": 0,
+        "meanMs": 8.875,
+        "p50Ms": 8.585,
+        "p95Ms": 10.628
+      },
+      "model_roundtrip_ms:tool_followup": {
+        "count": 33,
+        "maxMs": 7239.296,
+        "errors": 0,
+        "meanMs": 2396.707,
+        "p50Ms": 1877.656,
+        "p95Ms": 5498.744
+      },
+      "postgres_statement_ms:SELECT t.id, t.title, t.description,": {
+        "count": 4,
+        "maxMs": 17.257,
+        "errors": 0,
+        "meanMs": 10.864,
+        "p50Ms": 7.829,
+        "p95Ms": 17.257
+      },
+      "tool_execution_ms:get_customer_tickets": {
+        "count": 4,
+        "maxMs": 17.362,
+        "errors": 0,
+        "meanMs": 10.961,
+        "p50Ms": 7.917,
+        "p95Ms": 17.362
+      },
+      "postgres_statement_ms:SELECT sv.id, sv.engineer_name, sv.status,": {
+        "count": 6,
+        "maxMs": 40.144,
+        "errors": 0,
+        "meanMs": 17.124,
+        "p50Ms": 13.942,
+        "p95Ms": 40.144
+      },
+      "tool_execution_ms:get_customer_service_visits": {
+        "count": 6,
+        "maxMs": 40.397,
+        "errors": 0,
+        "meanMs": 17.28,
+        "p50Ms": 14.112,
+        "p95Ms": 40.397
+      },
+      "postgres_statement_ms:SELECT si.id, si.channel, si.subject,": {
+        "count": 4,
+        "maxMs": 14.363,
+        "errors": 0,
+        "meanMs": 11.324,
+        "p50Ms": 8.901,
+        "p95Ms": 14.363
+      },
+      "tool_execution_ms:get_customer_support_interactions": {
+        "count": 4,
+        "maxMs": 14.567,
+        "errors": 0,
+        "meanMs": 11.471,
+        "p50Ms": 9.091,
+        "p95Ms": 14.567
+      },
+      "postgres_statement_ms:SELECT po.id, po.order_number, po.status,": {
+        "count": 4,
+        "maxMs": 15.126,
+        "errors": 0,
+        "meanMs": 11.663,
+        "p50Ms": 10.327,
+        "p95Ms": 15.126
+      },
+      "tool_execution_ms:get_customer_parts_orders": {
+        "count": 4,
+        "maxMs": 15.389,
+        "errors": 0,
+        "meanMs": 11.892,
+        "p50Ms": 10.629,
+        "p95Ms": 15.389
+      },
+      "query_embedding_ms": {
+        "count": 9,
+        "maxMs": 3261.946,
+        "errors": 0,
+        "meanMs": 2886.734,
+        "p50Ms": 3192.204,
+        "p95Ms": 3261.946
+      },
+      "postgres_statement_ms:WITH query_data AS (": {
+        "count": 9,
+        "maxMs": 14.888,
+        "errors": 0,
+        "meanMs": 11.55,
+        "p50Ms": 11.613,
+        "p95Ms": 14.888
+      },
+      "hybrid_retrieval_sql_ms": {
+        "count": 9,
+        "maxMs": 15.236,
+        "errors": 0,
+        "meanMs": 11.807,
+        "p50Ms": 11.913,
+        "p95Ms": 15.236
+      },
+      "tool_execution_ms:search_technical_docs": {
+        "count": 9,
+        "maxMs": 3274.185,
+        "errors": 0,
+        "meanMs": 2898.795,
+        "p50Ms": 3206.061,
+        "p95Ms": 3274.185
+      },
+      "postgres_statement_ms:SELECT sp.part_number, sp.part_name, sl.location_code,": {
+        "count": 2,
+        "maxMs": 87.79,
+        "errors": 0,
+        "meanMs": 67.085,
+        "p50Ms": 46.381,
+        "p95Ms": 87.79
+      },
+      "tool_execution_ms:get_parts_inventory": {
+        "count": 2,
+        "maxMs": 87.917,
+        "errors": 0,
+        "meanMs": 67.198,
+        "p50Ms": 46.478,
+        "p95Ms": 87.917
+      }
+    },
+    "pathCompliance": {
+      "samples": [
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 1,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 2,
+          "category": "simple",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 3,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 4,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 5,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 6,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 7,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 8,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 9,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 10,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 11,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 12,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 13,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 14,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 15,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 16,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 17,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 18,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 19,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 20,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 21,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 22,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 23,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 24,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 25,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 26,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 27,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 28,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 29,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-01",
+          "runIndex": 30,
+          "category": "simple",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 1,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 2,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 3,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 4,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 5,
+          "category": "direct_sql",
+          "modelCalls": 5,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 6,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 7,
+          "category": "direct_sql",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 8,
+          "category": "direct_sql",
+          "modelCalls": 4,
+          "toolCalls": 4,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 9,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 10,
+          "category": "direct_sql",
+          "modelCalls": 3,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 11,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 12,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 13,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 14,
+          "category": "direct_sql",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 15,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 16,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 17,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 18,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 19,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 20,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 21,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 22,
+          "category": "direct_sql",
+          "modelCalls": 5,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 23,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 24,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 25,
+          "category": "direct_sql",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 26,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 27,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 28,
+          "category": "direct_sql",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 29,
+          "category": "direct_sql",
+          "modelCalls": 6,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-02",
+          "runIndex": 30,
+          "category": "direct_sql",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": true,
+          "unexpectedEmbedding": true,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 1,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 2,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 3,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 4,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 5,
+          "category": "technical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 6,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 7,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 8,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 9,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 10,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 11,
+          "category": "technical",
+          "modelCalls": 8,
+          "toolCalls": 7,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 12,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 13,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 14,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 15,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 16,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 17,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 18,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 19,
+          "category": "technical",
+          "modelCalls": 8,
+          "toolCalls": 7,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 20,
+          "category": "technical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 21,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 22,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 23,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 24,
+          "category": "technical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 25,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 26,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 27,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 28,
+          "category": "technical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 29,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-03",
+          "runIndex": 30,
+          "category": "technical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 1,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 2,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 3,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 4,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 5,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 6,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 7,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 8,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 9,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 10,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 11,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 12,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 13,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 5,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 14,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 15,
+          "category": "historical",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 16,
+          "category": "historical",
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 17,
+          "category": "historical",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 18,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 19,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 20,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 21,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 22,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 23,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 24,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 25,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 26,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 27,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 28,
+          "category": "historical",
+          "modelCalls": 5,
+          "toolCalls": 4,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 29,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-04",
+          "runIndex": 30,
+          "category": "historical",
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 1,
+          "category": "multi_hop",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 2,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 3,
+          "category": "multi_hop",
+          "modelCalls": 3,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 4,
+          "category": "multi_hop",
+          "modelCalls": 7,
+          "toolCalls": 7,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 5,
+          "category": "multi_hop",
+          "modelCalls": 3,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 6,
+          "category": "multi_hop",
+          "modelCalls": 4,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 7,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 8,
+          "category": "multi_hop",
+          "modelCalls": 3,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 9,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 5,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 10,
+          "category": "multi_hop",
+          "modelCalls": 9,
+          "toolCalls": 9,
+          "embeddingCalls": 4,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 11,
+          "category": "multi_hop",
+          "modelCalls": 4,
+          "toolCalls": 4,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 12,
+          "category": "multi_hop",
+          "modelCalls": 7,
+          "toolCalls": 7,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 13,
+          "category": "multi_hop",
+          "modelCalls": 8,
+          "toolCalls": 8,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 14,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 15,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 5,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 16,
+          "category": "multi_hop",
+          "modelCalls": 7,
+          "toolCalls": 7,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 17,
+          "category": "multi_hop",
+          "modelCalls": 7,
+          "toolCalls": 6,
+          "embeddingCalls": 2,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 18,
+          "category": "multi_hop",
+          "modelCalls": 6,
+          "toolCalls": 6,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 19,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 5,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 20,
+          "category": "multi_hop",
+          "modelCalls": 4,
+          "toolCalls": 4,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 21,
+          "category": "multi_hop",
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 22,
+          "category": "multi_hop",
+          "modelCalls": 3,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 23,
+          "category": "multi_hop",
+          "modelCalls": 3,
+          "toolCalls": 3,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 24,
+          "category": "multi_hop",
+          "modelCalls": 6,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 25,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 6,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 26,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 5,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 27,
+          "category": "multi_hop",
+          "modelCalls": 7,
+          "toolCalls": 7,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 28,
+          "category": "multi_hop",
+          "modelCalls": 4,
+          "toolCalls": 4,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 29,
+          "category": "multi_hop",
+          "modelCalls": 5,
+          "toolCalls": 5,
+          "embeddingCalls": 1,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": false
+        },
+        {
+          "scenarioId": "LAT-05",
+          "runIndex": 30,
+          "category": "multi_hop",
+          "modelCalls": 4,
+          "toolCalls": 4,
+          "embeddingCalls": 0,
+          "expectedNoRetrieval": false,
+          "unexpectedEmbedding": false,
+          "missingRetrieval": true
+        }
+      ],
+      "unexpectedEmbeddingRequests": 12,
+      "missingExpectedRetrievalRequests": 24
+    }
+  }
+}

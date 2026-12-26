@@ -1,0 +1,7 @@
+{
+  "status": "not_run",
+  "reason": "This run does not persist observations, rebuild chunks, generate embeddings, or modify retrieval logic.",
+  "existing_retrieval_index_modified": false,
+  "baseline_retrieval_metrics_preserved": true,
+  "next_required_step": "Review candidates, approve a versioned persistence design, then run the unchanged retrieval gold set against a controlled candidate index."
+}

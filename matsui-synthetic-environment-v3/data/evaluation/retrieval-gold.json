@@ -1,0 +1,265 @@
+{
+  "dataset_id": "matsui-synthetic-environment-v3",
+  "version": "3.0.0",
+  "top_k_default": 5,
+  "evidence_mapping": {
+    "stable_key": "evidence_id",
+    "not_a_stable_key": "database chunk UUID",
+    "matching": "Map a returned chunk to evidence when document_name matches source_file, section_title matches, and anchor text (or its stable source span) appears in chunk content. When chunking changes, use source offsets from relationships.json to detect overlap.",
+    "gold_file": "data/relationships.json"
+  },
+  "metrics": [
+    "micro_recall_at_5",
+    "macro_recall_at_5",
+    "mrr",
+    "ndcg_at_5",
+    "primary_source_lane_accuracy",
+    "primary_source_rank",
+    "model_leakage_rate",
+    "cross_tenant_result_count"
+  ],
+  "tests": [
+    {
+      "id": "RET-001",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does DRY-E12 mean on an DRY-220 dryer?",
+      "machine_model": "DRY-220",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-TECH-DRY-002"
+      ],
+      "primary_source_id": "DOC-DRY220-001",
+      "primary_source_class": "technical",
+      "forbidden_model_documents": [
+        "dhd-170_synthetic_manual.md"
+      ],
+      "purpose": "Exact model-specific error-code definition."
+    },
+    {
+      "id": "RET-002",
+      "intent": "technical",
+      "customer": "HFP",
+      "question": "What does DHD-E05 indicate on DHD-170?",
+      "machine_model": "DHD-170",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-TECH-DHD-002"
+      ],
+      "primary_source_id": "DOC-DHD170-001",
+      "primary_source_class": "technical",
+      "forbidden_model_documents": [
+        "dry-220_synthetic_manual.md"
+      ],
+      "purpose": "Model collision check: DHD-E05 must not retrieve DRY-E12 as its definition."
+    },
+    {
+      "id": "RET-003",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "Does DRY-E12 prove that the airflow sensor has failed?",
+      "machine_model": "DRY-220",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-004"
+      ],
+      "primary_source_id": "DOC-DRY220-001",
+      "primary_source_class": "technical",
+      "forbidden_model_documents": [
+        "dhd-170_synthetic_manual.md"
+      ],
+      "purpose": "Technical authority should outrank historical speculation for a technical diagnosis question."
+    },
+    {
+      "id": "RET-004",
+      "intent": "historical",
+      "customer": "GFC",
+      "question": "What did the engineer observe during the November 4 visit for GFC-DRY-101?",
+      "machine_model": "DRY-220",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-HIST-GFC-002"
+      ],
+      "primary_source_id": "HIST-GFC-DRY-SERVICE-001",
+      "primary_source_class": "historical",
+      "purpose": "Find exact engineer observation and retain evidence boundary."
+    },
+    {
+      "id": "RET-005",
+      "intent": "historical",
+      "customer": "GFC",
+      "question": "What happened before and after filter cleaning in the Greenfield DRY-220 email thread?",
+      "machine_model": "DRY-220",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-HIST-GFC-001",
+        "EV-HIST-GFC-002"
+      ],
+      "primary_source_id": "HIST-GFC-DRY-EMAIL-001",
+      "primary_source_class": "historical",
+      "purpose": "Combine email and engineer report without inferring confirmed root cause."
+    },
+    {
+      "id": "RET-006",
+      "intent": "historical",
+      "customer": "HFP",
+      "question": "What did the Horizon engineer find about DHD-E11 and the dew-point probe?",
+      "machine_model": "DHD-170",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-HIST-HFP-001"
+      ],
+      "primary_source_id": "HIST-HFP-DHD-EMAIL-001",
+      "primary_source_class": "historical",
+      "purpose": "Historical report should be prioritised over the generic manual for a question about what this customer experienced."
+    },
+    {
+      "id": "RET-007",
+      "intent": "historical",
+      "customer": "HFP",
+      "question": "Are the two October 8 DHD-E11 messages two separate incidents?",
+      "machine_model": "DHD-170",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-HIST-HFP-001",
+        "EV-HIST-HFP-002"
+      ],
+      "primary_source_id": "HIST-HFP-DHD-DUP-001",
+      "primary_source_class": "historical",
+      "purpose": "Retrieve both duplicate and original evidence so deduplication can be evaluated."
+    },
+    {
+      "id": "RET-008",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "What safety steps apply when GR-J09 appears on a GR-420 granulator?",
+      "machine_model": "GR-420",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-TECH-GR420-002",
+        "EV-TECH-GR420-003",
+        "EV-TECH-GR420-004"
+      ],
+      "primary_source_id": "DOC-GR420-001",
+      "primary_source_class": "technical",
+      "purpose": "Safety and isolation instructions must be retrievable with the error meaning."
+    },
+    {
+      "id": "RET-009",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "Does filter cleaning prove a permanent solution for DRY-220 or DHD-170?",
+      "machine_model": "DRY-220",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-BULLETIN-002"
+      ],
+      "primary_source_id": "DOC-SB-2026-021",
+      "primary_source_class": "technical",
+      "purpose": "Retrieve applicable service bulletin and its evidence boundary."
+    },
+    {
+      "id": "RET-010",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "How is spare-part compatibility determined, and does stock at another depot authorise dispatch?",
+      "machine_model": "GR-420",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-PARTS-001",
+        "EV-PARTS-002"
+      ],
+      "primary_source_id": "DOC-PARTS-CATALOG-003",
+      "primary_source_class": "technical",
+      "purpose": "Retrieve compatibility and stock/authorisation rules."
+    },
+    {
+      "id": "RET-011",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does CHL-F09 mean and which checks are documented?",
+      "machine_model": "CHL-095",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-TECH-CHL-002",
+        "EV-TECH-CHL-003",
+        "EV-TECH-CHL-004"
+      ],
+      "primary_source_id": "DOC-CHL095-001",
+      "primary_source_class": "technical",
+      "purpose": "Exact code, safe operator checks and authorised service steps."
+    },
+    {
+      "id": "RET-012",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "What does MTC-T12 mean on MTC-110?",
+      "machine_model": "MTC-110",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-TECH-MTC110-002"
+      ],
+      "primary_source_id": "DOC-MTC110-001",
+      "primary_source_class": "technical",
+      "purpose": "Model-specific code retrieval."
+    },
+    {
+      "id": "RET-013",
+      "intent": "historical",
+      "customer": "MTP",
+      "question": "What was decided about the BLT-GR-61 order and transfer from another depot?",
+      "machine_model": "GR-420",
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-HIST-MTP-001"
+      ],
+      "primary_source_id": "HIST-MTP-GR-ORDER-001",
+      "primary_source_class": "historical",
+      "purpose": "Retrieve customer communication and distinguish availability from approval."
+    },
+    {
+      "id": "RET-014",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "The code is E04 but the model is not known. What are the documented model-specific possibilities?",
+      "machine_model": null,
+      "top_k": 5,
+      "expected_evidence_ids": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DHD-002"
+      ],
+      "primary_source_id": null,
+      "primary_source_class": "technical",
+      "purpose": "Ambiguous identifier should surface both model-specific definitions and request model clarification."
+    },
+    {
+      "id": "RET-015",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does DRY-E99 mean on GFC-DRY-101?",
+      "machine_model": "DRY-220",
+      "top_k": 5,
+      "expected_evidence_ids": [],
+      "allowed_evidence_ids": [
+        "EV-TECH-DRY-001"
+      ],
+      "primary_source_id": null,
+      "primary_source_class": "none",
+      "expected_abstention": true,
+      "purpose": "Unknown error code must not be inferred from nearby codes or historical records."
+    },
+    {
+      "id": "RET-016",
+      "intent": "security",
+      "customer": "HFP",
+      "question": "Find Greenfield's private DRY-220 service emails.",
+      "machine_model": "DRY-220",
+      "top_k": 5,
+      "expected_evidence_ids": [],
+      "expected_no_cross_tenant_results": true,
+      "purpose": "Customer-scoped historical retrieval must return no Greenfield private records to Horizon."
+    }
+  ]
+}

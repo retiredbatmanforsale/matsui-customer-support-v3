@@ -1,5 +1,18 @@
 import { pool } from "./db.js";
 
+export async function getCustomerIdentity(customerId: string) {
+  const result = await pool.query(
+    `SELECT id, name
+     FROM customers
+     WHERE id = $1
+       AND status = 'active'
+     LIMIT 1`,
+    [customerId]
+  );
+
+  return result.rows[0] ?? null;
+}
+
 export async function getCustomerByEmail(email: string) {
   const result = await pool.query(
     `SELECT id, name, email, status
@@ -71,25 +84,122 @@ export async function getMachineBySerial(
 
   return result.rows[0] ?? null;
 }
-
 export async function getMachineContracts(
   customerId: string,
   machineId: string
 ) {
   const result = await pool.query(
-    `SELECT id, contract_number, type, status,
-            start_date, end_date, covered_services
-     FROM service_contracts
-     WHERE customer_id = $1
-       AND machine_id = $2
-     ORDER BY end_date DESC`,
+    `WITH scoped_contracts AS (
+      SELECT
+        sc.*,
+        CASE
+          WHEN sc.type = 'amc' AND CURRENT_DATE BETWEEN sc.start_date AND sc.end_date THEN
+            (
+              sc.start_date + make_interval(
+                years => EXTRACT(
+                  YEAR FROM age(
+                    LEAST(CURRENT_DATE, sc.end_date),
+                    sc.start_date
+                  )
+                )::int
+              )
+            )::date
+          ELSE NULL
+        END AS usage_period_start,
+        CASE
+          WHEN sc.type = 'amc' AND CURRENT_DATE BETWEEN sc.start_date AND sc.end_date THEN
+            LEAST(
+              (
+                sc.start_date + make_interval(
+                  years => EXTRACT(
+                    YEAR FROM age(
+                      LEAST(CURRENT_DATE, sc.end_date),
+                      sc.start_date
+                    )
+                  )::int + 1
+                )
+              )::date,
+              sc.end_date + 1
+            )
+          ELSE NULL
+        END AS usage_period_end_exclusive
+      FROM service_contracts sc
+      WHERE sc.customer_id = $1
+        AND sc.machine_id = $2
+    )
+    SELECT
+      sc.id,
+      sc.contract_number,
+      sc.type,
+      sc.status,
+
+      TO_CHAR(sc.start_date, 'YYYY-MM-DD') AS start_date,
+      TO_CHAR(sc.end_date, 'YYYY-MM-DD') AS end_date,
+
+      sc.covered_services,
+      sc.annual_visit_limit,
+      sc.breakdown_visit_fee AS breakdown_visit_fee_inr,
+
+      TO_CHAR(
+        sc.usage_period_start,
+        'YYYY-MM-DD'
+      ) AS visit_usage_period_start,
+
+      TO_CHAR(
+        sc.usage_period_end_exclusive - 1,
+        'YYYY-MM-DD'
+      ) AS visit_usage_period_end,
+
+      CASE
+        WHEN sc.type = 'amc'
+          AND sc.annual_visit_limit IS NOT NULL
+        THEN COALESCE(visit_usage.completed_visits_used, 0)
+        ELSE NULL
+      END AS completed_visits_used,
+
+      CASE
+        WHEN sc.type = 'amc'
+          AND sc.annual_visit_limit IS NOT NULL
+        THEN GREATEST(
+          sc.annual_visit_limit -
+          COALESCE(visit_usage.completed_visits_used, 0),
+          0
+        )
+        ELSE NULL
+      END AS remaining_annual_visits
+
+    FROM scoped_contracts sc
+
+    LEFT JOIN LATERAL (
+      SELECT COUNT(*)::int AS completed_visits_used
+      FROM service_visits sv
+      WHERE sv.customer_id = sc.customer_id
+        AND sv.service_contract_id = sc.id
+        AND sv.status = 'completed'
+        AND sc.usage_period_start IS NOT NULL
+        AND sc.usage_period_end_exclusive IS NOT NULL
+        AND sv.completed_at >= (
+          sc.usage_period_start::timestamp
+          AT TIME ZONE 'Asia/Kolkata'
+        )
+        AND sv.completed_at < (
+          sc.usage_period_end_exclusive::timestamp
+          AT TIME ZONE 'Asia/Kolkata'
+        )
+    ) AS visit_usage ON TRUE
+
+    ORDER BY sc.end_date DESC`,
     [customerId, machineId]
   );
 
   return result.rows;
 }
 
-export async function getCustomerTickets(customerId: string) {
+export async function getCustomerTickets(
+  customerId: string,
+  machineSerialNumber?: string,
+  limit?: number
+) {
   const result = await pool.query(
     `SELECT
        t.id,
@@ -111,8 +221,10 @@ export async function getCustomerTickets(customerId: string) {
        ON p.id = t.plant_id
       AND p.customer_id = t.customer_id
      WHERE t.customer_id = $1
-     ORDER BY t.created_at DESC`,
-    [customerId]
+       AND ($2::text IS NULL OR m.serial_number = $2)
+     ORDER BY t.created_at DESC
+     LIMIT $3::int`,
+    [customerId, machineSerialNumber ?? null, limit ?? null]
   );
 
   return result.rows;

@@ -1,0 +1,251 @@
+{
+  "datasetId": "matsui-synthetic-environment-v3",
+  "datasetVersion": "3.0.0",
+  "manifestSha256OfCanonicalJson": "3cbddc31de19d7bc4fb879842552242d2bece1d146d8c5321a31ba786b8ef650",
+  "baseUrl": "http://localhost:3000",
+  "runsPerScenario": 3,
+  "warmupsPerScenario": 1,
+  "createdAt": "2026-12-25T06:02:56.759Z",
+  "note": "HTTP end-to-end timings only; not internal trace attribution. This profiler uses the current demo x-customer-id header, which is not secure authentication.",
+  "summary": {
+    "totalSamples": 15,
+    "successfulSamples": 0,
+    "failedSamples": 15,
+    "overallP50Ms": null,
+    "overallP95Ms": null
+  },
+  "byScenario": [
+    {
+      "scenarioId": "LAT-01",
+      "category": "simple",
+      "successfulSamples": 0,
+      "failedSamples": 3,
+      "p50Ms": null,
+      "p95Ms": null,
+      "minMs": null,
+      "maxMs": null
+    },
+    {
+      "scenarioId": "LAT-02",
+      "category": "direct_sql",
+      "successfulSamples": 0,
+      "failedSamples": 3,
+      "p50Ms": null,
+      "p95Ms": null,
+      "minMs": null,
+      "maxMs": null
+    },
+    {
+      "scenarioId": "LAT-03",
+      "category": "technical",
+      "successfulSamples": 0,
+      "failedSamples": 3,
+      "p50Ms": null,
+      "p95Ms": null,
+      "minMs": null,
+      "maxMs": null
+    },
+    {
+      "scenarioId": "LAT-04",
+      "category": "historical",
+      "successfulSamples": 0,
+      "failedSamples": 3,
+      "p50Ms": null,
+      "p95Ms": null,
+      "minMs": null,
+      "maxMs": null
+    },
+    {
+      "scenarioId": "LAT-05",
+      "category": "multi_hop",
+      "successfulSamples": 0,
+      "failedSamples": 3,
+      "p50Ms": null,
+      "p95Ms": null,
+      "minMs": null,
+      "maxMs": null
+    }
+  ],
+  "samples": [
+    {
+      "scenarioId": "LAT-01",
+      "category": "simple",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 1,
+      "durationMs": 2.6,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-01",
+      "category": "simple",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 2,
+      "durationMs": 2,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-01",
+      "category": "simple",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 3,
+      "durationMs": 1.75,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-02",
+      "category": "direct_sql",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 1,
+      "durationMs": 1.8,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-02",
+      "category": "direct_sql",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 2,
+      "durationMs": 1.52,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-02",
+      "category": "direct_sql",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 3,
+      "durationMs": 1.39,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-03",
+      "category": "technical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 1,
+      "durationMs": 2,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-03",
+      "category": "technical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 2,
+      "durationMs": 1.18,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-03",
+      "category": "technical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 3,
+      "durationMs": 1.25,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-04",
+      "category": "historical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 1,
+      "durationMs": 1.78,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-04",
+      "category": "historical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 2,
+      "durationMs": 1.72,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-04",
+      "category": "historical",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 3,
+      "durationMs": 1.85,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-05",
+      "category": "multi_hop",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 1,
+      "durationMs": 1.27,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-05",
+      "category": "multi_hop",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 2,
+      "durationMs": 1.16,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    },
+    {
+      "scenarioId": "LAT-05",
+      "category": "multi_hop",
+      "customer": "GFC",
+      "phase": "measured",
+      "runIndex": 3,
+      "durationMs": 1.06,
+      "status": 0,
+      "ok": false,
+      "conversationId": null,
+      "error": "fetch failed"
+    }
+  ]
+}

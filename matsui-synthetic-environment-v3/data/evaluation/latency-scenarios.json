@@ -1,0 +1,69 @@
+{
+  "dataset_id": "matsui-synthetic-environment-v3",
+  "version": "3.0.0",
+  "as_of_date": "2026-12-24",
+  "protocol": {
+    "warm_requests_per_category": 30,
+    "cold_start_requests_minimum": 10,
+    "initial_concurrency": 1,
+    "secondary_concurrency": 5,
+    "report_cold_and_warm_separately": true,
+    "same_questions_for_before_after": true
+  },
+  "scenarios": [
+    {
+      "id": "LAT-01",
+      "category": "simple",
+      "customer": "GFC",
+      "question": "Hello, can you help me?",
+      "expected_path": "greeting or minimal context; should not call retrieval tools"
+    },
+    {
+      "id": "LAT-02",
+      "category": "direct_sql",
+      "customer": "GFC",
+      "question": "What is the current status of GFC-DRY-101's latest support ticket?",
+      "expected_path": "tenant-scoped SQL ticket lookup by verified machine; no vector search required"
+    },
+    {
+      "id": "LAT-03",
+      "category": "technical",
+      "customer": "GFC",
+      "question": "What does DRY-E12 mean on GFC-DRY-101?",
+      "expected_path": "verify serial and model, retrieve model-specific technical evidence"
+    },
+    {
+      "id": "LAT-04",
+      "category": "historical",
+      "customer": "GFC",
+      "question": "What did the engineer observe during the November 4, 2025 visit to GFC-DRY-101?",
+      "expected_path": "retrieve customer-scoped historical service evidence"
+    },
+    {
+      "id": "LAT-05",
+      "category": "multi_hop",
+      "customer": "GFC",
+      "question": "For GFC-DRY-101, what happened at the previous service and is FLT-DRY-21 available at any depot now?",
+      "expected_path": "historical evidence + part compatibility + live SQL inventory"
+    }
+  ],
+  "measure": {
+    "request_total_ms": true,
+    "model_roundtrip_ms": true,
+    "tool_execution_ms": true,
+    "query_embedding_ms": true,
+    "vector_query_ms": true,
+    "keyword_query_ms": true,
+    "sql_ms": true,
+    "serialization_ms": true,
+    "model_call_count": true,
+    "tool_call_count": true,
+    "tool_iterations": true,
+    "input_tokens": true,
+    "output_tokens": true,
+    "embedding_call_count": true,
+    "cache_hits": true,
+    "cold_or_warm": true
+  },
+  "note": "These requests are diagnostic profiles. They are distinct from the quality evaluation set and must not be used to tune the expected answers."
+}

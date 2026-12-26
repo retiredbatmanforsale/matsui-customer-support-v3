@@ -1,326 +1,298 @@
 # Matsui AI Customer Support Agent
 
-An AI-powered customer support agent for Matsui Technologies India. The system combines structured operational data, technical documentation, historical service information, and conversational context to answer customer queries about their machines, service contracts, maintenance history, and spare parts.
+A customer-aware support assistant prototype for Matsui Technologies India. It combines operational data in PostgreSQL, technical and historical document retrieval, Gemini tool calling, persisted conversations, and confirmation-based support actions.
 
-## 1. Project Overview
+> **Demo-data notice:** The customer accounts, machine serials, equipment models, error codes, manuals, service records, parts, and conversations in this project are synthetic. The technical documents are fictional test fixtures, not real Matsui documentation. Do not use them to operate or repair real equipment.
 
-The application is designed to act as a customer-aware Matsui support representative rather than a conventional FAQ chatbot.
+## Project status
 
-It combines:
+- The web application and Express backend are deployed to Google Cloud Run.
+- The latest deployment smoke check returned HTTP 200 from `/health`.
+- The current implementation includes technical and historical retrieval, operational SQL tools, a mock WhatsApp webhook adapter, service-ticket confirmation, and a separate human-support handoff workflow.
+- This is an assignment prototype, **not a production-ready customer-support system**. The known security and workflow limitations are listed below and in [EVALUATION_REPORT.md](./EVALUATION_REPORT.md).
 
-- PostgreSQL for structured operational information.
-- pgvector for vector-based document retrieval.
-- Keyword and semantic search for technical and historical documents.
-- Google Vertex AI Gemini for reasoning and response generation.
-- Conversational memory for multi-turn interactions.
-- Customer-scoped data retrieval and access filtering.
-- A service-ticket preparation and confirmation workflow.
+Demo endpoint: <https://matsui-support-agent-374794970112.asia-south1.run.app/>
 
+## What the application does
 
-## 2. Technology Stack
+Customers can select one of three synthetic demo accounts, create or reopen conversations, and ask questions about:
 
-| Component | Technology |
+- Registered plants and machines.
+- Warranty and annual maintenance contracts (AMC).
+- Service tickets, visits, parts, inventory, and parts orders.
+- Technical manuals, model-specific error codes, and troubleshooting guidance.
+- Historical service reports, customer emails, and prior support interactions.
+- Multi-turn follow-ups that depend on earlier conversation context.
+
+The agent can prepare a service-ticket request for customer confirmation. Human-support handoff is a separate workflow: it stores a confirmed escalation record but does not create a service ticket or visit, notify an employee, or place the request in a live support queue.
+
+## Architecture
+
+```text
+React + TypeScript web client
+          |
+          | REST requests (demo x-customer-id header)
+          v
+Express + Node.js backend (Cloud Run)
+          |
+          +---- Conversation/message service
+          |          |
+          |          +---- Pending ticket / handoff confirmation
+          |
+          +---- Gemini agent (Vertex AI function calling)
+                     |
+                     +---- Operational SQL tools --------+
+                     |                                   |
+                     +---- Technical retrieval ----------+---- PostgreSQL 18
+                     |                                         + pgvector
+                     +---- Historical retrieval ---------+
+                     |
+                     +---- Action tools (ticket / handoff)
+
+Document preparation (separate ingestion workflow):
+manifest -> extraction/normalisation -> chunking -> embeddings
+         -> document_chunks in PostgreSQL/pgvector
+```
+
+The Express backend owns conversation state, customer context, database access, and state-changing operations. Gemini selects tools and drafts responses; it does not receive unrestricted database credentials or execute arbitrary SQL itself. The backend executes narrowly scoped tools and returns their results to the model.
+
+### Main components
+
+| Component | Responsibility |
+|---|---|
+| React, TypeScript, Vite | Demo customer selection, conversation list, chat UI, and Markdown answer rendering. |
+| Node.js, Express, TypeScript | REST API, customer context, conversation lifecycle, tool execution, and action confirmation. |
+| Gemini through Vertex AI | Intent understanding, tool selection, multi-step reasoning, and response generation. |
+| PostgreSQL 18 | Source of truth for customers, plants, machines, contracts, tickets, visits, parts, inventory, orders, and conversations. |
+| pgvector + PostgreSQL full-text search | Retrieval over the indexed technical and historical document chunks. |
+| Vertex AI embeddings | Creates document and query vectors for semantic retrieval. |
+| Ingestion pipeline | Validates source manifests, prepares document chunks, creates embeddings, and persists provenance metadata. |
+
+The current agent loop uses Gemini's native function calling and a custom backend tool executor. LangGraph and multi-model routing were considered but intentionally deferred: the current workflow did not require a graph framework or a separate model-classification stage to meet the assignment scope.
+
+## Data and retrieval design
+
+### Operational data stays in SQL
+
+Live or stateful facts such as contract status, machine ownership, ticket status, visit history, inventory quantity, and order status are queried from PostgreSQL. They are not treated as vector-search facts of record.
+
+### Documents use hybrid retrieval
+
+The v3 synthetic corpus contains **19 logical documents**: 8 technical sources and 11 historical sources. The baseline ingestion snapshot contains 78 embedded chunks and maps all 44 canonical evidence units.
+
+Retrieval is separated into lanes:
+
+- **Technical:** public/global technical material and explicitly applicable customer-scoped technical material.
+- **Historical:** customer-scoped historical documents; another customer's records are not eligible.
+- **Operational SQL:** relational lookups for current operational facts; this is not a vector lane.
+
+For technical and historical document search, the implementation combines:
+
+1. Boundary-aware exact identifier matches for error codes, model IDs, part numbers, serial numbers, and similar identifiers.
+2. Vector similarity using pgvector.
+3. PostgreSQL full-text keyword ranking.
+
+The ranked lists are fused with weighted Reciprocal Rank Fusion (RRF). The evaluated configuration uses `k = 60`, an exact-identifier weight of `5`, a candidate multiplier of `4`, a minimum candidate pool of `20`, and no reranker. This is PostgreSQL full-text search, not BM25.
+
+When a question names a machine serial, the backend verifies that serial against the active customer's SQL records before using its model for technical retrieval. Model applicability is checked using document/chunk metadata and sibling-section context rather than assuming that a missing model field makes a document universally applicable.
+
+### Ingestion
+
+The ingestion manifest controls active sources, stable source IDs, source paths, formats, customer/model scope, authority, version, and hashes. The pipeline normalises source content, chunks it with structural context, creates 768-dimensional embeddings, and persists chunks and provenance transactionally. The active baseline corpus uses the manifest's normalised Markdown sources. Raw email/report files and PDF fixtures should not be indexed alongside equivalent Markdown copies in the same baseline, because that would duplicate evidence.
+
+Important files:
+
+- `matsui-synthetic-environment-v3/data/ingestion-manifest.json`
+- `matsui-synthetic-environment-v3/data/relationships.json`
+- `src/ingestion/ingest-historical.ts`
+- `src/ingestion/chunker.ts`
+- `src/ingestion/embeddings.ts`
+- `src/ingestion/persist-document.ts`
+- `src/ingestion/ingest-pdf.ts`
+- `src/retrieval/retrieval.ts`
+
+## Technology stack
+
+| Layer | Technology |
 |---|---|
 | Backend | Node.js, Express, TypeScript |
-| Frontend | React, TypeScript, Vite |
-| Database | PostgreSQL |
-| Vector Search | pgvector |
-| LLM | Gemini through Vertex AI |
-| Embeddings | gemini-embedding-001 |
-| AI SDK | Google GenAI SDK |
-| Testing | Vitest |
-| Cloud Platform | Google Cloud / Vertex AI |
+| Frontend | React 19, TypeScript, Vite |
+| Database | PostgreSQL 18 |
+| Vector extension | pgvector |
+| Generation model | Gemini via Google Vertex AI; evaluation run used `gemini-3.5-flash` |
+| Embedding model | Configured through environment variables; the `retrieval-v2` evaluation used `text-embedding-005` with 768 dimensions |
+| SDK | `@google/genai` |
+| Backend tests | Vitest and Node.js test runner |
+| Hosting | Google Cloud Run; PostgreSQL is hosted separately |
 
-## 3. Architecture
-
-The application follows a backend-driven agent architecture.
-
-1. The frontend sends a customer message to the Express backend.
-2. The backend resolves the customer context.
-3. The agent determines which information sources are required.
-4. Structured questions are answered using PostgreSQL queries.
-5. Technical and historical questions use hybrid document retrieval.
-6. Retrieved information and conversation context are passed to Gemini.
-7. The agent processes tool calls where necessary and generates a contextual response.
-8. The response is returned to the frontend.
-
-### Information retrieval strategy
-
-**PostgreSQL**
-- Customer and plant information.
-- Machines and installation details.
-- Warranty and AMC information.
-- Support tickets and service visits.
-- Parts compatibility, inventory, and orders.
-
-**Document retrieval**
-- Technical manuals and specifications.
-- Error codes and troubleshooting procedures.
-- Service bulletins.
-- Historical service reports.
-- Customer emails and previous interactions.
-
-Structured operational records are queried directly instead of embedding everything into a vector database.
-
-## 4. Data and Ingestion
-
-The project uses a synthetic Matsui customer environment containing related customer, plant, machine, contract, ticket, service visit, inventory, and parts-order records.
-
-The document pipeline includes:
-
-- Document text processing.
-- Heading-based chunking.
-- Embedding generation.
-- Vector and keyword retrieval.
-- Metadata-based customer and machine filtering.
-- Historical document retrieval.
-
-Synthetic technical documents and historical interactions are used to demonstrate retrieval across different information sources.
-
-## 5. Customer Context and Security
-
-The application uses customer-scoped database queries and retrieval filters to restrict information to the relevant customer.
-
-Customer identity is currently resolved using the `x-customer-id` request header.
-
-**Production limitation:** This is a demonstration-level identity mechanism. It will be replaced with JWT-based authentication and verified customer/contact identity. The current header must not be treated as a production security boundary.
-
-## 6. Conversational Memory and Agent Capabilities
-
-The agent supports:
-
-- Multi-turn conversations.
-- Retention of relevant machine and issue context.
-- Operational database queries.
-- Technical troubleshooting using retrieved documentation.
-- Historical service and interaction lookups.
-- Multi-source reasoning.
-- Service-ticket preparation and customer confirmation.
-
-Actions that create service records require a confirmation step handled by the backend instead of relying on the agent.
-
-## 7. Setup and Running Instructions
+## Local setup
 
 ### Prerequisites
 
-- Node.js
-- npm
-- PostgreSQL
-- PostgreSQL with the pgvector extension
-- Google Cloud project with Vertex AI API enabled
-- Google Cloud authentication configured
+- Node.js and npm.
+- PostgreSQL 18 with the pgvector extension.
+- A Google Cloud project with the Vertex AI API enabled.
+- Google Cloud Application Default Credentials or a service account with Vertex AI permissions.
 
-### Clone the repository
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/retiredbatmanforsale/matsui-customer-support-v3.git
-
 cd matsui-customer-support-v3
-```
-
-Switch to the candidate branch if necessary:
-
-```bash
 git checkout candidate/Shivanshvohra
-```
-
-### Install dependencies
-
-```bash
 npm install
-```
-
-Install frontend dependencies:
-
-```bash
 cd frontend
 npm install
 cd ..
 ```
 
-### Environment configuration
+### 2. Configure the backend
 
-Create a `.env` file in the backend root using the repository's environment-variable template, if available.
-
-The Vertex AI configuration includes:
+Create a backend-root `.env` file. Use values from your own database and Google Cloud project; do not commit secrets.
 
 ```env
-VERTEX_AI_PROJECT=your-google-cloud-project-id
+PORT=3000
+
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_NAME=matsui_support
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+DB_SSL=false
+
+VERTEX_AI_PROJECT=your_google_cloud_project_id
 VERTEX_AI_LOCATION=asia-south1
-
 GEMINI_MODEL=gemini-3.5-flash
+GEMINI_EMBEDDING_MODEL=text-embedding-005
+GEMINI_EMBEDDING_LOCATION=asia-south1
 
-GEMINI_EMBEDDING_MODEL=gemini-embedding-001
-EMBEDDING_DIMENSIONS=768
-GEMINI_EMBEDDING_LOCATION=us-central1
+WHATSAPP_MOCK_ENABLED=false
+WHATSAPP_MOCK_TOKEN=replace_with_a_local_mock_token
+EVAL_TRACE_ENABLED=false
 ```
 
-Configure the PostgreSQL connection variables according to the application's database configuration.
+The embedding model and location must match the embeddings stored in the database. Use the same configuration for ingestion and query embedding. For a hosted database, set `DB_SSL=true` only when required by that database's connection configuration.
 
-Authenticate with Google Cloud:
+Authenticate for local Vertex AI development:
 
 ```bash
 gcloud auth application-default login
-```
-
-Ensure the Vertex AI API is enabled:
-
-```bash
+gcloud config set project YOUR_PROJECT_ID
 gcloud services enable aiplatform.googleapis.com
 ```
 
-### Database setup
+### 3. Prepare the database
 
-A PostgreSQL database backup (`.backup`) is attached to the submission email. The database can be restored directly from this backup instead of manually recreating the schema and loading the synthetic dataset.
+The v3 dataset folder includes a canonical schema, seed data, verification SQL, and a Windows PowerShell rebuild script. For a clean local demonstration database, review the script and then run it from the repository root in PowerShell:
 
-1. Create a PostgreSQL database.
-2. Ensure PostgreSQL and the pgvector extension are installed.
-3. Restore the provided backup using `pg_restore`.
-4. Verify that the required tables, extensions, and synthetic data have been restored.
-5. Configure the database connection variables in the backend `.env` file.
+```powershell
+.\matsui-synthetic-environment-v3\database\rebuild-database.ps1
+```
 
-The database must be restored and accessible before starting the backend.
+**Destructive operation:** this script drops and recreates only the `matsui_support` database and requires the exact confirmation `RESET matsui_support`. Back up anything important and never run it against a database containing data you need to keep.
 
-### Start the backend
+The clean dataset starts with an empty `document_chunks` table. Run ingestion after the database has been seeded, using the project scripts and the active manifest representation appropriate to your local setup. Do not ingest both raw and normalised copies of the same source.
 
-From the repository root:
+### 4. Start the backend and frontend
+
+Terminal 1, from the repository root:
 
 ```bash
 npm run dev
 ```
 
-### Start the frontend
-
-In another terminal:
+Terminal 2:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open the local frontend URL printed by Vite.
+Open the URL printed by Vite (normally `http://localhost:5173`). The Vite development server proxies `/api` requests to `http://localhost:3000`.
 
-## 8. Testing
-
-### TypeScript build
+Health check:
 
 ```bash
+curl http://localhost:3000/health
+```
+
+Expected response:
+
+```json
+{"status":"ok","service":"matsui-support-agent"}
+```
+
+## Useful commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the Express backend in watch mode. |
+| `npm run build` | Type-check and compile the backend. |
+| `npm test` | Run the Vitest suite. |
+| `npm run test:ingestion` | Run ingestion tests. |
+| `npm run test:whatsapp` | Run focused WhatsApp mock tests. |
+| `npm run test:handoff` | Run focused handoff-related tests. |
+| `npm run test:integration` | Run the integration test script. |
+| `npm run eval:baseline` | Run the broader evaluation harness; this calls Vertex AI and can take materially longer than unit tests. |
+| `npm run ingest:historical:preflight:normalized` | Dry-run the normalised historical ingestion manifest. |
+| `npm run ingest:pdf:fixtures` | Exercise the PDF parser fixtures. |
+
+Frontend commands, from `frontend/`:
+
+```bash
+npm run dev
 npm run build
+npm run lint
 ```
 
-**Latest result:** Passed with no TypeScript compilation errors.
+## Latest verification snapshot
 
-### Unit tests
+Reported local verification on 26 December 2026:
 
-```bash
-npm test
-```
+- Backend TypeScript build passed.
+- Vitest: 38 tests passed across 5 test files.
+- Focused ingestion tests: 9/9 passed.
+- Focused WhatsApp tests: 19/19 passed.
+- Focused handoff tests: 12/12 passed.
 
-**Latest result: 13/13 tests passed.**
+The focused WhatsApp and handoff tests overlap with the broader test suite; do not add those counts together as if they were independent tests. See [EVALUATION_REPORT.md](./EVALUATION_REPORT.md) for benchmark metrics, the comparison protocol, and limitations.
 
-Test coverage includes:
+## Channels and action workflows
 
-- Document chunking and section preservation.
-- Customer authentication middleware.
-- Tenant-aware vector retrieval.
-- Tenant-aware keyword retrieval.
-- Hybrid retrieval.
+### Web chat
 
-A previously recorded integration run also completed with 8/8 tests passing.
+The web UI contains three hard-coded synthetic customer choices. It sends the selected customer ID using the `x-customer-id` header. This provides a convenient demo selector, not secure authentication.
 
-## 9. Evaluation Results
+### WhatsApp mock adapter
 
-The evaluation runner completed 11 scenarios.
+The webhook is a mock integration, disabled unless `WHATSAPP_MOCK_ENABLED=true` and protected by a configured mock token. It demonstrates event parsing, deduplication/idempotency, customer/contact resolution, and reuse of the shared message-processing service. It does not connect to Meta or send real WhatsApp messages.
 
-| Metric | Result |
-|---|---:|
-| Completed scenarios | 11/11 |
-| Failed executions | 0 |
-| Expected facts | 31 |
-| Matched facts | 17 |
-| Fact coverage | 55% |
-| Operational checks passed | 15/16 |
-| Operational check pass rate | 94% |
+### Service-ticket request
 
-### Latency
+A ticket request is prepared as a draft. The backend creates the ticket only after the customer explicitly confirms the draft. Confirmation is handled by deterministic backend logic rather than allowing the model to perform an unreviewed state change.
 
-The initial evaluation recorded:
+### Human-support handoff
 
-| Metric | Result |
-|---|---:|
-| Average latency | 13.93 seconds |
-| p50 | 14.10 seconds |
-| p95 | 24.99 seconds |
+A handoff is a separate escalation record. The customer reviews a draft and confirms or cancels it. Confirmation opens the handoff record and clears its pending state. It does not create a service ticket, create a service visit, schedule an engineer, notify staff, or place the item in a live dashboard/queue.
 
-A separate direct Gemini benchmark showed approximately one-second latency for subsequent warm requests after an initial slower request. Simple backend greetings also returned in approximately 1–1.6 seconds after the first request.
+## Security and production limitations
 
-An operational machine lookup took approximately 3.2–3.9 seconds.
+This project should be treated as a prototype. At minimum, production work would need to:
 
-These are separate measurements and should not be treated as a single benchmark.
+1. Replace the client-supplied `x-customer-id` header with verified user/contact authentication and derive tenant scope from trusted identity claims.
+2. Enforce contact-level permissions for state-changing ticket operations.
+3. Add a staff queue, assignment, notifications, and operational controls for handoffs.
+4. Replace the mock WhatsApp adapter with a real provider integration and verified webhook configuration.
+5. Add stronger production rate limits, monitoring, secrets management, and operational alerting.
+6. Improve answer-quality evaluation and review the known cases recorded in the evaluation report.
 
-**Evaluation limitation:** Fact coverage currently uses keyword/exact-phrase matching. It is not a complete measure of semantic answer correctness.
+The benchmark's security suite passed 5 of 7 checks. Its two failures are material: tenant identity can be spoofed through the demo header, and ticket-request preparation does not enforce the caller's contact permission. Passing retrieval isolation probes does not make the demo identity boundary production-safe.
 
-## 10. Known Limitations and Future Improvements
+## Evaluation and documentation
 
-The current implementation demonstrates the core customer-aware support and retrieval workflows. The following areas remain incomplete or require further work.
+- [Evaluation report](./EVALUATION_REPORT.md)
+- [Synthetic dataset guide](./matsui-synthetic-environment-v3/README.md)
+- [Benchmark protocol](./matsui-synthetic-environment-v3/BENCHMARK_PROTOCOL.md)
+- [Relationship and ground-truth guide](./matsui-synthetic-environment-v3/RELATIONSHIPS_AND_GROUND_TRUTH.md)
+- [Frontend guide](./frontend/README.md)
 
-### Service requests and human escalation
-
-- Service-ticket preparation and customer confirmation are implemented.
-- Integration with a real human support representative or support desk is not implemented.
-
-### Multichannel support
-
-- The current demonstration uses the web chat interface.
-- WhatsApp integration is not implemented.
-- Cross-channel conversation continuity and verified WhatsApp identity remain future work.
-
-### Retrieval and knowledge relationships
-
-- Technical documentation should receive higher priority than historical emails and interaction records for troubleshooting queries.
-- Current document chunking is primarily heading-based.
-- A dedicated knowledge graph or explicit logical relationship layer connecting machines, error codes, parts, and historical service records has not been implemented.
-- Ingestion needs stronger relationship extraction, duplicate detection, contradiction handling, and validation.
-
-### Agent orchestration
-
-- Certain invalid or unavailable error-code queries can result in excessive tool calls.
-- Better stopping conditions, tool-call limits, and failure handling are required.
-
-### Authentication
-
-- Customer identification currently relies on a request header.
-- Production deployment requires verified identity and JWT-based authentication.
-
-### Evaluation and reliability
-
-The current evaluation framework does not automatically measure all the requested dimensions.
-
-Further work is required for:
-
-- Retrieval Recall@K.
-- Citation accuracy.
-- Groundedness.
-- Hallucination rate.
-- Human-reviewed unanswerable-question correctness.
-- Before-and-after improvement measurements.
-
-### Latency and cost
-
-- The initial evaluation indicates high latency for complex agent queries.
-- Direct Gemini and simple backend benchmarks suggest that the model endpoint itself is not consistently slow.
-- Further profiling is needed to isolate orchestration, retrieval, and model-call overhead.
-- Cost per conversation and token usage have not yet been measured.
-
-## 11. Future Roadmap
-
-1. Implement verified customer authentication.
-2. Add a dedicated human escalation workflow.
-3. Integrate WhatsApp through a mock adapter or Meta Cloud API.
-4. Improve document ingestion and logical relationship extraction.
-5. Prioritize technical documentation during troubleshooting retrieval.
-6. Optimize agent orchestration and unnecessary model calls.
-7. Expand evaluation to semantic correctness, retrieval accuracy, groundedness, and citation quality.
-8. Establish reproducible before-and-after latency and cost measurements.
-
----

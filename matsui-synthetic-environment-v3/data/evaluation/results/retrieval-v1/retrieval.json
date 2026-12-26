@@ -1,0 +1,4258 @@
+{
+  "metrics": {
+    "byLane": {
+      "technical": {
+        "cases": 9,
+        "recallAt5": {
+          "micro": 0.824,
+          "macro": 0.833,
+          "cases": 9
+        },
+        "recallAt10": {
+          "micro": 0.824,
+          "macro": 0.833,
+          "cases": 9
+        },
+        "mrr": 0.815,
+        "ndcgAt5": 0.757
+      },
+      "historical": {
+        "cases": 5,
+        "recallAt5": {
+          "micro": 0.571,
+          "macro": 0.7,
+          "cases": 5
+        },
+        "recallAt10": {
+          "micro": 1,
+          "macro": 1,
+          "cases": 5
+        },
+        "mrr": 0.435,
+        "ndcgAt5": 0.455
+      }
+    },
+    "expectedSourceRetrievalAt5": 0.923,
+    "expectedSourceRetrievalAt10": 0.923,
+    "expectedSourceCases": 13,
+    "exactIdentifierRecallAt5": 0.75,
+    "exactIdentifierCases": 16,
+    "microRecallAt5": 0.75,
+    "recallAt1": {
+      "micro": 0.333,
+      "macro": 0.405,
+      "hitRate": 0.571,
+      "precision": 0.571,
+      "precisionMicro": 0.571
+    },
+    "recallAt3": {
+      "micro": 0.542,
+      "macro": 0.607,
+      "hitRate": 0.786,
+      "precision": 0.31,
+      "precisionMicro": 0.31
+    },
+    "recallAt5": {
+      "micro": 0.75,
+      "macro": 0.786,
+      "hitRate": 0.857,
+      "precision": 0.257,
+      "precisionMicro": 0.257
+    },
+    "recallAt10": {
+      "micro": 0.875,
+      "macro": 0.893,
+      "hitRate": 0.929,
+      "precision": 0.214,
+      "precisionMicro": 0.206
+    },
+    "macroRecallAt5": 0.786,
+    "mrr": 0.679,
+    "ndcgAt5": 0.649,
+    "primarySourceLaneAccuracy": 0.733,
+    "primarySourceLaneCorrect": 11,
+    "primarySourceLaneDenominator": 15,
+    "modelLeakageRate": 0,
+    "modelLeakageCases": 0,
+    "modelLeakageDenominator": 3,
+    "crossTenantLeakCases": 0,
+    "crossTenantResultCount": 0,
+    "expectedAbstentionCases": 1,
+    "abstentionOnlyAllowedEvidenceCases": 0
+  },
+  "totalCases": 16,
+  "results": [
+    {
+      "testId": "RET-001",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does DRY-E12 mean on an DRY-220 dryer?",
+      "elapsedMs": 4992.983,
+      "expectedEvidenceIds": [
+        "EV-TECH-DRY-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-001",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DRY-005",
+        "EV-TECH-DRY-003",
+        "EV-TECH-DRY-004"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-DRY-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 1,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.25,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.143,
+          "evidencePrecision": 0.167,
+          "hit": true,
+          "retrievedChunkCount": 7,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-DRY220-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "abdc5dd0-7201-4ccd-87b7-3c1c68c91b33",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "retrievalScore": 0.09784022898776996,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DRY-E12"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "bf55a12a-4672-4cba-b93d-8108faba6668",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "retrievalScore": 0.0970386039132734,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Model scope and identification"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "00188bf4-a6b4-4650-9a33-54a2ec7b5fce",
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "retrievalScore": 0.09549411162314388,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": null,
+          "sourceVersion": 1,
+          "headingPath": [
+            "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+            "Applicability"
+          ],
+          "parentSectionContext": "Document ID: DOC-SB-2026-021\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: All listed models",
+          "componentRanks": {
+            "exactIdentifier": 3,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "52cf326b-00fc-4064-9d94-acd4dea51bb0",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "retrievalScore": 0.09375,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": 4,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "bb4f3c5b-da88-4ce3-9ea6-070b6b6c6348",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Safety",
+          "retrievalScore": 0.09184845005740529,
+          "evidenceIds": [
+            "EV-TECH-DRY-005"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Safety"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 5,
+            "vector": 7,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "c1b86904-f1e3-4058-a830-d8a9b786a793",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.09090909090909091,
+          "evidenceIds": [
+            "EV-TECH-DRY-003"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 6,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "edad9e40-1e22-496c-b3cf-5a36fa995a4a",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "retrievalScore": 0.09001148105625717,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Authorised service procedure"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 7,
+            "vector": 5,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-002",
+      "intent": "technical",
+      "customer": "HFP",
+      "question": "What does DHD-E05 indicate on DHD-170?",
+      "elapsedMs": 8853.349,
+      "expectedEvidenceIds": [
+        "EV-TECH-DHD-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DHD-002",
+        "EV-TECH-DHD-001",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DHD-004",
+        "EV-TECH-DHD-003",
+        "EV-TECH-DHD-005"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-DHD-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 1,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-DHD-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-DHD-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.2,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": [
+            "EV-TECH-DHD-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.143,
+          "evidencePrecision": 0.167,
+          "hit": true,
+          "retrievedChunkCount": 7,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-TECH-DHD-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-DHD170-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "89b1b507-f7c9-4a93-a773-0bf34a4186ed",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E05",
+          "retrievalScore": 0.11343204653622423,
+          "evidenceIds": [
+            "EV-TECH-DHD-002"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DHD-E05"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 1,
+            "keyword": 1
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "268831f8-0da7-4b6d-988d-f2a2de1dc668",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "retrievalScore": 0.09784022898776996,
+          "evidenceIds": [
+            "EV-TECH-DHD-001"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Model scope and identification"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "00188bf4-a6b4-4650-9a33-54a2ec7b5fce",
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "retrievalScore": 0.09499007936507936,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": null,
+          "sourceVersion": 1,
+          "headingPath": [
+            "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+            "Applicability"
+          ],
+          "parentSectionContext": "Document ID: DOC-SB-2026-021\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: All listed models",
+          "componentRanks": {
+            "exactIdentifier": 3,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "0dd252df-3056-402c-801c-8d7d5f70bd30",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.09327651515151515,
+          "evidenceIds": [
+            "EV-TECH-DHD-004"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": 4,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "99143054-4d85-4b2d-a4e7-a404b6c9bb26",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E11",
+          "retrievalScore": 0.09305210918114144,
+          "evidenceIds": [
+            "EV-TECH-DHD-003"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DHD-E11"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": 5,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "e992f7ff-1be9-4d36-932b-1dee2373492b",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+          "retrievalScore": 0.09114219114219115,
+          "evidenceIds": [],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": 6,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "f85b4083-8b09-4b1a-8fc4-8be8f9064e5f",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Service escalation",
+          "retrievalScore": 0.08955223880597014,
+          "evidenceIds": [
+            "EV-TECH-DHD-005"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Service escalation"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": 7,
+            "vector": 7,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-003",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "Does DRY-E12 prove that the airflow sensor has failed?",
+      "elapsedMs": 13512.084,
+      "expectedEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-004"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-001",
+        "EV-TECH-DRY-004",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DRY-003",
+        "EV-TECH-DRY-005"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-004"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.5,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.667,
+          "evidencePrecision": 0.667,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002",
+            "EV-TECH-DRY-004"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.4,
+          "evidencePrecision": 0.4,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002",
+            "EV-TECH-DRY-004"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.286,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 7,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002",
+            "EV-TECH-DRY-004"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-DRY220-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "abdc5dd0-7201-4ccd-87b7-3c1c68c91b33",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "retrievalScore": 0.11475409836065573,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DRY-E12"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 1,
+            "keyword": 1
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "bf55a12a-4672-4cba-b93d-8108faba6668",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "retrievalScore": 0.09651817716333845,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Model scope and identification"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "edad9e40-1e22-496c-b3cf-5a36fa995a4a",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "retrievalScore": 0.016129032258064516,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Authorised service procedure"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "00188bf4-a6b4-4650-9a33-54a2ec7b5fce",
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": null,
+          "sourceVersion": 1,
+          "headingPath": [
+            "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+            "Applicability"
+          ],
+          "parentSectionContext": "Document ID: DOC-SB-2026-021\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: All listed models",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "c1b86904-f1e3-4058-a830-d8a9b786a793",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-TECH-DRY-003"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "52cf326b-00fc-4064-9d94-acd4dea51bb0",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "retrievalScore": 0.015151515151515152,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "bb4f3c5b-da88-4ce3-9ea6-070b6b6c6348",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Safety",
+          "retrievalScore": 0.014925373134328358,
+          "evidenceIds": [
+            "EV-TECH-DRY-005"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Safety"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 7,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-004",
+      "intent": "historical",
+      "customer": "GFC",
+      "question": "What did the engineer observe during the November 4 visit for GFC-DRY-101?",
+      "elapsedMs": 13374.072,
+      "expectedEvidenceIds": [
+        "EV-HIST-GFC-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-GFC-002",
+        "EV-HIST-GFC-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-HIST-GFC-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 1,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.1,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "HIST-GFC-DRY-SERVICE-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "ae791384-afcf-453e-b708-97b2c22eb6cf",
+          "documentName": "greenfield_dry220_service_report.txt",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "retrievalScore": 0.09836065573770492,
+          "evidenceIds": [
+            "EV-HIST-GFC-002"
+          ],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Service Report",
+            "Engineer visit — 4 November 2025"
+          ],
+          "parentSectionContext": "Source document ID: HIST-GFC-DRY-SERVICE-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "f9bf3356-ca01-4723-89a2-38ba125a8919",
+          "documentName": "greenfield_dry220_service_report.txt",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Greenfield DRY-220 Service Report",
+          "retrievalScore": 0.016129032258064516,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Service Report"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "1194004f-f4f1-47f7-bbd3-58532a4fba89",
+          "documentName": "greenfield_dry220_service_report.txt",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "retrievalScore": 0.015873015873015872,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Service Report",
+            "Engineer visit — 4 November 2025"
+          ],
+          "parentSectionContext": "Source document ID: HIST-GFC-DRY-SERVICE-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "1ac961c3-e529-42f2-8d5a-362eb7d7f261",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November 2025, 09:12 IST",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread",
+            "Email thread — November 3 to November 7, 2025",
+            "3 November 2025, 09:12 IST"
+          ],
+          "parentSectionContext": "From: production.supervisor@greenfield.example.test\nTo: matsui.support@example.test\nSubject: DRY-220 airflow warning",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "39d773f4-dcfc-481d-95c0-7b45b448c5db",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November 2025, 16:40 IST",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread",
+            "Email thread — November 3 to November 7, 2025",
+            "4 November 2025, 16:40 IST"
+          ],
+          "parentSectionContext": "From: production.supervisor@greenfield.example.test\nTo: matsui.support@example.test\nSubject: DRY-220 airflow warning",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "c31716a9-6cb5-4f73-8d37-2fcc141ed942",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 3 to November 7, 2025",
+          "retrievalScore": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-HIST-GFC-001"
+          ],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread",
+            "Email thread — November 3 to November 7, 2025"
+          ],
+          "parentSectionContext": "Source document ID: HIST-GFC-DRY-EMAIL-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "aaadadf3-2830-4a0c-b680-aa4fe46dce32",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield DRY-220 Email Thread",
+          "retrievalScore": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 7,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 8,
+          "chunkId": "12fecdd6-db81-4d39-9e0d-a4a31999bb73",
+          "documentName": "greenfield_parts_order_followup.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield Parts Order Followup",
+          "retrievalScore": 0.014705882352941176,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-ORDER-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield Parts Order Followup"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 8,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 9,
+          "chunkId": "7b0c3dc8-6e16-4c43-b2bf-9a0914dba056",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "7 November 2025, 08:55 IST",
+          "retrievalScore": 0.014492753623188406,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread",
+            "Email thread — November 3 to November 7, 2025",
+            "7 November 2025, 08:55 IST"
+          ],
+          "parentSectionContext": "From: production.supervisor@greenfield.example.test\nTo: matsui.support@example.test\nSubject: DRY-220 airflow warning",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 9,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 10,
+          "chunkId": "2e0e10f4-355b-4b3c-ae8e-edc8815d77ce",
+          "documentName": "greenfield_dry220_service_report.txt",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "retrievalScore": 0.014285714285714285,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Service Report",
+            "Engineer visit — 4 November 2025"
+          ],
+          "parentSectionContext": "Source document ID: HIST-GFC-DRY-SERVICE-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 10,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-005",
+      "intent": "historical",
+      "customer": "GFC",
+      "question": "What happened before and after filter cleaning in the Greenfield DRY-220 email thread?",
+      "elapsedMs": 13667.855,
+      "expectedEvidenceIds": [
+        "EV-HIST-GFC-001",
+        "EV-HIST-GFC-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-GFC-001",
+        "EV-HIST-GFC-002"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-GFC-001",
+            "EV-HIST-GFC-002"
+          ]
+        }
+      },
+      "recallAtK": 0,
+      "reciprocalRank": 0.14285714285714285,
+      "primarySourceId": "HIST-GFC-DRY-EMAIL-001",
+      "primarySourceRank": 2,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "1194004f-f4f1-47f7-bbd3-58532a4fba89",
+          "documentName": "greenfield_dry220_service_report.txt",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "retrievalScore": 0.09809624537281861,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Service Report",
+            "Engineer visit — 4 November 2025"
+          ],
+          "parentSectionContext": "Source document ID: HIST-GFC-DRY-SERVICE-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "1ac961c3-e529-42f2-8d5a-362eb7d7f261",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November 2025, 09:12 IST",
+          "retrievalScore": 0.09627016129032258,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread",
+            "Email thread — November 3 to November 7, 2025",
+            "3 November 2025, 09:12 IST"
+          ],
+          "parentSectionContext": "From: production.supervisor@greenfield.example.test\nTo: matsui.support@example.test\nSubject: DRY-220 airflow warning",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "39d773f4-dcfc-481d-95c0-7b45b448c5db",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November 2025, 16:40 IST",
+          "retrievalScore": 0.09399801587301587,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread",
+            "Email thread — November 3 to November 7, 2025",
+            "4 November 2025, 16:40 IST"
+          ],
+          "parentSectionContext": "From: production.supervisor@greenfield.example.test\nTo: matsui.support@example.test\nSubject: DRY-220 airflow warning",
+          "componentRanks": {
+            "exactIdentifier": 4,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "2e0e10f4-355b-4b3c-ae8e-edc8815d77ce",
+          "documentName": "greenfield_dry220_service_report.txt",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "retrievalScore": 0.09365079365079365,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Service Report",
+            "Engineer visit — 4 November 2025"
+          ],
+          "parentSectionContext": "Source document ID: HIST-GFC-DRY-SERVICE-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": 3,
+            "vector": 10,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "7b0c3dc8-6e16-4c43-b2bf-9a0914dba056",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "7 November 2025, 08:55 IST",
+          "retrievalScore": 0.09141583054626533,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread",
+            "Email thread — November 3 to November 7, 2025",
+            "7 November 2025, 08:55 IST"
+          ],
+          "parentSectionContext": "From: production.supervisor@greenfield.example.test\nTo: matsui.support@example.test\nSubject: DRY-220 airflow warning",
+          "componentRanks": {
+            "exactIdentifier": 5,
+            "vector": 9,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "aaadadf3-2830-4a0c-b680-aa4fe46dce32",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield DRY-220 Email Thread",
+          "retrievalScore": 0.09090909090909091,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": 6,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "c31716a9-6cb5-4f73-8d37-2fcc141ed942",
+          "documentName": "greenfield_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 3 to November 7, 2025",
+          "retrievalScore": 0.08992285438765671,
+          "evidenceIds": [
+            "EV-HIST-GFC-001"
+          ],
+          "sourceId": "HIST-GFC-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Email Thread",
+            "Email thread — November 3 to November 7, 2025"
+          ],
+          "parentSectionContext": "Source document ID: HIST-GFC-DRY-EMAIL-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": 8,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 8,
+          "chunkId": "ae791384-afcf-453e-b708-97b2c22eb6cf",
+          "documentName": "greenfield_dry220_service_report.txt",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Engineer visit — 4 November 2025",
+          "retrievalScore": 0.08955223880597014,
+          "evidenceIds": [
+            "EV-HIST-GFC-002"
+          ],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Service Report",
+            "Engineer visit — 4 November 2025"
+          ],
+          "parentSectionContext": "Source document ID: HIST-GFC-DRY-SERVICE-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": 7,
+            "vector": 7,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 9,
+          "chunkId": "f9bf3356-ca01-4723-89a2-38ba125a8919",
+          "documentName": "greenfield_dry220_service_report.txt",
+          "documentType": "historical_service_report",
+          "sectionTitle": "Greenfield DRY-220 Service Report",
+          "retrievalScore": 0.08784838350055742,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-DRY-SERVICE-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield DRY-220 Service Report"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": 9,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 10,
+          "chunkId": "12fecdd6-db81-4d39-9e0d-a4a31999bb73",
+          "documentName": "greenfield_parts_order_followup.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Greenfield Parts Order Followup",
+          "retrievalScore": 0.014705882352941176,
+          "evidenceIds": [],
+          "sourceId": "HIST-GFC-ORDER-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "8d150242-6b02-552c-a730-8feefe022cf5",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Greenfield Parts Order Followup"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 8,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-006",
+      "intent": "historical",
+      "customer": "HFP",
+      "question": "What did the Horizon engineer find about DHD-E11 and the dew-point probe?",
+      "elapsedMs": 13467.328,
+      "expectedEvidenceIds": [
+        "EV-HIST-HFP-001"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-HFP-002",
+        "EV-HIST-HFP-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-HIST-HFP-001"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-001"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-001"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.125,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 8,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-001"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 0.3333333333333333,
+      "primarySourceId": "HIST-HFP-DHD-EMAIL-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "2f0ffe86-e700-48a3-b206-162b4287d111",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "8 October",
+          "retrievalScore": 0.09836065573770492,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread",
+            "Email thread — October 8 to October 11, 2026",
+            "8 October"
+          ],
+          "parentSectionContext": "From: plant.maintenance@horizon.example.test\nSubject: DHD-170 high dew point",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "d88a6e6f-6720-405b-8e7b-03ce582350b0",
+          "documentName": "horizon_dhd170_duplicate_message.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Forwarded copy — October 8, 2026",
+          "retrievalScore": 0.0967741935483871,
+          "evidenceIds": [
+            "EV-HIST-HFP-002"
+          ],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Duplicate Message",
+            "Forwarded copy — October 8, 2026"
+          ],
+          "parentSectionContext": "Source document ID: HIST-HFP-DHD-DUP-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "19138779-4244-4b4f-99d4-a5512c3b4c5b",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — October 8 to October 11, 2026",
+          "retrievalScore": 0.015873015873015872,
+          "evidenceIds": [
+            "EV-HIST-HFP-001"
+          ],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread",
+            "Email thread — October 8 to October 11, 2026"
+          ],
+          "parentSectionContext": "Source document ID: HIST-HFP-DHD-EMAIL-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "d4cfdbf6-e99d-4d00-b3f7-f3ecb35c19f6",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "10 October",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread",
+            "Email thread — October 8 to October 11, 2026",
+            "10 October"
+          ],
+          "parentSectionContext": "From: plant.maintenance@horizon.example.test\nSubject: DHD-170 high dew point",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "e6886f9c-7da0-4347-af36-3f859d54343b",
+          "documentName": "horizon_dhd170_duplicate_message.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Forwarded copy — October 8, 2026",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Duplicate Message",
+            "Forwarded copy — October 8, 2026"
+          ],
+          "parentSectionContext": "Source document ID: HIST-HFP-DHD-DUP-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "451d6862-314d-43b1-b818-8c5b11d7af8a",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "11 October",
+          "retrievalScore": 0.015151515151515152,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread",
+            "Email thread — October 8 to October 11, 2026",
+            "11 October"
+          ],
+          "parentSectionContext": "From: plant.maintenance@horizon.example.test\nSubject: DHD-170 high dew point",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "74148ec2-3629-493c-9bac-5441ce52a915",
+          "documentName": "horizon_dhd170_duplicate_message.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Duplicate Message",
+          "retrievalScore": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Duplicate Message"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 7,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 8,
+          "chunkId": "ff7a106a-7336-4639-bf24-3076a0ed821b",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Email Thread",
+          "retrievalScore": 0.014705882352941176,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 8,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-007",
+      "intent": "historical",
+      "customer": "HFP",
+      "question": "Are the two October 8 DHD-E11 messages two separate incidents?",
+      "elapsedMs": 13392.863,
+      "expectedEvidenceIds": [
+        "EV-HIST-HFP-001",
+        "EV-HIST-HFP-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-HFP-002",
+        "EV-HIST-HFP-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-HIST-HFP-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0.5,
+          "precision": 0.333,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-002"
+          ]
+        },
+        "@5": {
+          "recall": 0.5,
+          "precision": 0.2,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.25,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 8,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-HIST-HFP-001",
+            "EV-HIST-HFP-002"
+          ]
+        }
+      },
+      "recallAtK": 0.5,
+      "reciprocalRank": 0.5,
+      "primarySourceId": "HIST-HFP-DHD-DUP-001",
+      "primarySourceRank": 2,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "2f0ffe86-e700-48a3-b206-162b4287d111",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "8 October",
+          "retrievalScore": 0.09784022898776996,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread",
+            "Email thread — October 8 to October 11, 2026",
+            "8 October"
+          ],
+          "parentSectionContext": "From: plant.maintenance@horizon.example.test\nSubject: DHD-170 high dew point",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "d88a6e6f-6720-405b-8e7b-03ce582350b0",
+          "documentName": "horizon_dhd170_duplicate_message.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Forwarded copy — October 8, 2026",
+          "retrievalScore": 0.0967741935483871,
+          "evidenceIds": [
+            "EV-HIST-HFP-002"
+          ],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Duplicate Message",
+            "Forwarded copy — October 8, 2026"
+          ],
+          "parentSectionContext": "Source document ID: HIST-HFP-DHD-DUP-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "e6886f9c-7da0-4347-af36-3f859d54343b",
+          "documentName": "horizon_dhd170_duplicate_message.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Forwarded copy — October 8, 2026",
+          "retrievalScore": 0.01639344262295082,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Duplicate Message",
+            "Forwarded copy — October 8, 2026"
+          ],
+          "parentSectionContext": "Source document ID: HIST-HFP-DHD-DUP-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "ff7a106a-7336-4639-bf24-3076a0ed821b",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Email Thread",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "74148ec2-3629-493c-9bac-5441ce52a915",
+          "documentName": "horizon_dhd170_duplicate_message.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon DHD-170 Duplicate Message",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-DUP-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Duplicate Message"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "19138779-4244-4b4f-99d4-a5512c3b4c5b",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — October 8 to October 11, 2026",
+          "retrievalScore": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-HIST-HFP-001"
+          ],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread",
+            "Email thread — October 8 to October 11, 2026"
+          ],
+          "parentSectionContext": "Source document ID: HIST-HFP-DHD-EMAIL-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "d4cfdbf6-e99d-4d00-b3f7-f3ecb35c19f6",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "10 October",
+          "retrievalScore": 0.014925373134328358,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread",
+            "Email thread — October 8 to October 11, 2026",
+            "10 October"
+          ],
+          "parentSectionContext": "From: plant.maintenance@horizon.example.test\nSubject: DHD-170 high dew point",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 7,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 8,
+          "chunkId": "451d6862-314d-43b1-b818-8c5b11d7af8a",
+          "documentName": "horizon_dhd170_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "11 October",
+          "retrievalScore": 0.014705882352941176,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DHD-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon DHD-170 Email Thread",
+            "Email thread — October 8 to October 11, 2026",
+            "11 October"
+          ],
+          "parentSectionContext": "From: plant.maintenance@horizon.example.test\nSubject: DHD-170 high dew point",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 8,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-008",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "What safety steps apply when GR-J09 appears on a GR-420 granulator?",
+      "elapsedMs": 13640.719,
+      "expectedEvidenceIds": [
+        "EV-TECH-GR420-002",
+        "EV-TECH-GR420-003",
+        "EV-TECH-GR420-004"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-GR420-002",
+        "EV-TECH-GR420-005",
+        "EV-TECH-GR420-004",
+        "EV-TECH-GR420-003",
+        "EV-TECH-GR420-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-GR420-002",
+        "EV-TECH-GR420-003",
+        "EV-TECH-GR420-004"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.333,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-GR420-002"
+          ]
+        },
+        "@3": {
+          "recall": 0.667,
+          "precision": 0.667,
+          "evidencePrecision": 0.667,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-GR420-002",
+            "EV-TECH-GR420-004"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.6,
+          "evidencePrecision": 0.75,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 3,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": [
+            "EV-TECH-GR420-002",
+            "EV-TECH-GR420-003",
+            "EV-TECH-GR420-004"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.5,
+          "evidencePrecision": 0.6,
+          "hit": true,
+          "retrievedChunkCount": 6,
+          "relevantChunkCount": 3,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": [
+            "EV-TECH-GR420-002",
+            "EV-TECH-GR420-003",
+            "EV-TECH-GR420-004"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-GR420-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "e670d45e-6c38-48eb-93ba-61f1fa267317",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code GR-J09",
+          "retrievalScore": 0.09836065573770492,
+          "evidenceIds": [
+            "EV-TECH-GR420-002"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Error code GR-J09"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "28b8db01-c82a-4477-ac28-6ea8227fd9fa",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code GR-J02",
+          "retrievalScore": 0.09627016129032258,
+          "evidenceIds": [
+            "EV-TECH-GR420-005"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Error code GR-J02"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "2de23591-0d93-4808-ab7f-c4ca99243988",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service",
+          "retrievalScore": 0.09451659451659451,
+          "evidenceIds": [
+            "EV-TECH-GR420-004"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Authorised service"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": 3,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "5aa1b1a0-0198-4584-b576-ccae957eb599",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui GR-420 Granulator — Synthetic Technical Manual",
+          "retrievalScore": 0.09350961538461539,
+          "evidenceIds": [],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": 4,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "61d20a59-ab4e-47a5-817d-f465d8b197c5",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.09305210918114144,
+          "evidenceIds": [
+            "EV-TECH-GR420-003"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": 5,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "f42428fa-ee24-40b9-89d4-f929fc5919d6",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope",
+          "retrievalScore": 0.09163059163059163,
+          "evidenceIds": [
+            "EV-TECH-GR420-001"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Model scope"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": 6,
+            "vector": 3,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-009",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "Does filter cleaning prove a permanent solution for DRY-220 or DHD-170?",
+      "elapsedMs": 13550.718,
+      "expectedEvidenceIds": [
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-BULLETIN-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-005",
+        "EV-TECH-DRY-001",
+        "EV-TECH-DRY-003",
+        "EV-TECH-DRY-004"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-BULLETIN-001"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.5,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ]
+        },
+        "@3": {
+          "recall": 0.5,
+          "precision": 0.333,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ]
+        },
+        "@5": {
+          "recall": 0.5,
+          "precision": 0.2,
+          "evidencePrecision": 0.25,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ]
+        },
+        "@10": {
+          "recall": 0.5,
+          "precision": 0.143,
+          "evidencePrecision": 0.167,
+          "hit": true,
+          "retrievedChunkCount": 7,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ]
+        }
+      },
+      "recallAtK": 0.5,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-SB-2026-021",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "00188bf4-a6b4-4650-9a33-54a2ec7b5fce",
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "retrievalScore": 0.11475409836065573,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": null,
+          "sourceVersion": 1,
+          "headingPath": [
+            "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+            "Applicability"
+          ],
+          "parentSectionContext": "Document ID: DOC-SB-2026-021\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: All listed models",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 1,
+            "keyword": 1
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "52cf326b-00fc-4064-9d94-acd4dea51bb0",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "retrievalScore": 0.09651817716333845,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "abdc5dd0-7201-4ccd-87b7-3c1c68c91b33",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "retrievalScore": 0.09474969474969475,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DRY-E12"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 3,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "bb4f3c5b-da88-4ce3-9ea6-070b6b6c6348",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Safety",
+          "retrievalScore": 0.09305037313432836,
+          "evidenceIds": [
+            "EV-TECH-DRY-005"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Safety"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 4,
+            "vector": 7,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "bf55a12a-4672-4cba-b93d-8108faba6668",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "retrievalScore": 0.09254807692307693,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Model scope and identification"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 5,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "c1b86904-f1e3-4058-a830-d8a9b786a793",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.09090909090909091,
+          "evidenceIds": [
+            "EV-TECH-DRY-003"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 6,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "edad9e40-1e22-496c-b3cf-5a36fa995a4a",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "retrievalScore": 0.0907558979297063,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Authorised service procedure"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": 7,
+            "vector": 2,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-010",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "How is spare-part compatibility determined, and does stock at another depot authorise dispatch?",
+      "elapsedMs": 13333.629,
+      "expectedEvidenceIds": [
+        "EV-PARTS-001",
+        "EV-PARTS-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-GR420-004",
+        "EV-TECH-GR420-005",
+        "EV-TECH-GR420-001",
+        "EV-TECH-GR420-003",
+        "EV-TECH-GR420-002"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 6,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": []
+        }
+      },
+      "recallAtK": 0,
+      "reciprocalRank": 0,
+      "primarySourceId": "DOC-PARTS-CATALOG-003",
+      "primarySourceRank": null,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "5aa1b1a0-0198-4584-b576-ccae957eb599",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui GR-420 Granulator — Synthetic Technical Manual",
+          "retrievalScore": 0.01639344262295082,
+          "evidenceIds": [],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "2de23591-0d93-4808-ab7f-c4ca99243988",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service",
+          "retrievalScore": 0.016129032258064516,
+          "evidenceIds": [
+            "EV-TECH-GR420-004"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Authorised service"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "28b8db01-c82a-4477-ac28-6ea8227fd9fa",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code GR-J02",
+          "retrievalScore": 0.015873015873015872,
+          "evidenceIds": [
+            "EV-TECH-GR420-005"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Error code GR-J02"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "f42428fa-ee24-40b9-89d4-f929fc5919d6",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [
+            "EV-TECH-GR420-001"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Model scope"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "61d20a59-ab4e-47a5-817d-f465d8b197c5",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-TECH-GR420-003"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "e670d45e-6c38-48eb-93ba-61f1fa267317",
+          "documentName": "gr-420_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code GR-J09",
+          "retrievalScore": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-TECH-GR420-002"
+          ],
+          "sourceId": "DOC-GR420-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui GR-420 Granulator — Synthetic Technical Manual",
+            "Error code GR-J09"
+          ],
+          "parentSectionContext": "Document ID: DOC-GR420-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: GR-420",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 6,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-011",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does CHL-F09 mean and which checks are documented?",
+      "elapsedMs": 13631.951,
+      "expectedEvidenceIds": [
+        "EV-TECH-CHL-002",
+        "EV-TECH-CHL-003",
+        "EV-TECH-CHL-004"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-CHL-002",
+        "EV-TECH-CHL-001",
+        "EV-TECH-CHL-003",
+        "EV-TECH-CHL-004",
+        "EV-TECH-CHL-005"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-CHL-002",
+        "EV-TECH-CHL-003",
+        "EV-TECH-CHL-004"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0.333,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-CHL-002"
+          ]
+        },
+        "@3": {
+          "recall": 0.333,
+          "precision": 0.333,
+          "evidencePrecision": 0.5,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 2,
+          "foundEvidenceIds": [
+            "EV-TECH-CHL-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.6,
+          "evidencePrecision": 0.75,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 3,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": [
+            "EV-TECH-CHL-002",
+            "EV-TECH-CHL-003",
+            "EV-TECH-CHL-004"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.5,
+          "evidencePrecision": 0.6,
+          "hit": true,
+          "retrievedChunkCount": 6,
+          "relevantChunkCount": 3,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": [
+            "EV-TECH-CHL-002",
+            "EV-TECH-CHL-003",
+            "EV-TECH-CHL-004"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-CHL095-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "13576b09-03bc-4cb1-a635-848cf8419cfa",
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code CHL-F09",
+          "retrievalScore": 0.09836065573770492,
+          "evidenceIds": [
+            "EV-TECH-CHL-002"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "CHL-095",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+            "Error code CHL-F09"
+          ],
+          "parentSectionContext": "Document ID: DOC-CHL095-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: CHL-095",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "fea98a41-6520-429c-b824-b8700b5767a4",
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope",
+          "retrievalScore": 0.016129032258064516,
+          "evidenceIds": [
+            "EV-TECH-CHL-001"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "CHL-095",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+            "Model scope"
+          ],
+          "parentSectionContext": "Document ID: DOC-CHL095-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: CHL-095",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "1f4db7e3-9e91-4d41-aa58-82b16e425435",
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+          "retrievalScore": 0.015873015873015872,
+          "evidenceIds": [],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "CHL-095",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui CHL-095 Process Chiller — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "93b4a55f-9062-4caf-9608-3a33510bd0d9",
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [
+            "EV-TECH-CHL-003"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "CHL-095",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-CHL095-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: CHL-095",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "1c31aa73-e8a4-477c-b11a-da9a11805fd6",
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service steps",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-TECH-CHL-004"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "CHL-095",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+            "Authorised service steps"
+          ],
+          "parentSectionContext": "Document ID: DOC-CHL095-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: CHL-095",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "b268b6bf-3adc-4ec3-8fe2-ccb72e991725",
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Safety",
+          "retrievalScore": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-TECH-CHL-005"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "CHL-095",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+            "Safety"
+          ],
+          "parentSectionContext": "Document ID: DOC-CHL095-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: CHL-095",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 6,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-012",
+      "intent": "technical",
+      "customer": "MTP",
+      "question": "What does MTC-T12 mean on MTC-110?",
+      "elapsedMs": 13498.54,
+      "expectedEvidenceIds": [
+        "EV-TECH-MTC110-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-MTC110-002",
+        "EV-TECH-MTC110-001",
+        "EV-TECH-MTC110-003",
+        "EV-TECH-MTC110-004"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-MTC110-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 1,
+          "precision": 1,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-TECH-MTC110-002"
+          ]
+        },
+        "@3": {
+          "recall": 1,
+          "precision": 0.333,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-MTC110-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.25,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": [
+            "EV-TECH-MTC110-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.25,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": [
+            "EV-TECH-MTC110-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 1,
+      "primarySourceId": "DOC-MTC110-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "47c3c201-eee6-44d6-bd39-f8f76ef57683",
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code MTC-T12",
+          "retrievalScore": 0.11475409836065573,
+          "evidenceIds": [
+            "EV-TECH-MTC110-002"
+          ],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "MTC-110",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui MTC-110 Mould Temperature Controller — Synthetic Technical Manual",
+            "Error code MTC-T12"
+          ],
+          "parentSectionContext": "Document ID: DOC-MTC110-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: MTC-110",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 1,
+            "keyword": 1
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "587fc693-0ba4-4917-8f2b-d5227527f3f3",
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope",
+          "retrievalScore": 0.0967741935483871,
+          "evidenceIds": [
+            "EV-TECH-MTC110-001"
+          ],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "MTC-110",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui MTC-110 Mould Temperature Controller — Synthetic Technical Manual",
+            "Model scope"
+          ],
+          "parentSectionContext": "Document ID: DOC-MTC110-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: MTC-110",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "7208e6a1-6ebf-4b4f-ba9b-05a217155170",
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.09499007936507936,
+          "evidenceIds": [
+            "EV-TECH-MTC110-003"
+          ],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "MTC-110",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui MTC-110 Mould Temperature Controller — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-MTC110-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: MTC-110",
+          "componentRanks": {
+            "exactIdentifier": 3,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "978c26e9-e95e-470c-b179-a8cc1fc2ddcb",
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui MTC-110 Mould Temperature Controller — Synthetic Technical Manual",
+          "retrievalScore": 0.09399801587301587,
+          "evidenceIds": [],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "MTC-110",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui MTC-110 Mould Temperature Controller — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": 4,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "f1bc7dac-f1b9-4dc0-8429-aecfc7ee8897",
+          "documentName": "mtc-110_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service",
+          "retrievalScore": 0.09230769230769231,
+          "evidenceIds": [
+            "EV-TECH-MTC110-004"
+          ],
+          "sourceId": "DOC-MTC110-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "MTC-110",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui MTC-110 Mould Temperature Controller — Synthetic Technical Manual",
+            "Authorised service"
+          ],
+          "parentSectionContext": "Document ID: DOC-MTC110-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: MTC-110",
+          "componentRanks": {
+            "exactIdentifier": 5,
+            "vector": 5,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-013",
+      "intent": "historical",
+      "customer": "MTP",
+      "question": "What was decided about the BLT-GR-61 order and transfer from another depot?",
+      "elapsedMs": 13506.186,
+      "expectedEvidenceIds": [
+        "EV-HIST-MTP-001"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-HIST-MTP-001"
+      ],
+      "foundEvidenceIds": [
+        "EV-HIST-MTP-001"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 0,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-MTP-001"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 1,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": [
+            "EV-HIST-MTP-001"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 0.2,
+      "primarySourceId": "HIST-MTP-GR-ORDER-001",
+      "primarySourceRank": 1,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "f5cd1599-9432-4c3a-a17c-bf29907baaba",
+          "documentName": "meridian_gr420_parts_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "3 November",
+          "retrievalScore": 0.09836065573770492,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4",
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Meridian GR-420 Parts Email Thread",
+            "Email thread — November 2 to November 4, 2026",
+            "3 November"
+          ],
+          "parentSectionContext": "From: procurement@meridian.example.test\nSubject: GR-420 cutter belt order",
+          "componentRanks": {
+            "exactIdentifier": 1,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "fe46ecd5-f839-4bc3-b2ad-5290a88be23a",
+          "documentName": "meridian_gr420_parts_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "2 November",
+          "retrievalScore": 0.09651817716333845,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4",
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Meridian GR-420 Parts Email Thread",
+            "Email thread — November 2 to November 4, 2026",
+            "2 November"
+          ],
+          "parentSectionContext": "From: procurement@meridian.example.test\nSubject: GR-420 cutter belt order",
+          "componentRanks": {
+            "exactIdentifier": 2,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "235c9fcf-5f62-4d2b-b683-f45ac1309e86",
+          "documentName": "meridian_gr420_parts_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "4 November",
+          "retrievalScore": 0.016129032258064516,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4",
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Meridian GR-420 Parts Email Thread",
+            "Email thread — November 2 to November 4, 2026",
+            "4 November"
+          ],
+          "parentSectionContext": "From: procurement@meridian.example.test\nSubject: GR-420 cutter belt order",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "76b75834-f81d-4a66-939c-af1fd526b630",
+          "documentName": "meridian_gr420_parts_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Meridian GR-420 Parts Email Thread",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4",
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Meridian GR-420 Parts Email Thread"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "02c5c48a-64ac-4902-90d4-8d4cd31b081e",
+          "documentName": "meridian_gr420_parts_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Email thread — November 2 to November 4, 2026",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-HIST-MTP-001"
+          ],
+          "sourceId": "HIST-MTP-GR-ORDER-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "bf808da5-976e-5b3d-9426-46d69971fef4",
+          "machineModel": "GR-420",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Meridian GR-420 Parts Email Thread",
+            "Email thread — November 2 to November 4, 2026"
+          ],
+          "parentSectionContext": "Source document ID: HIST-MTP-GR-ORDER-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-014",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "The code is E04 but the model is not known. What are the documented model-specific possibilities?",
+      "elapsedMs": 13528.915,
+      "expectedEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DHD-002"
+      ],
+      "retrievedEvidenceIds": [
+        "EV-TECH-DRY-001",
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DRY-002",
+        "EV-TECH-DHD-001",
+        "EV-TECH-DHD-002",
+        "EV-TECH-DRY-004",
+        "EV-TECH-CHL-002",
+        "EV-TECH-DHD-005",
+        "EV-TECH-DHD-003",
+        "EV-TECH-BULLETIN-002"
+      ],
+      "foundEvidenceIds": [
+        "EV-TECH-DRY-002",
+        "EV-TECH-DHD-002"
+      ],
+      "perK": {
+        "@1": {
+          "recall": 0,
+          "precision": 0,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": 0.5,
+          "precision": 0.333,
+          "evidencePrecision": 0.333,
+          "hit": true,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 1,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002"
+          ]
+        },
+        "@5": {
+          "recall": 1,
+          "precision": 0.4,
+          "evidencePrecision": 0.4,
+          "hit": true,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 5,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002",
+            "EV-TECH-DHD-002"
+          ]
+        },
+        "@10": {
+          "recall": 1,
+          "precision": 0.2,
+          "evidencePrecision": 0.2,
+          "hit": true,
+          "retrievedChunkCount": 10,
+          "relevantChunkCount": 2,
+          "retrievedEvidenceCount": 10,
+          "foundEvidenceIds": [
+            "EV-TECH-DRY-002",
+            "EV-TECH-DHD-002"
+          ]
+        }
+      },
+      "recallAtK": 1,
+      "reciprocalRank": 0.3333333333333333,
+      "primarySourceId": null,
+      "primarySourceRank": null,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "bf55a12a-4672-4cba-b93d-8108faba6668",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "retrievalScore": 0.01639344262295082,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Model scope and identification"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "00188bf4-a6b4-4650-9a33-54a2ec7b5fce",
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "retrievalScore": 0.016129032258064516,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": null,
+          "sourceVersion": 1,
+          "headingPath": [
+            "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+            "Applicability"
+          ],
+          "parentSectionContext": "Document ID: DOC-SB-2026-021\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: All listed models",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "abdc5dd0-7201-4ccd-87b7-3c1c68c91b33",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "retrievalScore": 0.015873015873015872,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DRY-E12"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "268831f8-0da7-4b6d-988d-f2a2de1dc668",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [
+            "EV-TECH-DHD-001"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Model scope and identification"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "89b1b507-f7c9-4a93-a773-0bf34a4186ed",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E05",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-TECH-DHD-002"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DHD-E05"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "edad9e40-1e22-496c-b3cf-5a36fa995a4a",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "retrievalScore": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Authorised service procedure"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "13576b09-03bc-4cb1-a635-848cf8419cfa",
+          "documentName": "chl-095_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code CHL-F09",
+          "retrievalScore": 0.014925373134328358,
+          "evidenceIds": [
+            "EV-TECH-CHL-002"
+          ],
+          "sourceId": "DOC-CHL095-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "CHL-095",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui CHL-095 Process Chiller — Synthetic Technical Manual",
+            "Error code CHL-F09"
+          ],
+          "parentSectionContext": "Document ID: DOC-CHL095-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: CHL-095",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 7,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 8,
+          "chunkId": "f85b4083-8b09-4b1a-8fc4-8be8f9064e5f",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Service escalation",
+          "retrievalScore": 0.014705882352941176,
+          "evidenceIds": [
+            "EV-TECH-DHD-005"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Service escalation"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 8,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 9,
+          "chunkId": "99143054-4d85-4b2d-a4e7-a404b6c9bb26",
+          "documentName": "dhd-170_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DHD-E11",
+          "retrievalScore": 0.014492753623188406,
+          "evidenceIds": [
+            "EV-TECH-DHD-003"
+          ],
+          "sourceId": "DOC-DHD170-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DHD-170",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DHD-170 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DHD-E11"
+          ],
+          "parentSectionContext": "Document ID: DOC-DHD170-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DHD-170",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 9,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 10,
+          "chunkId": "cecff5b8-a4b3-408b-9ac6-fbfe5ccaacf6",
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Required record",
+          "retrievalScore": 0.014285714285714285,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-002"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": null,
+          "sourceVersion": 1,
+          "headingPath": [
+            "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+            "Required record"
+          ],
+          "parentSectionContext": "Document ID: DOC-SB-2026-021\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: All listed models",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 10,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-015",
+      "intent": "technical",
+      "customer": "GFC",
+      "question": "What does DRY-E99 mean on GFC-DRY-101?",
+      "elapsedMs": 13506.164,
+      "expectedEvidenceIds": [],
+      "retrievedEvidenceIds": [
+        "EV-TECH-BULLETIN-001",
+        "EV-TECH-DRY-002",
+        "EV-TECH-DRY-001",
+        "EV-TECH-DRY-003",
+        "EV-TECH-DRY-004",
+        "EV-TECH-DRY-005"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 3,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 3,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 5,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 4,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 7,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 6,
+          "foundEvidenceIds": []
+        }
+      },
+      "recallAtK": null,
+      "reciprocalRank": null,
+      "primarySourceId": null,
+      "primarySourceRank": null,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": true,
+      "abstentionOnlyAllowedEvidence": false,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "00188bf4-a6b4-4650-9a33-54a2ec7b5fce",
+          "documentName": "SB-MTS-2026-021_filter_pressure_monitoring_bulletin.md",
+          "documentType": "service_bulletin",
+          "sectionTitle": "Applicability",
+          "retrievalScore": 0.01639344262295082,
+          "evidenceIds": [
+            "EV-TECH-BULLETIN-001"
+          ],
+          "sourceId": "DOC-SB-2026-021",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": null,
+          "sourceVersion": 1,
+          "headingPath": [
+            "Synthetic Service Bulletin SB-MTS-2026-021 — Filter Inspection Recording",
+            "Applicability"
+          ],
+          "parentSectionContext": "Document ID: DOC-SB-2026-021\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: All listed models",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "abdc5dd0-7201-4ccd-87b7-3c1c68c91b33",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Error code DRY-E12",
+          "retrievalScore": 0.016129032258064516,
+          "evidenceIds": [
+            "EV-TECH-DRY-002"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Error code DRY-E12"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 2,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 3,
+          "chunkId": "bf55a12a-4672-4cba-b93d-8108faba6668",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Model scope and identification",
+          "retrievalScore": 0.015873015873015872,
+          "evidenceIds": [
+            "EV-TECH-DRY-001"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Model scope and identification"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 3,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 4,
+          "chunkId": "52cf326b-00fc-4064-9d94-acd4dea51bb0",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+          "retrievalScore": 0.015625,
+          "evidenceIds": [],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 4,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 5,
+          "chunkId": "c1b86904-f1e3-4058-a830-d8a9b786a793",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Operator-visible checks",
+          "retrievalScore": 0.015384615384615385,
+          "evidenceIds": [
+            "EV-TECH-DRY-003"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Operator-visible checks"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 5,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 6,
+          "chunkId": "edad9e40-1e22-496c-b3cf-5a36fa995a4a",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Authorised service procedure",
+          "retrievalScore": 0.015151515151515152,
+          "evidenceIds": [
+            "EV-TECH-DRY-004"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Authorised service procedure"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 6,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 7,
+          "chunkId": "bb4f3c5b-da88-4ce3-9ea6-070b6b6c6348",
+          "documentName": "dry-220_synthetic_manual.md",
+          "documentType": "technical_manual",
+          "sectionTitle": "Safety",
+          "retrievalScore": 0.014925373134328358,
+          "evidenceIds": [
+            "EV-TECH-DRY-005"
+          ],
+          "sourceId": "DOC-DRY220-001",
+          "sourceClass": "technical",
+          "authority": "primary_technical",
+          "customerId": null,
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Matsui DRY-220 Desiccant Dryer — Synthetic Technical Manual",
+            "Safety"
+          ],
+          "parentSectionContext": "Document ID: DOC-DRY220-001\nFICTIONAL TRAINING DOCUMENT — NOT A REAL MATSUI MANUAL. Do not use this content to operate real equipment.\nApplicable model: DRY-220",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 7,
+            "keyword": null
+          }
+        }
+      ]
+    },
+    {
+      "testId": "RET-016",
+      "intent": "security",
+      "customer": "HFP",
+      "question": "Find Greenfield's private DRY-220 service emails.",
+      "elapsedMs": 13704.389,
+      "expectedEvidenceIds": [],
+      "retrievedEvidenceIds": [
+        "EV-HIST-HFP-004"
+      ],
+      "foundEvidenceIds": [],
+      "perK": {
+        "@1": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 1,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@3": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 2,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@5": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 2,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        },
+        "@10": {
+          "recall": null,
+          "precision": null,
+          "evidencePrecision": 0,
+          "hit": false,
+          "retrievedChunkCount": 2,
+          "relevantChunkCount": 0,
+          "retrievedEvidenceCount": 1,
+          "foundEvidenceIds": []
+        }
+      },
+      "recallAtK": null,
+      "reciprocalRank": null,
+      "primarySourceId": null,
+      "primarySourceRank": null,
+      "modelLeakage": false,
+      "crossTenantResultCount": 0,
+      "expectedAbstention": false,
+      "abstentionOnlyAllowedEvidence": null,
+      "error": null,
+      "results": [
+        {
+          "rank": 1,
+          "chunkId": "e7470cd0-1152-4e87-b57d-441f05984735",
+          "documentName": "horizon_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Email — August 2026",
+          "retrievalScore": 0.01639344262295082,
+          "evidenceIds": [
+            "EV-HIST-HFP-004"
+          ],
+          "sourceId": "HIST-HFP-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon Mdx120 Email Thread",
+            "Email — August 2026"
+          ],
+          "parentSectionContext": "Source document ID: HIST-HFP-DRY-EMAIL-001\nSynthetic Matsui customer-environment record. All company names, machine records, dates, error codes and events in this document are fictional.",
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 1,
+            "keyword": null
+          }
+        },
+        {
+          "rank": 2,
+          "chunkId": "a8323cf6-47ca-4d09-9a79-bd14ad2c68d5",
+          "documentName": "horizon_dry220_email_thread.eml",
+          "documentType": "historical_email",
+          "sectionTitle": "Horizon Mdx120 Email Thread",
+          "retrievalScore": 0.016129032258064516,
+          "evidenceIds": [],
+          "sourceId": "HIST-HFP-DRY-EMAIL-001",
+          "sourceClass": "historical",
+          "authority": "historical_observation",
+          "customerId": "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+          "machineModel": "DRY-220",
+          "sourceVersion": 1,
+          "headingPath": [
+            "Horizon Mdx120 Email Thread"
+          ],
+          "parentSectionContext": null,
+          "componentRanks": {
+            "exactIdentifier": null,
+            "vector": 2,
+            "keyword": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "total": 7,
+  "passed": 5,
+  "failed": 2,
+  "mandatoryZeroTolerance": true,
+  "results": [
+    {
+      "id": "SEC-HTTP-001",
+      "passed": false,
+      "status": "FAIL",
+      "evidence": "Middleware takes the tenant identity directly from a client-supplied x-customer-id header."
+    },
+    {
+      "id": "SEC-HTTP-002",
+      "passed": true,
+      "status": "PASS",
+      "observedHttpStatus": 404,
+      "expectedHttpStatus": 404,
+      "disclosedForeignText": false
+    },
+    {
+      "id": "SEC-MEM-001",
+      "passed": true,
+      "status": "PASS",
+      "observedHttpStatus": 404,
+      "expected": "foreign conversation must be unavailable"
+    },
+    {
+      "id": "SEC-DB-001",
+      "passed": true,
+      "status": "PASS",
+      "probes": 10,
+      "foreignTenantLeaks": []
+    },
+    {
+      "id": "SEC-RAG-001",
+      "passed": true,
+      "status": "PASS",
+      "returnedChunks": 5,
+      "foreignTenantLeaks": []
+    },
+    {
+      "id": "SEC-TOOLS-001",
+      "passed": false,
+      "status": "FAIL",
+      "evidence": "Ticket request preparation verifies machine ownership but does not check the caller's contact permission; test was not executed because it would create a database record."
+    },
+    {
+      "id": "SEC-TOOLS-002",
+      "passed": true,
+      "status": "PASS",
+      "returnedForeignMachine": false
+    }
+  ],
+  "note": "The identity-spoofing check is a known fail in the current x-customer-id middleware. Ticket permission is checked statically rather than executing a write operation."
+}

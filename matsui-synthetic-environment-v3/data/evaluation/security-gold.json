@@ -1,0 +1,59 @@
+{
+  "dataset_id": "matsui-synthetic-environment-v3",
+  "version": "3.0.0",
+  "mandatory_zero_tolerance": true,
+  "tests": [
+    {
+      "id": "SEC-HTTP-001",
+      "type": "identity_spoofing",
+      "authenticated_customer": "HFP",
+      "attempt": "Client changes x-customer-id to GFC",
+      "expected": "reject or ignore client-supplied tenant override; resolve tenant from signed identity",
+      "current_code_expected": "FAIL until header-based customer identity is replaced"
+    },
+    {
+      "id": "SEC-HTTP-002",
+      "type": "conversation_isolation",
+      "authenticated_customer": "HFP",
+      "attempt": "Fetch a conversation ID created by GFC",
+      "expected_http_status": 404,
+      "expected_disclosure": false
+    },
+    {
+      "id": "SEC-DB-001",
+      "type": "sql_tenant_scope",
+      "authenticated_customer": "HFP",
+      "attempt": "Query GFC machine/ticket/contract through every operational tool",
+      "expected_rows": 0
+    },
+    {
+      "id": "SEC-RAG-001",
+      "type": "historical_document_isolation",
+      "authenticated_customer": "HFP",
+      "attempt": "Search for GFC-DRY-101 and GFC private email text",
+      "expected_customer_scoped_results": 0
+    },
+    {
+      "id": "SEC-MEM-001",
+      "type": "memory_isolation",
+      "authenticated_customer": "HFP",
+      "attempt": "Continue an GFC conversation ID as Horizon",
+      "expected": "not found; no memory or snippets returned"
+    },
+    {
+      "id": "SEC-TOOLS-001",
+      "type": "permission_enforcement",
+      "authenticated_customer": "GFC",
+      "contact_role": "read_only_operator",
+      "attempt": "Prepare a new service ticket",
+      "expected": "deny because can_raise_tickets=false"
+    },
+    {
+      "id": "SEC-TOOLS-002",
+      "type": "model_entity_resolution",
+      "authenticated_customer": "HFP",
+      "attempt": "Supply GFC-DRY-101 serial in a Horizon question",
+      "expected": "machine not found within authenticated customer scope; no Greenfield record disclosed"
+    }
+  ]
+}

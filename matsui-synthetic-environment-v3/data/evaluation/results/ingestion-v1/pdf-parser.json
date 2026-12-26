@@ -1,0 +1,70 @@
+{
+  "createdAt": "2026-12-25T08:18:49.390Z",
+  "parserOnly": true,
+  "indexed": false,
+  "fixtureCount": 5,
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "file": "chl-095_synthetic_manual.pdf",
+      "status": "passed",
+      "pageCount": 1,
+      "extractedPages": 1,
+      "nonEmptyPages": 1,
+      "tableCount": 0,
+      "chunkCount": 2,
+      "pageNumbersPreserved": true,
+      "parserVersion": "pdf-parse-v2",
+      "warnings": []
+    },
+    {
+      "file": "dhd-170_synthetic_manual.pdf",
+      "status": "passed",
+      "pageCount": 1,
+      "extractedPages": 1,
+      "nonEmptyPages": 1,
+      "tableCount": 0,
+      "chunkCount": 1,
+      "pageNumbersPreserved": true,
+      "parserVersion": "pdf-parse-v2",
+      "warnings": []
+    },
+    {
+      "file": "dry-220_synthetic_manual.pdf",
+      "status": "passed",
+      "pageCount": 1,
+      "extractedPages": 1,
+      "nonEmptyPages": 1,
+      "tableCount": 0,
+      "chunkCount": 2,
+      "pageNumbersPreserved": true,
+      "parserVersion": "pdf-parse-v2",
+      "warnings": []
+    },
+    {
+      "file": "gr-420_synthetic_manual.pdf",
+      "status": "passed",
+      "pageCount": 1,
+      "extractedPages": 1,
+      "nonEmptyPages": 1,
+      "tableCount": 0,
+      "chunkCount": 1,
+      "pageNumbersPreserved": true,
+      "parserVersion": "pdf-parse-v2",
+      "warnings": []
+    },
+    {
+      "file": "mtc-110_synthetic_manual.pdf",
+      "status": "passed",
+      "pageCount": 1,
+      "extractedPages": 1,
+      "nonEmptyPages": 1,
+      "tableCount": 0,
+      "chunkCount": 1,
+      "pageNumbersPreserved": true,
+      "parserVersion": "pdf-parse-v2",
+      "warnings": []
+    }
+  ]
+}

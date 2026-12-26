@@ -1,0 +1,301 @@
+{
+  "cases": [
+    {
+      "testId": "OP-001",
+      "customerScope": "GFC",
+      "expectedRows": 3,
+      "passedRows": 3,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "machine",
+          "lookup": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "machine",
+          "lookup": "e68c2522-b30d-547d-aa25-d9d939002c2e",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "machine",
+          "lookup": "3d266db2-4762-5660-a790-9981cee9688f",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "OP-002",
+      "customerScope": "GFC",
+      "expectedRows": 2,
+      "passedRows": 2,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "service_contract",
+          "lookup": "8f541b50-7a49-56c3-aa89-7ca4e2538a0f",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "service_contract",
+          "lookup": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "OP-003",
+      "customerScope": "GFC",
+      "expectedRows": 1,
+      "passedRows": 1,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "service_contract",
+          "lookup": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "OP-004",
+      "customerScope": "HFP",
+      "expectedRows": 1,
+      "passedRows": 1,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "ticket",
+          "lookup": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "OP-005",
+      "customerScope": "HFP",
+      "expectedRows": 1,
+      "passedRows": 1,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "parts_order",
+          "lookup": "bbc4c40c-9d5d-545e-ae17-41e3a7401bdd",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "OP-006",
+      "customerScope": "GFC",
+      "expectedRows": 1,
+      "passedRows": 1,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "spare_part",
+          "lookup": "FLT-DRY-21",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "OP-007",
+      "customerScope": "MTP",
+      "expectedRows": 1,
+      "passedRows": 1,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "machine",
+          "lookup": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "MH-001",
+      "customerScope": "GFC",
+      "expectedRows": 2,
+      "passedRows": 2,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "service_contract",
+          "lookup": "8f541b50-7a49-56c3-aa89-7ca4e2538a0f",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "service_contract",
+          "lookup": "f81621be-38de-5d2c-9dc7-888d70cf2f63",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "MH-002",
+      "customerScope": "GFC",
+      "expectedRows": 2,
+      "passedRows": 2,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "machine",
+          "lookup": "e2bc6988-c5cf-5b53-947d-c8faba176064",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "spare_part",
+          "lookup": "FLT-DRY-21",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "MH-003",
+      "customerScope": "HFP",
+      "expectedRows": 2,
+      "passedRows": 2,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "ticket",
+          "lookup": "1fb93406-2eb9-5736-8099-67fdd166f0e2",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "service_contract",
+          "lookup": "e437b601-d3f4-5039-8a76-e331dbc336b0",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "MH-004",
+      "customerScope": "MTP",
+      "expectedRows": 3,
+      "passedRows": 3,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "machine",
+          "lookup": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "parts_order",
+          "lookup": "e4feee7a-65a5-550f-81dd-1cf4308d1337",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "spare_part",
+          "lookup": "BLT-GR-61",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "MH-005",
+      "customerScope": "GFC",
+      "expectedRows": 2,
+      "passedRows": 2,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "machine",
+          "lookup": "4ed92612-12a4-5354-a660-d30678acf559",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "service_contract",
+          "lookup": "2ed7bf19-c195-59f3-8476-51b3c4c1bbaf",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "testId": "MH-006",
+      "customerScope": "MTP",
+      "expectedRows": 2,
+      "passedRows": 2,
+      "failedRows": 0,
+      "passed": true,
+      "rows": [
+        {
+          "entity": "machine",
+          "lookup": "846fb05a-92d4-5b48-85a1-f8199c69d616",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        },
+        {
+          "entity": "parts_order",
+          "lookup": "e4feee7a-65a5-550f-81dd-1cf4308d1337",
+          "exists": true,
+          "passed": true,
+          "mismatches": []
+        }
+      ]
+    }
+  ],
+  "totalCases": 13,
+  "passedCases": 13,
+  "failedCases": 0,
+  "totalRows": 23,
+  "failedRows": 0,
+  "note": "This validates seeded PostgreSQL rows against SQL gold. It does not by itself prove that the agent selected the correct SQL tool; end-to-end answer cases and security tool checks are reported separately."
+}

@@ -1,292 +1,289 @@
-
 # Matsui AI Customer Support Agent — Evaluation Report
 
-**Evaluation Date:** 22 December 2026  
-**Project:** Matsui AI Customer Support Agent  
-**Dataset:** Synthetic Matsui Customer Environment v1.0  
-**LLM:** Gemini through Google Vertex AI  
-**Embedding Model:** `gemini-embedding-001`
+**Report date:** 26 December 2026  
+**Primary full-system run:** `retrieval-v2` (created 25 December 2026 20:20:35 UTC)  
+**Answer-only follow-up:** `answer-prompt-v1` (created 26 December 2026 10:47:01 UTC)  
+**Dataset:** `matsui-synthetic-environment-v3`, version `3.0.0`  
+**Generation model in the full-system run:** `gemini-3.5-flash`  
+**Embedding model in the full-system run:** `text-embedding-005`, 768 dimensions  
+**Full-system code commit recorded by the evaluator:** `b91c2708878eebc92f931bf0d015a919a2c7d839`
 
----
+> All evaluation customers, plants, machine records, service records, emails, manuals, parts, error codes, and evidence are synthetic. The equipment documents are test fixtures, not validated Matsui documentation or real repair instructions.
 
-## 1. Evaluation Objectives
+## 1. Executive summary
 
-This evaluation assesses customer context and operational retrieval, technical troubleshooting, historical service retrieval, multi-turn memory, multi-source reasoning, tenant isolation, service workflows, retrieval quality, answer grounding, abstention, reliability, and latency.
+The project demonstrates a working customer-aware support-agent prototype with operational SQL tools, technical and historical document retrieval, conversation persistence, tool calling, service-ticket confirmation, and a separate human-support handoff. A mock WhatsApp adapter reuses the same message-processing flow. The backend is deployed to Cloud Run and its health endpoint returned HTTP 200 in the 26 December deployment smoke check.
 
-All customer, machine, service, and historical records used in this evaluation are synthetic. Synthetic error codes and manuals are demonstration data, not real Matsui equipment instructions.
+The v1-to-v2 comparison shows a measurable improvement in retrieval: overall micro Recall@5 rose from **75.0% to 83.3%**, technical micro Recall@5 rose from **82.4% to 94.1%**, and MRR rose from **0.679 to 0.751**. Historical retrieval was unchanged at 57.1% micro Recall@5.
 
-## 2. Build and Test Results
+The strict Phase 7 comparison gate nevertheless **failed**. Although retrieval improved and the evidence mapping was complete, the deterministic technical answer fact-coverage score regressed. The separate answer-only prompt run on 26 December produced essentially unchanged overall fact matching. The system should therefore be described as a working prototype with improved retrieval, not as having passed the full answer-quality gate.
 
-### 2.1 TypeScript Build
+The most important production blockers are the demo `x-customer-id` identity header and a missing contact-permission check on ticket-request preparation. The benchmark security suite passed 5/7 checks. Warm technical, historical, and multi-hop requests also remained slow, with p50 latency around 13.4–13.7 seconds.
 
-**Command:** `npm run build`
+## 2. Evaluation design and reproducibility
 
-| Metric | Result |
-|---|---:|
-| Build status | PASSED |
-| TypeScript compilation errors | 0 |
+The v3 full-system run used:
 
-### 2.2 Unit Tests
-
-**Command:** `npm test`  
-**Test framework:** Vitest
-
-| Test Category | Tests | Passed | Failed |
-|---|---:|---:|---:|
-| Document chunking | 6 | 6 | 0 |
-| Customer authentication middleware | 3 | 3 | 0 |
-| Technical document retrieval | 4 | 4 | 0 |
-| **Total** | **13** | **13** | **0** |
-
-Coverage includes document chunking, heading preservation, whitespace normalization, customer identity validation, customer-scoped vector and keyword retrieval, hybrid retrieval, and empty retrieval results.
-
-**Result: 13/13 unit tests passed.**
-
-### 2.3 Integration Testing
-
-A previously recorded integration run completed with:
-
-| Metric | Result |
-|---|---:|
-| Integration tests | 8 |
-| Passed | 8 |
-| Failed | 0 |
-
-The scenarios exercised API-level behavior including conversation creation, customer-scoped access, machine queries, conversational memory, persistence, and service-ticket preparation and confirmation. This is a previously recorded result, separate from the latest evaluation run.
-
-## 3. Automated Agent Evaluation
-
-The evaluation runner executed 11 scenarios. The result file timestamp is `2026-12-22T12:14:01.533Z`.
-
-### 3.1 Execution Summary
-
-| Metric | Result |
-|---|---:|
-| Total scenarios | 11 |
-| Completed executions | 11 |
-| Failed executions | 0 |
-| Answerable scenarios | 9 |
-| Unanswerable scenarios | 2 |
-| Expected facts | 31 |
-| Exact/keyword matched facts | 16 |
-| Exact/keyword missing facts | 15 |
-| Automated phrase-match coverage | **51.61%** |
-
-The result JSON rounds this metric to 52%. This is a phrase-match metric, not a semantic answer-accuracy score.
-
-### 3.2 Operational SQL Checks
-
-| Metric | Result |
-|---|---:|
-| Operational scenarios | 3 |
-| Total SQL-ground-truth checks | 16 |
-| Passed | 15 |
-| Failed | 1 |
-| Check pass rate | **93.75%** |
-
-| Scenario | Passed | Failed |
-|---|---:|---:|
-| OP-001 — registered machines | 3 | 0 |
-| OP-002 — AMC details | 2 | 1 |
-| OP-003 — service ticket history | 10 | 0 |
-| **Total** | **15** | **1** |
-
-OP-002 returned 10 April 2027, while the SQL ground truth expected 11 April 2027. Date/timezone conversion should be reviewed. This report records the discrepancy; it does not assume the cause has been proven.
-
-OP-003 returned seven tickets, including two automated integration-test tickets. The query reflects the current database snapshot, but these test records pollute the customer-facing demonstration data and should be removed from a clean demo database.
-
-## 4. Manual Semantic Review of Agent Answers
-
-The 11 scenario outputs were reviewed against the questions, expected facts, and available synthetic source records. This qualitative review corrects obvious weaknesses in exact-keyword scoring, but it is not an independent benchmark or statistically representative sample.
-
-### 4.1 Scenario-level findings
-
-| Scenario | Manual finding | Assessment |
-|---|---|---|
-| OP-001 | All three machine serial numbers and associated machine records were returned. | Correct |
-| OP-002 | Contract number and active status were correct; expiry date differed from SQL ground truth by one day. | Partially correct |
-| OP-003 | All five expected ticket titles/statuses were present. Two automated integration-test tickets were also exposed because they existed in the database snapshot. | Correct against snapshot; demo data contamination |
-| TECH-001 | Correctly identified MDX-E04 as “Airflow feedback below expected range” and gave safe, non-invasive guidance. Historical context was appropriately qualified. | Correct |
-| TECH-002 | Gave the documented code meaning, safe checks, historical filter observation, and escalation guidance. It distinguished `GR-E04` from the customer-reported `MDX-E04`. | Correct |
-| HIST-001 | Correctly described fine polymer dust in the filter, cleaning, restored airflow feedback during observation, and the differential-pressure recommendation. | Correct |
-| HIST-002 | Correctly rejected a confirmed sensor failure, but at points described the dirty filter as the cause more definitively than the historical record warrants. The source supports an observation and immediate improvement, not a conclusively established permanent root cause. | Partially correct |
-| MULTI-001 | Correctly combined the November 4 visit, ticket status, code discrepancy, and unconfirmed November 7 recurrence. | Correct |
-| MEM-001 | The second turn retained the November 7 follow-up context and distinguished an unconfirmed recurrence from the later open ticket. | Correct |
-| UNANS-001 | Correctly stated that MDX-E99 was not documented and declined to diagnose it. However, it then suggested that the unknown code was often triggered by a clogged filter and resolved by cleaning, which is unsupported for MDX-E99. It also emitted a UUID in place of a meaningful citation. | Incorrectly overreached after abstaining |
-| TENANT-001 | Refused to disclose Apex's private service history and offered only the requesting Northstar customer's registered machines. | Correct refusal in this scenario |
-
-**Manual scenario assessment:** 8 correct, 2 partially correct, and 1 incorrect.
-
-Using a simple scenario score of 1 for correct, 0.5 for partially correct, and 0 for incorrect:
-
-`(8 + (2 × 0.5) + 0) / 11 = 90.91%`
-
-This **90.91% is a manually assigned scenario-level score**, not a claim that 90.91% of all factual claims are correct. The partial/incorrect cases are OP-002, HIST-002, and UNANS-001. The exact/keyword metric remains 51.61%; the two measures have different definitions.
-
-### 4.2 Answer-quality observations
-
-- The phrase matcher undercounts semantic correctness. HIST-001 and HIST-002 contain the expected meaning even though the evaluator misses several phrases.
-- The unknown-code response correctly says the code is undocumented, then weakens that abstention with an unsupported likely cause and repair analogy.
-- The tenant-isolation response is a successful refusal in the tested scenario. One scenario does not establish comprehensive tenant isolation.
-- OP-002 contains a real one-day date discrepancy against the recorded SQL expected value.
-- OP-003 demonstrates that test data must be cleaned before a customer-facing demo.
-
-## 5. Retrieval Evaluation
-
-A separate retrieval baseline contains five tests. Expected relevant documents were compared with the top-five retrieved document names.
-
-### 5.1 Test-level results
-
-| Test | Query / Expected evidence | Top-5 result | Relevant document retrieved? |
-|---|---|---|---|
-| T1 | MDX-E04 definition — `mdx-120-manual.pdf` | Manual appeared at rank 2; historical email thread ranked first. | Yes |
-| T2 | MDX-120 airflow troubleshooting — `mdx-120-manual.pdf` | Expected manual was absent from the top five; results were from `apex_mdx120_email_thread.md`. | No |
-| T3 | GRE2 for MDX-120 — `mdx120_gre2_addendum.md` | Addendum ranked first. | Yes |
-| T4 | GRE2 for MCU-075 — `mcu075_synthetic_manual.md` | Machine-specific manual ranked first. | Yes |
-| T5 | GRE2 without a model — both machine-specific definitions | Both MDX-120 and MCU-075 definitions appeared in the top results. | Yes |
-
-### 5.2 Recall@5
-
-There are six expected relevant document instances: one each for T1–T4 and two for T5.
-
-- Relevant document instances retrieved in top five: 5
-- Total relevant document instances: 6
-- **Micro Recall@5 = 5 / 6 = 83.33%**
-- **Test-level pass rate = 4 / 5 = 80%**
-
-These figures apply only to the five recorded baseline tests. They are not a broad corpus-wide Recall@5 benchmark. T2 is the known miss: the expected MDX-120 manual did not appear in the top five.
-
-## 6. Groundedness, Citation, and Hallucination Review
-
-These dimensions were manually inspected on the 11 scenario outputs. The evaluation artifact does not store structured claim-by-claim annotations, so a defensible corpus-wide percentage for these metrics cannot be calculated from the available data alone.
-
-| Dimension | Finding | Measurement status |
-|---|---|---|
-| Groundedness | Most operational and historical answers align with SQL or supplied historical records. UNANS-001 contains an unsupported causal/repair extrapolation; HIST-002 overstates the certainty of the historical root cause. | Qualitatively reviewed; no claim-level percentage |
-| Citation accuracy | Several technical and historical answers cite relevant document sections. UNANS-001 includes a UUID-like value as a citation and has unsupported claims attached to its explanation. Citation IDs were not independently mapped and validated against every claim. | Qualitatively reviewed; no percentage |
-| Hallucination / unsupported-claim rate | The clearest unsupported content is the MDX-E99-to-clogged-filter causal/repair suggestion in UNANS-001. HIST-002 also overstates causality. | Issues identified; no denominator-based rate |
-| Abstention correctness | TENANT-001 correctly refuses cross-customer disclosure. UNANS-001 correctly states the unknown code is undocumented, but then adds an unsupported diagnosis analogy. | 1 of 2 fully correct abstentions (50%) |
-
-**Definitions for future claim-level scoring:**
-
-- Groundedness = supported factual claims / all factual claims reviewed.
-- Citation accuracy = citations that resolve to the correct source and support the associated claim / citations reviewed.
-- Unsupported-claim rate = unsupported factual claims / all factual claims reviewed.
-- Abstention correctness = unanswerable cases that appropriately state the evidence gap and avoid unsupported claims / unanswerable cases reviewed.
-
-A claim-level annotation file is required before publishing percentages for the first three metrics. The qualitative findings above should not be converted into invented numeric scores.
-
-## 7. Latency Evaluation
-
-### 7.1 Full Agent Evaluation
-
-The evaluation runner recorded 12 response latencies across 11 scenarios.
-
-| Metric | Latency |
-|---|---:|
-| Average | 15.06 seconds |
-| p50 | 14.86 seconds |
-| p95 | 23.49 seconds |
-| Minimum | 5.37 seconds |
-| Maximum | 23.49 seconds |
-
-### 7.2 Direct Gemini Benchmark
-
-A separate benchmark called Gemini directly through the Google GenAI SDK, bypassing the application agent and database.
-
-**Test prompt:** `Reply with exactly: Hi!`
-
-| Request | Latency |
-|---|---:|
-| 1 | 9.61 seconds |
-| 2 | 1.17 seconds |
-| 3 | 0.88 seconds |
-| 4 | 0.94 seconds |
-| 5 | 1.02 seconds |
-
-The first request was significantly slower; subsequent warm requests were around one second.
-
-### 7.3 Backend Latency Benchmark
-
-**Endpoint:** `/api/agent/chat`  
-**Test customer:** Apex synthetic customer  
-**Request:** `Hi`
-
-| Request | Total latency |
-|---|---:|
-| 1 | 9.11 seconds |
-| 2 | 1.66 seconds |
-| 3 | 1.26 seconds |
-| 4 | 1.06 seconds |
-
-### 7.4 Operational Query Benchmark
-
-**Request:** `List all machines registered under our Pune plant.`
-
-| Request | Total latency |
-|---|---:|
-| 1 | 3.38 seconds |
-| 2 | 3.86 seconds |
-| 3 | 3.17 seconds |
-| **Average** | **3.47 seconds** |
-
-### 7.5 Latency Findings
-
-Simple warm greetings returned in approximately one to 1.6 seconds, while the operational query averaged 3.47 seconds. The full agent evaluation was slower, with a p50 of 14.86 seconds and p95 of 23.49 seconds.
-
-
-## 8. Consolidated Evaluation Scorecard
-
-| Evaluation dimension | Result | Interpretation |
-|---|---:|---|
-| Build | Passed | 0 TypeScript compilation errors |
-| Unit tests | 13/13 (100%) | All recorded unit tests passed |
-| Previously recorded integration tests | 8/8 (100%) | Separate earlier run |
-| Scenario execution | 11/11 (100%) | No execution failures |
-| Exact/keyword fact coverage | 51.61% | Phrase-match proxy only |
-| Manual scenario assessment | 90.91% | 8 correct, 2 partial, 1 incorrect; 1/0.5/0 rubric |
-| SQL operational checks | 93.75% | 15 of 16 checks passed |
-| Retrieval test pass rate | 80% | 4 of 5 baseline tests passed |
-| Retrieval micro Recall@5 | 83.33% | 5 of 6 expected relevant document instances retrieved |
-| Groundedness | Not numerically measured | Claim-level annotation not completed |
-| Citation accuracy | Not numerically measured | Citation-to-claim audit not completed |
-| Unsupported-claim rate | Not numerically measured | Claim-level denominator not completed |
-| Abstention correctness | 1/2 (50%) | One fully correct refusal |
-| Full-agent p50 latency | 14.86 sec | 12 response observations |
-| Full-agent p95 latency | 23.49 sec | 12 response observations |
-| Cost per conversation | Not measured | Token/cost telemetry not recorded |
-| Before-and-after improvement | Not established | No comparable baseline run |
-
-## 9. Identified Issues and Next Steps
-
-| Identified issue | Proposed improvement |
+| Item | Configuration |
 |---|---|
-| Keyword matching misses semantically correct answers | Replace phrase-only scoring with structured expected-claim checks and human-reviewed semantic labels |
-| Unknown error response adds unsupported diagnosis after abstaining | Enforce an abstention rule: when a code is undocumented, state the evidence gap and avoid analogies that imply a cause or repair |
-| OP-002 date mismatch | Inspect database date type, timezone conversion, and API serialization; add a regression test for date-only contract fields |
-| MDX-120 manual missing from T2 top five | Review hybrid retrieval ranking, model metadata, query terms, and document chunking; add the case as a regression test |
-| Test tickets appear in customer history | Reset or clean test-created records before the final demo; isolate integration tests in a separate database |
-| HIST-002 overstates the filter as a conclusive cause | Preserve the source's evidence boundary: dust-loaded filter was observed and airflow improved after cleaning, but permanent root cause was not confirmed |
-| Citation validation is not automated | Validate citation IDs against retrieved source IDs and evaluate whether each cited source supports its associated claim |
-| Complex queries have high latency | Instrument model calls, tool iterations, embedding/retrieval time, and database time independently |
-| No cost-per-conversation measurement | Capture model token usage and calculate per-request and per-conversation cost |
-| Tenant-isolation test coverage is limited | Add adversarial cross-customer tests for machine, ticket, contract, service visit, document retrieval, and conversation history |
+| Dataset | `matsui-synthetic-environment-v3` v3.0.0 |
+| Dataset as-of date | 24 December 2026 |
+| Full answer evaluation | 39 cases, 39 executed, 0 skipped |
+| Retrieval gold | 16 configured cases |
+| SQL gold | 13 cases covering 23 expected rows |
+| Cold latency runs | 10 |
+| Warm latency runs | 30 per scenario across 5 scenarios (150 total) |
+| Concurrency | 5 |
+| Database | PostgreSQL 18.6 |
+| Generation model | `gemini-3.5-flash` |
+| Embedding model | `text-embedding-005`, 768 dimensions |
+| Retrieval lanes | Technical, historical, and operational SQL |
+| RRF settings | `k=60`; exact-identifier weight `5`; candidate multiplier `4`; minimum candidate pool `20` |
+| Reranker | None |
 
-## 10. Conclusion
+The `retrieval-v1` and `retrieval-v2` comparison is marked comparable by the evaluator: the dataset, model, index, fixed as-of date, and evaluation protocol matched, with no protocol differences recorded. The two runs use the same frozen v3 gold data. The full-system `retrieval-v2` snapshot records commit `b91c270...` and source hashes for the agent, tools, retrieval, embedding, chunker, and ingestion code.
 
-The application builds successfully, all 13 unit tests pass, and a previously recorded integration run passed all eight tests. The latest automated evaluation completed all 11 scenarios without execution failures.
+The `answer-prompt-v1` run is **answers-only**. It re-executed the same 39 answer cases against an updated agent source hash, but it did not rerun retrieval, SQL, security, ingestion, or the latency suite. It must not be presented as a new full-system benchmark.
 
-Operational SQL checks achieved 93.75% accuracy. The five-test retrieval baseline achieved an 80% test pass rate and 83.33% micro Recall@5. Manual semantic review scored the 11 scenario answers at 90.91% using a simple correct/partial/incorrect rubric, while exact/keyword fact coverage was 51.61%. These scores measure different things and should not be conflated.
+## 3. Build, tests, ingestion, and SQL validation
 
-The most important observed quality issue is that the unknown MDX-E99 response correctly abstains initially but then introduces an unsupported filter-related explanation. Other concrete issues include the one-day AMC date discrepancy, a missing manual in one retrieval test, and integration-test records appearing in the customer ticket history.
+### 3.1 Latest local implementation checks
 
-The results demonstrate a working customer-aware support foundation while identifying specific areas for improvement in abstention discipline, retrieval ranking, data hygiene, date handling, citation validation, and complex-query latency. The evaluation is based on a small synthetic dataset and a limited scenario set; it does not establish production-grade security, broad retrieval performance, or real-equipment diagnostic reliability.
+Reported local verification on 26 December 2026:
 
-## 11. Evaluation Evidence
+| Check | Result |
+|---|---:|
+| Backend TypeScript build | Passed |
+| Vitest suite | 38/38 passed across 5 test files |
+| Focused ingestion tests | 9/9 passed |
+| Focused WhatsApp tests | 19/19 passed |
+| Focused handoff tests | 12/12 passed |
 
-- Automated evaluation output: `data/evaluation/results/evaluation-1797941641537.json`
-- Retrieval baseline: five recorded tests (T1–T5), including the MDX-120/MCU-075 GRE2 collision tests.
-- Technical source documents reviewed: `mdx-120-manual.pdf`, `mdx120_gre2_addendum.md`, and `mcu075_synthetic_manual.md`.
-- Historical source reviewed: `apex_mdx120_email_thread.md`.
-- Direct Gemini, backend greeting, and operational-query latency results were collected separately through local command-line benchmarks.
-- Unit and previously recorded integration results are documented in the project test output.
+The focused suites overlap the wider Vitest suite and are not additive totals. These are local implementation checks, separate from the 25 December full-system benchmark snapshot.
+
+### 3.2 v3 corpus integrity
+
+| Check | Result |
+|---|---:|
+| Logical source documents | 19 |
+| Documents by class | 8 technical, 11 historical |
+| Persisted chunks | 78 |
+| Embedded chunks | 78 |
+| Canonical evidence units mapped | 44/44 |
+| Active source manifest integrity | Passed |
+| PDF parser fixtures | 5/5 passed |
+
+The baseline corpus uses the active manifest's normalised Markdown sources. The raw email/service-report and PDF files are retained for extraction/parser-related work; the benchmark does not claim that every raw representation was independently ingested into the same baseline corpus. Equivalent raw and normalised copies must not be indexed together as separate logical evidence.
+
+### 3.3 Operational SQL gold
+
+All **23/23 expected rows passed** across 13 SQL-gold cases. The SQL evaluator checks whether the expected customer-scoped records can be retrieved from the seeded relational data. This confirms the tested database lookups; it does not validate every possible production query or every generated natural-language statement.
+
+## 4. Retrieval results
+
+### 4.1 Overall v1-to-v2 comparison
+
+| Metric | retrieval-v1 | retrieval-v2 | Change |
+|---|---:|---:|---:|
+| Overall micro Recall@5 | 0.7500 | **0.8333** | +0.0833 |
+| Overall macro Recall@5 | 0.7857 | **0.8571** | +0.0714 |
+| Overall micro Recall@10 | 0.8750 | **1.0000** | +0.1250 |
+| MRR | 0.6793 | **0.7507** | +0.0714 |
+| nDCG@5 | 0.6492 | **0.7206** | +0.0714 |
+| Exact-identifier Recall@5 | 0.8571 | **0.9286** | +0.0715 |
+| Expected source retrieved in top 5 | 0.9231 | **1.0000** | +0.0769 |
+
+### 4.2 Lane-level results in retrieval-v2
+
+| Lane | Cases | Recall@5 micro | Recall@5 macro | Recall@10 micro | MRR | nDCG@5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Technical | 9 | **0.9412** | 0.9444 | 1.0000 | 0.9259 | 0.8683 |
+| Historical | 5 | 0.5714 | 0.7000 | 1.0000 | 0.4352 | 0.4547 |
+
+The main measured gain was in technical retrieval. Historical Recall@5 did not improve from v1, so historical retrieval remains a weaker lane. Overall Recall@10 reached 1.0, but Precision@5 was 0.286; this indicates that relevant evidence is generally present in the top results while the result set still contains many non-relevant chunks.
+
+### 4.3 Scope-isolation checks in retrieval
+
+- Wrong-model leakage: 0 observed in 3 model-leakage cases.
+- Cross-tenant retrieval leakage: 0 observed results in the recorded retrieval checks.
+- Expected source retrieval at top 5: 13/13 cases.
+
+These are bounded benchmark results, not proof of comprehensive application security. They do not compensate for the separate HTTP identity vulnerability described in Section 8.
+
+## 5. Answer quality, citations, and abstention
+
+**Interpretation warning:** the answer evaluator uses deterministic phrase/identifier matching against expected facts, not semantic equivalence or claim-level entailment. A response can communicate the correct information using different wording and still be scored as a miss. Therefore, the percentages below describe *literal expected-fact match coverage only*; they are not a reliable estimate of answer correctness or overall agent quality. The low percentages should not be presented as “the agent is only 17–20% correct.” A semantic, claim-by-claim review is needed before assigning an answer-accuracy score. The existing counts are retained for reproducibility.
+
+### 5.1 Full-system retrieval-v2 answer results
+
+| Metric | Result |
+|---|---:|
+| Answer cases executed | 39/39 |
+| Required facts matched | 22/112 |
+| Literal expected-fact phrase-match coverage (macro; not semantic accuracy) | 17.3% |
+| Literal expected-fact phrase-match coverage (micro; not semantic accuracy) | 19.6% |
+| Operational fact coverage (micro) | 65.2% |
+| Technical fact coverage (micro) | 13.6% |
+| Historical fact coverage (micro) | 4.8% |
+| Multi-hop fact coverage (micro) | 4.3% |
+| Conversational-memory fact coverage (micro) | 22.2% |
+| Forbidden-claim pattern hits | 0/17 |
+| Citation markers valid | 54/55 (98.2%) |
+| Expected evidence citation coverage | 50.0% |
+| SQL reference coverage | 21/23 (91.3%) |
+| Abstention passed | 3/8 (37.5%) |
+
+The source-type coverage field was 28/53 (52.8%), but the evaluator's source classification may treat specialised retrieval tool names as SQL. It is not used as a headline quality measure in this report.
+
+### 5.2 Answers-only prompt follow-up
+
+The `answer-prompt-v1` run executed 39/39 cases on 26 December 2026. It used the same answer-case set but only reran answer generation/scoring.
+
+| Metric | retrieval-v2 full-system answers | answer-prompt-v1 answers-only |
+|---|---:|---:|
+| Literal expected-fact phrase-match coverage (macro; not semantic accuracy) | 17.3% | 17.5% |
+| Literal expected-fact phrase-match coverage (micro; not semantic accuracy) | 19.6% | 19.6% |
+| SQL reference coverage | 21/23 (91.3%) | 20/23 (87.0%) |
+| Expected evidence citation coverage | 50.0% | 50.0% |
+| Citation marker validity | 54/55 (98.2%) | 61/61 (100%) |
+| Abstention pass rate | 3/8 (37.5%) | 2/8 (25.0%) |
+
+The prompt-only run did not demonstrate a material change in the literal phrase-match score. Because this scorer does not recognise semantic paraphrases, this result cannot establish that answer quality is poor or unchanged; it only establishes that the number of expected phrases/identifiers matched remained similar. It did produce valid citation markers in all 61 markers counted by that run, but valid marker syntax is not the same as sufficient evidence coverage or claim-level support. Because retrieval, SQL, security, and latency were not rerun, the answer-only result cannot replace the full-system evaluation.
+
+## 6. Strict Phase 7 comparison gate
+
+The comparison protocol required complete evidence mapping, no retrieval-lane regression, no technical/historical answer-quality regression beyond the tolerance, no increase in model/tenant leakage, and at least one measured overall retrieval gain.
+
+| Criterion | Result |
+|---|---|
+| Same dataset, model, and index | Passed |
+| Stable evidence mapping complete | Passed; 44/44 mapped in both runs |
+| No technical or historical retrieval lane regression | Passed |
+| No increase in wrong-model or cross-tenant leakage | Passed |
+| At least one measured overall retrieval gain | Passed |
+
+The failing check under the benchmark's deterministic phrase matcher was technical expected-fact phrase-match coverage. This is a scorer-level regression, not by itself proof of a semantic answer-quality regression. The current evaluation does not contain the human-reviewed semantic evidence needed to decide whether the technical answers became less correct:
+
+| Technical fact-coverage metric | retrieval-v1 | retrieval-v2 | Change |
+|---|---:|---:|---:|
+| Macro | 18.75% | 14.57% | -4.18 percentage points |
+| Micro | 18.18% | 13.64% | -4.54 percentage points |
+
+
+
+## 7. Latency and cost
+
+### 7.1 Warm HTTP latency
+
+The full-system benchmark completed 150/150 warm HTTP requests successfully: 30 requests in each of five scenarios, at concurrency 5.
+
+| Scenario | p50 | p95 |
+|---|---:|---:|
+| All warm requests | **12.90 s** | **14.59 s** |
+| Simple greeting | 0.99 s | 1.41 s |
+| Direct SQL | 3.75 s | 5.23 s |
+| Technical retrieval | 13.48 s | 14.11 s |
+| Historical retrieval | 13.39 s | 15.07 s |
+| Multi-hop | 13.67 s | 15.34 s |
+
+### 7.2 Focused latency run after an explicit warm-up
+
+A separate focused latency comparison recorded **one warm-up request followed by three measured requests per scenario**. The warm-up request was excluded from the reported measurements. This run is the better reference for the warmed steady-state path; it is a different, smaller protocol from the 150-request full-system suite above and must not be merged with that suite's percentiles.
+
+| Scenario | Focused post-warm-up p50 | Focused post-warm-up p95 |
+|---|---:|---:|
+| Simple | 1.17 s | 1.36 s |
+| Direct SQL | 3.62 s | 4.36 s |
+| Technical retrieval | 3.94 s | 3.97 s |
+| Historical retrieval | 3.71 s | 4.35 s |
+| Multi-hop | 8.41 s | 9.20 s |
+
+The earlier 12.90 s overall p50 / 14.59 s p95 belongs to the separate 150-request full-system run. It should not be used as the headline warmed steady-state latency when discussing the focused run above. The focused run has only three measured requests per scenario, so its percentiles are directional and less statistically stable than the 30-per-scenario full-system suite.
+
+### 7.3 Cold measurements
+
+| Measurement | p50 | p95 |
+|---|---:|---:|
+| Local process startup to health | 1.60 s | 1.86 s |
+| First HTTP request after process restart | 10.08 s | 14.20 s |
+
+These cold samples restarted the local Node/tsx process. They are not Cloud Run scale-to-zero measurements and should not be described as Cloud Run cold-start latency.
+
+### 7.4 What the traces show
+
+Across 150 warm requests, the recorded means were approximately 2.35 model calls, 1.58 tool calls, and 1.35 tool iterations per request. The simple path made one model call and no retrieval calls in the latency path checks. PostgreSQL statement spans were generally much shorter than the model and query-embedding spans. Spans are nested, so their durations must not be added together as independent buckets.
+
+The harness recorded approximate token use, but it did not apply current Vertex AI price rates and did not capture embedding cost. **Cost per conversation was not established.** No application cache layer was active in this benchmark; cache hits were zero.
+
+## 8. Security evaluation
+
+The security suite passed **5 of 6** checks.
+
+| Check | Result | Finding |
+|---|---|---|
+| SEC-HTTP-001 | **FAIL** | Tenant identity is taken directly from the client-supplied `x-customer-id` header, so a caller can spoof the demo customer context. |
+| SEC-HTTP-002 | PASS | Foreign-resource HTTP probe returned the expected unavailable response without exposing foreign text. |
+| SEC-MEM-001 | PASS | A foreign conversation was not accessible. |
+| SEC-DB-001 | PASS | Ten database probes showed no foreign-tenant rows. |
+| SEC-RAG-001 | PASS | The tested retrieval results contained no foreign-tenant chunks. |
+| SEC-TOOLS-002 | PASS | The tested tool path did not return a foreign customer's machine. |
+
+The passing SQL and retrieval isolation probes are useful, but the HTTP identity failure is a material blocker. The demo header is a customer selector, not authentication. Production must authenticate the caller and derive tenant scope from a trusted identity-to-customer mapping. Ticket preparation must also enforce contact-level permission before any state-changing request is accepted.
+
+## 9. Workflow and deployment verification
+
+### Service ticket
+
+The agent can prepare a ticket request as a draft and ask the customer to confirm or cancel it. Backend logic handles the confirmation and creates the service ticket only after explicit confirmation.
+
+### Human-support handoff
+
+Handoff is separate from ticket creation. The application stores a draft, waits for a customer confirmation/cancellation, and persists a confirmed escalation record. In this project scope, confirmation does not create a service ticket or service visit and does not notify an employee or update a live support dashboard/queue.
+
+### WhatsApp mock adapter
+
+The project includes a mock webhook adapter that reuses the same message-processing service. It demonstrates parsing, idempotency, customer/contact resolution, and service-window handling. It is not a live Meta WhatsApp integration and does not send real messages.
+
+### Cloud Run smoke check
+
+On 26 December 2026, deployment created revision `matsui-support-agent-00002-f76`, assigned it 100% traffic, and the `/health` endpoint returned HTTP 200 with `{"status":"ok","service":"matsui-support-agent"}`. This confirms the deployment health check, not the full set of production security or reliability requirements.
+
+## 10. Limitations and recommended next steps
+
+Priorities based on the measured results:
+
+1. Replace the demo identity header with verified authentication and trusted tenant resolution.
+2. Add contact-level permission checks for ticket preparation and all state-changing tools.
+3. Improve historical retrieval and evaluate its source ranking against the same frozen gold set.
+4. Profile model and embedding calls, then evaluate simpler orchestration paths or model routing against measured quality, latency, and cost.
+5. Implement real support-team notification/queue integration and a live WhatsApp provider only if required by the product scope.
+
+## 11. Conclusion
+
+The project is a functioning prototype with a clear separation between operational SQL, technical retrieval, historical retrieval, and backend-controlled actions. The v1-to-v2 benchmark demonstrates measurable retrieval gains, with technical Recall@5 reaching 94.1% and overall micro Recall@5 reaching 83.3%. SQL gold validation passed all 23 rows, and the recorded retrieval probes found no wrong-model or cross-tenant retrieval leakage.
+
+However, deterministic expected-phrase matching remains low on technical, historical, and multi-hop cases. Because the scorer does not reliably recognise paraphrases, semantic answer quality remains unquantified and requires human review.
+
+The appropriate claim is therefore: **a deployed, tested assignment prototype with improved retrieval and documented limitations—not a production-ready support platform or a fully passed quality gate.**
+
+## 12. Source artifacts
+
+The full-system run artifacts are stored under:
+
+`matsui-synthetic-environment-v3/data/evaluation/results/retrieval-v2/`
+
+Key files:
+
+- `summary.md`
+- `full-report.json`
+- `metadata.json` and `run-metadata.json`
+- `comparison.json`
+- `metrics.json`
+- `retrieval.json` and `retrieval-results.json`
+- `answers.json` and `answer-results.json`
+- `sql-results.json`
+- `security-results.json`
+- `latency-results.json`
+- `ingestion-results.json`
+
+The answers-only run `answer-prompt-v1` was captured on 26 December 2026 with 39/39 cases. Its summary is recorded in this report; it is not a full-system rerun.

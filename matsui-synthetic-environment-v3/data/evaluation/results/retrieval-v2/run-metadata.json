@@ -1,0 +1,50 @@
+{
+  "evaluatorVersion": "phase2-evaluation-1.1.0-phase7",
+  "runName": "retrieval-v2",
+  "createdAt": "2026-12-25T20:20:35.309Z",
+  "datasetId": "matsui-synthetic-environment-v3",
+  "datasetVersion": "3.0.0",
+  "datasetAsOfDate": "2026-12-24",
+  "manifestSha256": "16dbe52f1e9a926733cb4c51c2010c59ce6997e4496b55cda6d6da4251476821",
+  "gitCommit": "b91c2708878eebc92f931bf0d015a919a2c7d839",
+  "nodeVersion": "v26.15.1",
+  "platform": "win32-x64",
+  "databaseName": "matsui_support",
+  "postgresVersion": "18.6",
+  "geminiModel": "gemini-3.5-flash",
+  "embeddingModel": "text-embedding-005",
+  "embeddingTaskType": "RETRIEVAL_QUERY / RETRIEVAL_DOCUMENT",
+  "embeddingLocation": "asia-south1",
+  "embeddingDimensions": 768,
+  "retrievalConfiguration": {
+    "rrfK": 60,
+    "exactIdentifierWeight": 5,
+    "candidateMultiplier": 4,
+    "minimumCandidatePool": 20,
+    "reranker": "none",
+    "lanes": [
+      "technical",
+      "historical",
+      "operational_sql"
+    ]
+  },
+  "sourceFileSha256": {
+    "src/agent/agent.ts": "43c3dcf4c6b5dd4fa1104bbde5a494412f16e38df95f2edc1f17cee62075330a",
+    "src/agent/tools.ts": "33eedb1fb8d4a8382af742f867c41ecd348aa0a81030aa34e35674af74a63d2d",
+    "src/retrieval/retrieval.ts": "fb8cb2c3d12a541b2a46eee657e668a1e8b58ef22426e9ba90822e3837d55d4d",
+    "src/ingestion/embeddings.ts": "1b55befe682a41f7dcdf75478c60e7b20f35bff9296d96e3e420ad9bdb56dfaa",
+    "src/ingestion/chunker.ts": "97dfcbb702d56900bc5b2b212ce6b1ed25ca0526ce9b84aedf3fbda263235884",
+    "src/ingestion/ingest-historical.ts": "2c52e15a97f996c803fb024cd2827d7b39fbe938c846307e64b1db92d2b31413",
+    "src/ingestion/ingest-pdf.ts": "c0df201f23928af59841631ad7be33cf0d9f234ac02a021e2a4679575298eeab"
+  },
+  "fixedAsOfDate": "2026-12-24",
+  "answerEvaluationCases": 39,
+  "retrievalGoldCases": 16,
+  "sqlGoldCases": 13,
+  "coldRuns": 10,
+  "warmRunsPerLatencyScenario": 30,
+  "latencyScenarios": 5,
+  "concurrency": 5,
+  "readOnlyEvaluationServer": true,
+  "commitShaCapturedLocally": true
+}

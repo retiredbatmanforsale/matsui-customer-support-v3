@@ -1,0 +1,482 @@
+{
+  "connection": {
+    "database_name": "matsui_support",
+    "postgres_version": "18.6",
+    "database_size": "11 MB",
+    "shared_buffers": "128MB",
+    "work_mem": "4MB",
+    "max_connections": "100"
+  },
+  "extensions": [
+    {
+      "extname": "pgcrypto",
+      "extversion": "1.4"
+    },
+    {
+      "extname": "plpgsql",
+      "extversion": "1.0"
+    },
+    {
+      "extname": "vector",
+      "extversion": "0.8.7"
+    }
+  ],
+  "pool": {
+    "totalCount": 1,
+    "idleCount": 1,
+    "waitingCount": 0,
+    "configuredMax": 10
+  },
+  "tableStats": [
+    {
+      "table_name": "document_chunks",
+      "estimated_rows": "74",
+      "total_size": "784 kB"
+    },
+    {
+      "table_name": "conversation_messages",
+      "estimated_rows": "410",
+      "total_size": "424 kB"
+    },
+    {
+      "table_name": "tickets",
+      "estimated_rows": "19",
+      "total_size": "192 kB"
+    },
+    {
+      "table_name": "service_visits",
+      "estimated_rows": "18",
+      "total_size": "144 kB"
+    },
+    {
+      "table_name": "machines",
+      "estimated_rows": "15",
+      "total_size": "128 kB"
+    },
+    {
+      "table_name": "service_contracts",
+      "estimated_rows": "22",
+      "total_size": "112 kB"
+    },
+    {
+      "table_name": "conversations",
+      "estimated_rows": "211",
+      "total_size": "112 kB"
+    },
+    {
+      "table_name": "support_interactions",
+      "estimated_rows": "11",
+      "total_size": "96 kB"
+    },
+    {
+      "table_name": "contacts",
+      "estimated_rows": "9",
+      "total_size": "80 kB"
+    },
+    {
+      "table_name": "customers",
+      "estimated_rows": "3",
+      "total_size": "64 kB"
+    },
+    {
+      "table_name": "plants",
+      "estimated_rows": "6",
+      "total_size": "64 kB"
+    },
+    {
+      "table_name": "parts_orders",
+      "estimated_rows": "12",
+      "total_size": "64 kB"
+    },
+    {
+      "table_name": "machine_part_compatibility",
+      "estimated_rows": "15",
+      "total_size": "64 kB"
+    },
+    {
+      "table_name": "spare_parts",
+      "estimated_rows": "15",
+      "total_size": "48 kB"
+    },
+    {
+      "table_name": "service_locations",
+      "estimated_rows": "3",
+      "total_size": "48 kB"
+    },
+    {
+      "table_name": "parts_order_items",
+      "estimated_rows": "12",
+      "total_size": "48 kB"
+    },
+    {
+      "table_name": "inventory",
+      "estimated_rows": "45",
+      "total_size": "40 kB"
+    },
+    {
+      "table_name": "service_ticket_requests",
+      "estimated_rows": "0",
+      "total_size": "24 kB"
+    }
+  ],
+  "relevantIndexes": [
+    {
+      "indexname": "document_chunks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX document_chunks_pkey ON public.document_chunks USING btree (id)"
+    },
+    {
+      "indexname": "idx_document_chunks_customer_type",
+      "indexdef": "CREATE INDEX idx_document_chunks_customer_type ON public.document_chunks USING btree (customer_id, document_type)"
+    },
+    {
+      "indexname": "idx_document_chunks_metadata",
+      "indexdef": "CREATE INDEX idx_document_chunks_metadata ON public.document_chunks USING gin (metadata)"
+    },
+    {
+      "indexname": "idx_document_chunks_model",
+      "indexdef": "CREATE INDEX idx_document_chunks_model ON public.document_chunks USING btree (machine_model)"
+    },
+    {
+      "indexname": "idx_document_chunks_search",
+      "indexdef": "CREATE INDEX idx_document_chunks_search ON public.document_chunks USING gin (search_vector)"
+    },
+    {
+      "indexname": "idx_document_chunks_source_class",
+      "indexdef": "CREATE INDEX idx_document_chunks_source_class ON public.document_chunks USING btree (((metadata ->> 'sourceClass'::text)))"
+    },
+    {
+      "indexname": "idx_document_chunks_source_id",
+      "indexdef": "CREATE INDEX idx_document_chunks_source_id ON public.document_chunks USING btree (((metadata ->> 'sourceId'::text)))"
+    },
+    {
+      "indexname": "idx_machines_customer_status",
+      "indexdef": "CREATE INDEX idx_machines_customer_status ON public.machines USING btree (customer_id, status)"
+    },
+    {
+      "indexname": "idx_machines_installation_date",
+      "indexdef": "CREATE INDEX idx_machines_installation_date ON public.machines USING btree (installation_date)"
+    },
+    {
+      "indexname": "idx_machines_serial_number",
+      "indexdef": "CREATE INDEX idx_machines_serial_number ON public.machines USING btree (serial_number)"
+    },
+    {
+      "indexname": "machines_pkey",
+      "indexdef": "CREATE UNIQUE INDEX machines_pkey ON public.machines USING btree (id)"
+    },
+    {
+      "indexname": "uq_machines_customer_id_id",
+      "indexdef": "CREATE UNIQUE INDEX uq_machines_customer_id_id ON public.machines USING btree (customer_id, id)"
+    },
+    {
+      "indexname": "uq_machines_customer_plant_id",
+      "indexdef": "CREATE UNIQUE INDEX uq_machines_customer_plant_id ON public.machines USING btree (customer_id, plant_id, id)"
+    },
+    {
+      "indexname": "uq_machines_manufacturer_serial",
+      "indexdef": "CREATE UNIQUE INDEX uq_machines_manufacturer_serial ON public.machines USING btree (manufacturer, serial_number)"
+    },
+    {
+      "indexname": "idx_parts_orders_customer_status",
+      "indexdef": "CREATE INDEX idx_parts_orders_customer_status ON public.parts_orders USING btree (customer_id, status, ordered_at DESC)"
+    },
+    {
+      "indexname": "parts_orders_order_number_key",
+      "indexdef": "CREATE UNIQUE INDEX parts_orders_order_number_key ON public.parts_orders USING btree (order_number)"
+    },
+    {
+      "indexname": "parts_orders_pkey",
+      "indexdef": "CREATE UNIQUE INDEX parts_orders_pkey ON public.parts_orders USING btree (id)"
+    },
+    {
+      "indexname": "idx_service_contracts_customer_machine",
+      "indexdef": "CREATE INDEX idx_service_contracts_customer_machine ON public.service_contracts USING btree (customer_id, machine_id)"
+    },
+    {
+      "indexname": "idx_service_contracts_customer_status_end_date",
+      "indexdef": "CREATE INDEX idx_service_contracts_customer_status_end_date ON public.service_contracts USING btree (customer_id, status, end_date)"
+    },
+    {
+      "indexname": "idx_service_contracts_end_date",
+      "indexdef": "CREATE INDEX idx_service_contracts_end_date ON public.service_contracts USING btree (end_date)"
+    },
+    {
+      "indexname": "service_contracts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX service_contracts_pkey ON public.service_contracts USING btree (id)"
+    },
+    {
+      "indexname": "uq_service_contracts_contract_number",
+      "indexdef": "CREATE UNIQUE INDEX uq_service_contracts_contract_number ON public.service_contracts USING btree (contract_number)"
+    },
+    {
+      "indexname": "uq_service_contracts_customer_id_id",
+      "indexdef": "CREATE UNIQUE INDEX uq_service_contracts_customer_id_id ON public.service_contracts USING btree (customer_id, id)"
+    },
+    {
+      "indexname": "idx_tickets_created_at",
+      "indexdef": "CREATE INDEX idx_tickets_created_at ON public.tickets USING btree (created_at DESC)"
+    },
+    {
+      "indexname": "idx_tickets_customer_plant_machine",
+      "indexdef": "CREATE INDEX idx_tickets_customer_plant_machine ON public.tickets USING btree (customer_id, plant_id, machine_id)"
+    },
+    {
+      "indexname": "idx_tickets_customer_priority_status",
+      "indexdef": "CREATE INDEX idx_tickets_customer_priority_status ON public.tickets USING btree (customer_id, priority, status)"
+    },
+    {
+      "indexname": "idx_tickets_customer_status_created",
+      "indexdef": "CREATE INDEX idx_tickets_customer_status_created ON public.tickets USING btree (customer_id, status, created_at DESC)"
+    },
+    {
+      "indexname": "idx_tickets_error_code",
+      "indexdef": "CREATE INDEX idx_tickets_error_code ON public.tickets USING btree (error_code) WHERE (error_code IS NOT NULL)"
+    },
+    {
+      "indexname": "idx_tickets_plant_id",
+      "indexdef": "CREATE INDEX idx_tickets_plant_id ON public.tickets USING btree (plant_id)"
+    },
+    {
+      "indexname": "idx_tickets_resolved_at",
+      "indexdef": "CREATE INDEX idx_tickets_resolved_at ON public.tickets USING btree (resolved_at) WHERE (resolved_at IS NOT NULL)"
+    },
+    {
+      "indexname": "idx_tickets_status",
+      "indexdef": "CREATE INDEX idx_tickets_status ON public.tickets USING btree (status)"
+    },
+    {
+      "indexname": "tickets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX tickets_pkey ON public.tickets USING btree (id)"
+    },
+    {
+      "indexname": "uq_tickets_customer_machine_id",
+      "indexdef": "CREATE UNIQUE INDEX uq_tickets_customer_machine_id ON public.tickets USING btree (customer_id, machine_id, id)"
+    },
+    {
+      "indexname": "uq_tickets_customer_ticket_number",
+      "indexdef": "CREATE UNIQUE INDEX uq_tickets_customer_ticket_number ON public.tickets USING btree (customer_id, ticket_number) WHERE (ticket_number IS NOT NULL)"
+    }
+  ],
+  "documentChunksHasVectorIndex": false,
+  "pgStatStatements": {
+    "available": false,
+    "reason": "relation \"pg_stat_statements\" does not exist"
+  },
+  "independentQueryPlans": {
+    "vector": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 14.43,
+          "Total Cost": 14.45,
+          "Plan Rows": 5,
+          "Plan Width": 24,
+          "Actual Startup Time": 0.306,
+          "Actual Total Time": 0.307,
+          "Actual Rows": 5,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Shared Hit Blocks": 98,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 14.43,
+              "Total Cost": 14.48,
+              "Plan Rows": 17,
+              "Plan Width": 24,
+              "Actual Startup Time": 0.303,
+              "Actual Total Time": 0.304,
+              "Actual Rows": 5,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Sort Key": [
+                "((embedding <=> '[-0.004571272,-0.0061951866,0.001457745,-0.040946353,-0.0020248147,-0.004093484,-0.00050966017,0.006578575,0.0078516565,0.0295861,0.010492776,-0.020010533,0.0025479288,0.0057530887,0.12596048,-0.0108597735,0.012859996,0.015299355,-0.022591654,-0.029482197,0.005926898,0.021003267,0.0074431775,0.010724253,-0.02723826,-0.01375001,0.029507635,-0.008618302,0.05160856,0.008544751,0.005404977,0.001131515,0.009292018,0.013133363,-0.007862571,-0.007586884,0.01602223,0.003114146,0.02289184,0.0029499927,0.001364853,0.006522915,0.006067933,0.01406102,-0.013744842,0.020290023,-0.012905166,0.004733706,-0.037431236,0.011929892,0.003751263,-0.01629207,0.027754417,-0.17044605,0.0012143374,-0.0059082345,-0.0062564192,-0.0061086407,0.021680893,-0.030532094,-0.013263159,-0.01829729,-0.016758395,-0.029993154,-0.01268956,-0.011432324,-0.008615359,-0.002276006,0.00074190315,0.00038733444,-0.01558486,0.0017541285,-0.004518985,-0.0015035316,-0.034117386,-0.0034068143,-0.013069032,0.01909372,-0.028853822,-0.00946797,0.0124087995,-0.0023670637,-0.01400305,-0.010449289,-0.010540897,-0.0022355022,-0.024637379,-0.0026094215,-0.001096436,-0.013063851,-0.011156547,-0.008802652,0.019030493,0.013341783,-0.0045396835,0.012556147,-0.0043027373,0.016769204,-0.010199422,-0.02084918,-0.038651094,-0.014056831,0.031941913,0.006173079,0.0028272215,-0.010529619,-0.011087988,0.019781185,-0.0013644208,0.00013417461,-0.0077592894,-0.008969458,-0.023258923,0.02644174,0.0040314207,-0.13375893,0.019694718,-0.015226082,-0.021624364,-0.00661084,0.0024677862,0.00017522194,-0.0037325572,0.0119152535,-0.000262971,-0.0472407,-0.007081554,-0.009649248,-0.003439873,0.02493385,-0.0069434037,-0.033552207,0.012660363,-0.0005585011,0.0010379527,0.023793088,0.010021408,-0.022767121,-0.016224856,-0.0037061654,-0.008732149,-0.0033905022,-0.019142723,-0.009185685,0.0066834544,0.012597272,0.0073876088,0.028588457,0.01244871,-0.029042175,-0.008315782,0.003997644,0.011775782,-0.00226862,0.037658904,-0.062492497,-0.0044743014,-0.004419563,-0.0051144524,0.0040261345,0.022764603,-0.009787255,0.0050883144,-0.004400521,-0.020298984,0.0071792854,0.009194141,0.02348466,-0.03548574,0.01409777,-0.04018319,-0.00504194,-0.020964388,0.0065662265,0.0016090365,0.002464212,-0.001863074,0.004844475,0.029199308,-0.0023506917,-0.0034656909,0.029696114,0.020876255,0.017498085,0.0041983635,0.009349366,-0.012259178,-0.011282565,-0.022451287,-0.0030423733,-0.013700698,0.008999661,0.02689175,-0.015828347,0.018152611,-0.020237943,0.0032697057,0.019323675,-0.031083943,0.018685408,-0.0061515127,0.03119773,-0.028567702,0.016301671,0.021622749,-0.005876433,-0.020579813,-0.006030414,0.008368924,0.018395394,0.0064142016,-0.015096985,-0.016149968,0.012540255,0.0143420445,-0.004906462,-0.03549463,-0.023907261,0.0071148654,-0.021083996,0.01280648,0.022441696,0.0011400166,-0.032394577,-0.01789686,-0.019835034,0.015364205,0.008366497,-0.020195486,0.027549451,0.028305378,0.004761849,-0.008506628,-0.007385443,0.00971354,0.01162094,0.008355811,-0.01810622,-0.021653468,-0.01260103,0.019445844,0.016223924,-0.008903432,0.012730652,-0.015002563,0.008555715,-0.014491882,0.018316118,0.0098782135,-0.0005591879,-0.012928222,0.01524955,-0.0017374804,0.0021002667,0.03338854,-0.022657068,0.010464961,-0.0015844557,0.0028009182,0.0075656455,0.0035655112,-0.007877049,-0.013967236,0.024060715,0.0064723697,0.008786349,-0.005091369,0.034383215,-0.030534724,0.008051962,0.0036853931,0.00215454,0.0057524513,0.017149001,-0.002751393,0.031037144,-0.05863737,-0.009182601,0.03081843,-0.03704055,0.013241623,0.0311024,0.014526943,0.0020613717,-0.0063412157,0.0024256555,-0.03703351,-0.006496448,-0.0007513431,-0.013182262,0.026978092,-0.013093432,-0.030355204,-0.028239755,-0.012650541,-0.031659905,-0.0032652866,-0.0122739235,-0.020707384,-0.012698494,-0.021815693,0.0044923536,-0.0115632415,0.0064731664,-0.011272339,0.0073828283,-0.005709902,0.015795132,0.011829587,-0.016683616,-0.0032787728,0.03497121,-0.028160539,0.014533636,-0.016806072,0.008345332,0.03281901,-0.000619221,-0.01033201,-0.041663222,0.020008655,0.0009182934,-0.0013865343,0.010962012,0.025339061,0.0033981819,-0.002119102,-0.010394187,-0.01619535,-0.010518833,0.019126594,0.030292735,0.030859258,-0.02086022,0.018567553,0.034093503,0.0036255808,-0.0020046777,-0.004161458,0.007332776,-0.00019264186,-0.010103762,-0.010669357,-0.029668229,-0.038805656,0.010866967,0.0027555327,-0.0019774588,-0.016383119,-0.0070214253,0.025792746,0.016723562,-0.022687437,-0.005027971,0.0045379587,0.020944012,-0.0071403645,-0.01274688,0.003691696,0.038021896,0.025685143,0.009302296,0.0054898853,0.0053705703,-0.005090385,-0.039817832,0.038932744,-0.027784323,0.0007305404,-0.009374021,-0.0036970808,0.013980906,0.0048519224,-0.02100007,0.033344906,0.0047007734,0.0008061838,0.030148309,0.01644239,-0.007840051,0.0059945756,-0.013439232,0.024942786,-0.00022505331,0.004351348,0.0066793193,0.01174009,0.002009585,-0.016154284,0.005889272,0.004851686,-0.015342826,-0.020190705,0.020941649,-0.012240893,0.02435304,0.02612995,-0.010910688,-0.01971065,-0.003522261,-0.016653283,-0.0016471675,0.003013152,0.005186188,-0.030408075,-0.014936362,-0.016719999,-0.007646077,0.0046261586,-0.015907645,-0.00066457735,-0.012317173,0.029157823,0.017586965,0.03861624,0.000588311,0.013043065,-0.0057338974,-0.046309922,-0.0009696473,-0.008652993,0.027715012,-0.02128963,-0.021514613,0.0048724655,-0.004927221,-0.027905721,-0.015079269,-0.014448818,-0.003099429,0.017588409,-0.0098733995,0.024552811,0.0021475868,0.0031094744,-0.0017342167,0.007390347,0.026637614,-0.02691145,0.008676963,0.0070993616,-0.00040318514,-0.030954713,0.023975756,-0.03728017,0.02591336,0.004196659,-0.0061857863,-0.0049480177,-0.013013436,0.014676688,0.010959425,0.0057161194,-0.009824917,0.046588436,-0.0013164055,-0.029745283,-0.011313931,-0.0017452441,0.016605435,0.010391455,-0.013344582,-0.014368505,-0.012214979,0.012564469,-0.00313836,0.012349393,0.017311454,-0.0002287478,0.019713014,0.004077488,-0.015592187,-0.008208129,0.0014112669,-0.013436579,0.020160012,-0.0058199945,0.043169618,0.0071246508,0.0005406387,0.015623292,-0.0067866673,0.022454068,0.019888967,0.008098391,0.010470848,0.004871254,-0.0155763915,0.03218649,-0.026600946,0.0014412041,0.018045748,-0.017610077,0.006394592,-0.03734348,0.03980572,-0.019572463,-0.0072675264,0.0065013603,-0.013806952,0.0292731,-0.0010742712,0.010909705,-0.005112776,0.018860335,-0.00045745142,0.0067565176,-0.0067814677,0.017011223,4.072261e-05,-0.03062749,-0.0015971017,-0.01273495,0.020750191,0.014799241,0.0016611413,-0.051920783,0.012683285,0.0049350285,0.021289846,0.011059921,0.014735455,-0.030433044,-0.0010928698,-0.015561313,0.014693571,-0.007572987,0.008459244,0.0072982926,0.0045871674,-0.002440633,0.0052630394,0.02332032,-0.002473838,-0.010600386,-0.038358983,0.019419476,0.022355868,0.017826108,0.0016051864,0.0059095775,-0.0049969438,-0.0009052208,0.006786994,-0.020295767,-0.093323134,0.034518525,-0.017357739,0.0025024696,0.006424108,0.0030908377,0.0026985474,0.007318904,0.0011313272,-0.025039064,-0.01427092,0.0136596,0.0050238012,0.0060145836,0.020530973,-0.0030094492,-0.0019200044,0.0077114226,0.008303376,0.029634882,-0.015364548,0.028583935,0.0020847295,0.020095132,0.00016774429,0.0018190017,-0.021036504,0.0142295575,-0.007920029,0.014933881,0.017368447,-0.003537861,-0.007778564,-0.008399872,0.040769696,0.008514184,0.00249341,-0.019548709,0.019426547,0.012597103,-0.01045806,-0.0070177163,0.003431767,-0.037966732,0.005216752,0.027563205,0.012990329,-0.017294263,0.002019452,-0.0007193961,-0.010608756,0.01573384,0.010368009,-0.025652118,-0.022309413,-0.022892028,0.00076177856,-0.00076239195,-0.0068242457,-0.0070820143,-0.0056064627,0.017400801,-0.016683431,0.04781115,0.0038609577,0.0017813338,0.0030309425,0.015055869,-0.00034931587,0.01883037,-0.051249094,0.0071341963,-0.049518507,-0.014969049,-0.0022002906,0.0063296556,-0.0014224612,0.026567368,0.0051057423,0.0035009505,0.028872656,-0.0032599864,-0.087168865,-0.019108268,0.02212992,-0.020799983,-0.015310789,0.01727758,-0.013999281,-0.002237817,-0.018561143,0.014792968,0.0061462643,0.0021361017,-0.004825643,-0.017157527,-0.012688284,0.0032241847,-0.009608744,-0.017751232,-0.0043387213,0.015259013,-0.0088097295,-0.024916729,0.009978146,-0.017917339,-0.012324243,0.009643871,-0.020616021,-0.0085053705,-0.003935415,-0.0041235047,-0.019098282,-0.14411831,-0.0006456673,-0.018955136,-0.024735305,-0.004088115,0.009902539,0.012848409,0.0031949447,-0.010899339,0.004399923,-0.025030445,0.0017378161,-0.03103488,-0.017461732,0.014861582,0.12482377,-0.0020768503,6.407859e-05,-0.0050522177,-0.0078064124,-0.014757331,-0.0070596626,0.006172132,0.004353841,0.01700903,-9.825013e-05,0.0024469786,-0.0034314448,0.030264346,-0.0011999906,-0.012056404,0.015384558,0.009744755,0.032534692,0.0023522924,-0.0021910497,0.005027188,0.012398892,0.011148519,-0.01732154,0.0062152483,-0.009044429,-0.0125211505,-0.015695376,0.019814419,0.030411901,-0.008020274,-0.024873095,-0.026450686,-0.005668826,-0.015854288,-0.06580955,-0.012245075,0.023007398,-0.0035674337,0.016619384,0.004797299,0.00059069734,0.0021925154,-0.007167523,-0.0043395893,-0.0049985903,0.015699906,-0.017462699,-0.0013887027,-0.012709192,0.018937364,-0.0057861656,-0.0049332953,0.0073634,-0.015252346,0.025064977,0.010242009,0.014164133,0.00540423,0.003360487,-0.019337734,-0.006199175,0.023856612,-0.009548625,-0.023183418,-0.01913647,-0.0036973173,0.010051007,0.0033338524,-0.007144249,-0.022621121,0.00933099,-0.01709977,-0.01295759,-0.0017269615,-0.012303432,0.0019816814,0.011254936,0.019712895,0.00547989,-0.033974376,-0.017752083,0.0016684977,-0.0013456909,-0.028119838,0.0018100463,-0.00039350602,-0.0067988792,0.015295933,0.018812332,0.02111084,-0.007061912,0.01867775,-0.029889397]'::vector))"
+              ],
+              "Sort Method": "top-N heapsort",
+              "Sort Space Used": 25,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 98,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "document_chunks",
+                  "Alias": "document_chunks",
+                  "Startup Cost": 0,
+                  "Total Cost": 14.15,
+                  "Plan Rows": 17,
+                  "Plan Width": 24,
+                  "Actual Startup Time": 0.087,
+                  "Actual Total Time": 0.259,
+                  "Actual Rows": 27,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Filter": "((embedding IS NOT NULL) AND ((customer_id IS NULL) OR (customer_id = '8d150242-6b02-552c-a730-8feefe022cf5'::uuid)) AND ((machine_model IS NULL) OR (machine_model = 'DRY-220'::text)))",
+                  "Rows Removed by Filter": 47,
+                  "Shared Hit Blocks": 95,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 196,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 5.585,
+        "Triggers": [],
+        "Execution Time": 0.467
+      }
+    ],
+    "keyword": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 14.34,
+          "Total Cost": 14.35,
+          "Plan Rows": 4,
+          "Plan Width": 20,
+          "Actual Startup Time": 0.308,
+          "Actual Total Time": 0.308,
+          "Actual Rows": 5,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Shared Hit Blocks": 16,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 14.34,
+              "Total Cost": 14.35,
+              "Plan Rows": 4,
+              "Plan Width": 20,
+              "Actual Startup Time": 0.307,
+              "Actual Total Time": 0.308,
+              "Actual Rows": 5,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Sort Key": [
+                "(ts_rank_cd(search_vector, '''dry-e12'' <-> ''dri'' <-> ''e12'' | ''mean'' | ''dri'' <-> ''-220'' | ''dryer'''::tsquery)) DESC"
+              ],
+              "Sort Method": "top-N heapsort",
+              "Sort Space Used": 25,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 16,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "document_chunks",
+                  "Alias": "document_chunks",
+                  "Startup Cost": 0,
+                  "Total Cost": 14.3,
+                  "Plan Rows": 4,
+                  "Plan Width": 20,
+                  "Actual Startup Time": 0.112,
+                  "Actual Total Time": 0.289,
+                  "Actual Rows": 16,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Filter": "((search_vector @@ '''dry-e12'' <-> ''dri'' <-> ''e12'' | ''mean'' | ''dri'' <-> ''-220'' | ''dryer'''::tsquery) AND ((customer_id IS NULL) OR (customer_id = '8d150242-6b02-552c-a730-8feefe022cf5'::uuid)) AND ((machine_model IS NULL) OR (machine_model = 'DRY-220'::text)))",
+                  "Rows Removed by Filter": 58,
+                  "Shared Hit Blocks": 13,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 72,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 1.355,
+        "Triggers": [],
+        "Execution Time": 0.322
+      }
+    ]
+  },
+  "interpretation": "EXPLAIN plans are diagnostic samples, not a decomposition of the live hybrid request. The live hybrid request runs vector and keyword CTEs in one SQL statement, which is timed as a combined span."
+}

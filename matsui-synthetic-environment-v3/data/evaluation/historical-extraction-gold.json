@@ -1,0 +1,137 @@
+{
+  "dataset_id": "matsui-synthetic-environment-v3",
+  "version": "3.0.0",
+  "cases": [
+    {
+      "id": "EXT-001",
+      "source_id": "HIST-GFC-DRY-SERVICE-001",
+      "expected_customer": "GFC",
+      "expected_machine": "GFC-DRY-101",
+      "expected_ticket": "MTS-4001",
+      "expected_events": [
+        "engineer_visit",
+        "filter_inspection",
+        "filter_cleaning"
+      ],
+      "required_facts": [
+        "fine polymer dust observed on filter media",
+        "airflow feedback returned to normal during observation"
+      ],
+      "uncertainties": [
+        "sensor fault not demonstrated",
+        "permanent root cause not established"
+      ],
+      "approval_state": "pending_human_review"
+    },
+    {
+      "id": "EXT-002",
+      "source_id": "HIST-GFC-DRY-EMAIL-001",
+      "expected_customer": "GFC",
+      "expected_machine": "GFC-DRY-101",
+      "expected_ticket": "MTS-4001",
+      "expected_events": [
+        "customer_report",
+        "follow_up_email"
+      ],
+      "required_facts": [
+        "DRY-E12 displayed on 2025-11-03",
+        "customer had not opened the machine"
+      ],
+      "uncertainties": [
+        "do not treat operator description as verified root cause"
+      ],
+      "approval_state": "pending_human_review"
+    },
+    {
+      "id": "EXT-003",
+      "source_id": "HIST-HFP-DHD-EMAIL-001",
+      "expected_customer": "HFP",
+      "expected_machine": "HFP-DHD-202",
+      "expected_ticket": "MTS-4007",
+      "expected_events": [
+        "customer_report",
+        "engineer_review",
+        "support_follow_up"
+      ],
+      "required_facts": [
+        "DHD-E11 appeared on three shifts",
+        "probe readings intermittent in captured sample",
+        "probe not declared failed"
+      ],
+      "uncertainties": [
+        "cause not confirmed",
+        "full regeneration trend requested"
+      ],
+      "approval_state": "pending_human_review"
+    },
+    {
+      "id": "EXT-004",
+      "source_id": "HIST-HFP-DHD-DUP-001",
+      "expected_customer": "HFP",
+      "expected_machine": "HFP-DHD-202",
+      "expected_duplicate_of": "HIST-HFP-DHD-EMAIL-001",
+      "expected_events": [
+        "duplicate_forward"
+      ],
+      "required_facts": [
+        "same underlying October 8 email forwarded again"
+      ],
+      "approval_state": "duplicate_candidate"
+    },
+    {
+      "id": "EXT-005",
+      "source_id": "HIST-MTP-GR-ORDER-001",
+      "expected_customer": "MTP",
+      "expected_machine": "MTP-GR-305",
+      "expected_ticket": "MTS-4018",
+      "expected_events": [
+        "parts_request",
+        "compatibility_confirmation",
+        "approval_pending"
+      ],
+      "required_facts": [
+        "BLT-GR-61 is listed for GR-420",
+        "MTP-PO-26102 awaiting procurement approval",
+        "stock at West depot does not mean transfer was authorised"
+      ],
+      "uncertainties": [
+        "no dispatch authorised",
+        "no approval date established"
+      ],
+      "approval_state": "pending_human_review"
+    },
+    {
+      "id": "EXT-006",
+      "source_id": "HIST-GFC-ORDER-001",
+      "expected_customer": "GFC",
+      "expected_machine": "GFC-DRY-101",
+      "required_facts": [
+        "GFC-PO-26041 is processing",
+        "no dispatch event recorded"
+      ],
+      "approval_state": "pending_human_review"
+    },
+    {
+      "id": "EXT-007",
+      "source_id": "HIST-GFC-CHL-EMAIL-001",
+      "expected_customer": "GFC",
+      "expected_machine": "GFC-CHL-103",
+      "required_facts": [
+        "CHL-F09 recurred",
+        "reported observations do not establish a final component failure"
+      ],
+      "uncertainties": [
+        "no confirmed permanent root cause"
+      ],
+      "approval_state": "pending_human_review"
+    }
+  ],
+  "rules": [
+    "Extracted facts are candidate knowledge, not new authoritative operational records.",
+    "Each candidate fact must retain its exact source_id and supporting passage or character span.",
+    "A duplicate forward must not create a second incident or service visit.",
+    "Operator suspicion, engineer observation and confirmed diagnosis are distinct assertion types.",
+    "Conflicts must be preserved and flagged; do not overwrite one statement with another.",
+    "A candidate must not be promoted to the published knowledge base before human approval."
+  ]
+}

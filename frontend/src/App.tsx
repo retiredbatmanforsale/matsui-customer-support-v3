@@ -25,19 +25,19 @@ import type {
 
 const CUSTOMERS: Customer[] = [
   {
-    id: "10000000-0000-4000-8000-000000000001",
-    name: "Apex Polymer Industries",
-    email: "support@apex.example",
+    id: "8d150242-6b02-552c-a730-8feefe022cf5",
+    name: "Greenfield Compounds Limited",
+    email: "support.greenfield@example.test",
   },
   {
-    id: "10000000-0000-4000-8000-000000000002",
-    name: "Northstar Packaging Pvt Ltd",
-    email: "maintenance@northstar.example",
+    id: "70ddaeaf-69d5-5081-a5ce-5091fcd9b7e6",
+    name: "Horizon Flexipack Industries",
+    email: "support.horizon@example.test",
   },
   {
-    id: "10000000-0000-4000-8000-000000000003",
-    name: "Vertex Moulding Works",
-    email: "plantops@vertex.example",
+    id: "bf808da5-976e-5b3d-9426-46d69971fef4",
+    name: "Meridian Tooling Systems",
+    email: "support.meridian@example.test",
   },
 ];
 
@@ -523,6 +523,7 @@ export default function App() {
     setActiveConversationId(id);
     setLoadingMessages(true);
     setMessages([]);
+    setHasPendingTicketRequest(false);
     setError("");
 
     try {
@@ -546,68 +547,85 @@ export default function App() {
   async function sendMessage(textOverride?: string) {
     const content = (textOverride ?? draft).trim();
 
-    if (!content || !customerId || sending) return;
+    if (!content || !customerId || sending || loadingMessages) return;
 
     setError("");
     setDraft("");
-
     setSending(true);
 
     let conversationId = activeConversationId;
+    let optimisticMessageId: string | null = null;
 
     try {
       if (!conversationId) {
         conversationId = await createNewConversation();
 
         if (!conversationId) {
-          setSending(false);
+          setDraft(content);
           return;
         }
       }
 
+      optimisticMessageId = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       const userMessage: ChatMessage = {
+        id: optimisticMessageId,
         role: "user",
         content,
       };
 
       setMessages((current) => [...current, userMessage]);
 
-      const response = await api.sendMessage(
-        customerId,
-        conversationId,
-        content
-      );
-
-      if (!response.answer) {
-        throw new Error(
-          "The backend returned an empty assistant response."
+      let response: Awaited<ReturnType<typeof api.sendMessage>>;
+      try {
+        response = await api.sendMessage(customerId, conversationId, content);
+      } catch (err) {
+        setMessages((current) =>
+          current.filter((message) => message.id !== optimisticMessageId)
         );
+        setDraft(content);
+        throw err;
+      }
+
+      if (!response.answer?.trim()) {
+        setMessages((current) =>
+          current.filter((message) => message.id !== optimisticMessageId)
+        );
+        setDraft(content);
+        throw new Error("The backend returned an empty assistant response.");
       }
 
       setMessages((current) => [
         ...current,
-        {
-          role: "assistant",
-          content: response.answer,
-        },
+        { role: "assistant", content: response.answer },
       ]);
 
-      // Fetch the latest conversation state from the backend.
-      const conversationData = await api.getConversation(
-        customerId,
-        conversationId
-      );
+      // Refresh the handoff state separately: the answer may already have been
+      // delivered even when this follow-up read fails.
+      let refreshWarning = "";
+      try {
+        const conversationData = await api.getConversation(customerId, conversationId);
+        setHasPendingTicketRequest(Boolean(conversationData.hasPendingTicketRequest));
+      } catch {
+        refreshWarning =
+          "Your message was sent, but the conversation status could not be refreshed. Reopen this conversation to verify its latest state.";
+      }
 
-      setHasPendingTicketRequest(
-        conversationData.hasPendingTicketRequest
-      );
+      try {
+        const listData = await api.getConversations(customerId);
+        setConversations(listData.conversations || []);
+      } catch {
+        if (!refreshWarning) {
+          refreshWarning =
+            "Your message was sent, but the conversation list could not be refreshed.";
+        }
+      }
 
-      await loadConversations();
+      if (refreshWarning) setError(refreshWarning);
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "Unable to send your message."
+          : "Unable to send your message. Your text has been restored so you can try again."
       );
     } finally {
       setSending(false);
@@ -654,16 +672,16 @@ export default function App() {
           </div>
 
           <div className="topbar-right">
-            <span className="connection-indicator">
+            <span className="connection-indicator" aria-label="Demo environment">
               <span className="status-dot" />
-              Demo environment
+              Demo mode
             </span>
           </div>
         </header>
 
         <section className="chat-area">
           {error && (
-            <div className="error-banner">
+            <div className="error-banner" role="alert">
               <span>{error}</span>
               <button
                 onClick={() => setError("")}
@@ -675,13 +693,23 @@ export default function App() {
           )}
 
           {hasPendingTicketRequest && (
-            <div className="pending-ticket-banner">
-              <Wrench size={17} />
-              <span>
-                This conversation has a service request awaiting
-                confirmation. Use the backend's confirmation workflow
-                before treating it as a created ticket.
-              </span>
+            <div className="pending-ticket-banner" role="status">
+              <div className="pending-ticket-copy">
+                <Wrench size={17} aria-hidden="true" />
+                <span>
+                  <strong>Human assistance request ready for confirmation.</strong>
+                  Review the proposed details in the conversation, then confirm to submit
+                  the handoff. This is not yet a service ticket or service visit.
+                </span>
+              </div>
+              <button
+                className="confirm-handoff-button"
+                type="button"
+                onClick={() => void sendMessage("CONFIRM")}
+                disabled={sending || loadingMessages}
+              >
+                {sending ? "Sending…" : "Confirm handoff"}
+              </button>
             </div>
           )}
 
@@ -700,7 +728,7 @@ export default function App() {
               <div className="messages-inner">
                 {messages.map((message, index) => (
                   <MessageBubble
-                    key={`${index}-${message.role}`}
+                    key={message.id || `${index}-${message.role}`}
                     message={message}
                   />
                 ))}
@@ -734,7 +762,7 @@ export default function App() {
             value={draft}
             onChange={setDraft}
             onSend={() => void sendMessage()}
-            disabled={sending}
+            disabled={sending || loadingMessages}
           />
         </footer>
       </main>
